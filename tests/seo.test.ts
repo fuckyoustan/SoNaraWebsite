@@ -22,7 +22,6 @@ test('builds SoftwareApplication JSON-LD from verified site config', () => {
     applicationCategory: 'MultimediaApplication',
     description: 'A private Android media client.',
     downloadUrl: 'https://github.com/fuckyoustan/SoNara/releases/latest',
-    softwareVersion: 'latest',
     license: 'GPL-3.0',
   });
 });

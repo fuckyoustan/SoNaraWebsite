@@ -8,7 +8,6 @@ export interface SoftwareApplicationSchema {
   applicationCategory: 'MultimediaApplication';
   description?: string;
   downloadUrl: string;
-  softwareVersion: 'latest';
   license: string;
 }
 
@@ -21,7 +20,6 @@ export function buildSoftwareApplicationSchema(config: SiteConfig): SoftwareAppl
     applicationCategory: 'MultimediaApplication',
     ...(config.description ? { description: config.description } : {}),
     downloadUrl: config.primaryDownloadUrl,
-    softwareVersion: 'latest',
     license: config.license,
   };
 }

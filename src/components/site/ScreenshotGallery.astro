@@ -1,0 +1,42 @@
+---
+import type { Screenshot } from '../../data/site';
+import Reveal from '../ui/Reveal.astro';
+import AppScreenshot from '../ui/AppScreenshot.astro';
+interface Props { screenshots: Screenshot[] }
+const { screenshots } = Astro.props;
+---
+
+<section id="screenshots" class="gallery-section" aria-labelledby="gallery-title">
+  <div class="container">
+    <Reveal class="gallery-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Made to feel like yours</p>
+        <h2 id="gallery-title">A little less noise.<br />A lot more you.</h2>
+        <p>Expressive Material design. Familiar gestures. Space for the things you love.</p>
+      </div>
+      <span class="gallery-hint">Swipe or scroll to explore <span aria-hidden="true">↗</span></span>
+    </Reveal>
+    <div class="gallery" tabindex="0" aria-label="SoNara app screenshots, scroll horizontally for more">
+      {screenshots.map((screenshot, index) => (
+        <figure class="gallery-card">
+          <div class="gallery-card__image"><AppScreenshot src={screenshot.src} alt={screenshot.alt} /></div>
+          <figcaption><span class="gallery-number">0{index + 1}</span><span>{screenshot.label}</span><span aria-hidden="true">↗</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-section { padding: var(--space-32) 0; }
+  .gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+  .gallery-hint { color: var(--color-on-surface-muted); font-size: .8rem; white-space: nowrap; margin-bottom: 3rem; }
+  .gallery-hint span { color: var(--color-tertiary); margin-left: .75rem; }
+  .gallery { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--color-outline) transparent; padding: .5rem .5rem 1.5rem; }
+  .gallery-card { flex: 0 0 15.5rem; margin: 0; scroll-snap-align: start; }
+  .gallery-card__image { overflow: hidden; border-radius: 1.75rem; border: .5rem solid var(--color-surface-container-high); box-shadow: var(--shadow-card); background: var(--color-surface-container); aspect-ratio: .46; }
+  figcaption { display: flex; gap: .75rem; align-items: center; padding: 1.25rem .5rem; font-size: .9rem; font-weight: 600; }
+  figcaption > :last-child { margin-left: auto; color: var(--color-primary); }
+  .gallery-number { font-family: var(--font-mono); color: var(--color-on-surface-muted); font-size: .7rem; }
+  @media (max-width: 48rem) { .gallery-section { padding: var(--space-24) 0; } .gallery-heading { display: block; } .gallery-hint { display: block; margin: -1rem 0 1.5rem; } .gallery-card { flex-basis: 14rem; } }
+</style>

@@ -50,7 +50,7 @@ export const siteData: SiteContent = {
     name: 'SoNara',
     repositoryUrl: 'https://github.com/fuckyoustan/SoNara',
     releasesUrl: 'https://github.com/fuckyoustan/SoNara/releases',
-    primaryDownloadUrl: 'https://github.com/fuckyoustan/SoNara/releases/latest',
+    primaryDownloadUrl: 'https://github.com/fuckyoustan/SoNara/releases',
     license: 'GPL-3.0',
     androidRequirement: 'Android 8.0+',
     description:
@@ -63,7 +63,7 @@ export const siteData: SiteContent = {
       title: 'A calmer way to watch.',
       description:
         'High-quality playback, SponsorBlock, DeArrow, picture-in-picture, downloads, chapters, and gestures in one focused experience.',
-      screenshot: '/screenshots/home.webp',
+      screenshot: '/screenshots/video-player.webp',
     },
     {
       id: 'music',
@@ -71,7 +71,7 @@ export const siteData: SiteContent = {
       title: 'Your music, in motion.',
       description:
         'A dedicated player with album art, queue control, synchronized lyrics, background playback, and a persistent mini player.',
-      screenshot: '/screenshots/video-player.webp',
+      screenshot: '/screenshots/music-player.webp',
     },
     {
       id: 'recommendations',
@@ -79,7 +79,7 @@ export const siteData: SiteContent = {
       title: 'Recommendations that stay local.',
       description:
         'SoNara learns from your listening and viewing patterns on your device. No account, telemetry, or remote profile is required.',
-      screenshot: '/screenshots/home.webp',
+      screenshot: '/screenshots/your-taste.webp',
     },
     {
       id: 'library',
@@ -87,7 +87,7 @@ export const siteData: SiteContent = {
       title: 'Everything you return to.',
       description:
         'Local history, favorites, custom playlists, subscriptions, shorts bookmarking, downloads, and continue watching in one place.',
-      screenshot: '/screenshots/shorts.webp',
+      screenshot: '/screenshots/library.webp',
     },
     {
       id: 'privacy',
@@ -96,6 +96,13 @@ export const siteData: SiteContent = {
       description:
         'No Google account is required. Your data stays on your phone, and you can export or delete it whenever you choose.',
       screenshot: '/screenshots/video-player.webp',
+    },
+    {
+      id: 'appearance',
+      eyebrow: 'Express yourself',
+      title: 'Set the mood. Make it yours.',
+      description: 'Choose from eleven themes, including OLED black, Ocean Blue, and Purple Nebula. Built with Jetpack Compose and Material 3 to feel right at home on Android.',
+      screenshot: '/screenshots/music-player.webp',
     },
   ],
   screenshots: [
@@ -110,6 +117,21 @@ export const siteData: SiteContent = {
       label: 'Video player',
     },
     {
+      src: '/screenshots/music-player.webp',
+      alt: 'The music player with album artwork and playback controls',
+      label: 'Music player',
+    },
+    {
+      src: '/screenshots/your-taste.webp',
+      alt: 'On-device recommendation profile and taste dashboard',
+      label: 'Your taste',
+    },
+    {
+      src: '/screenshots/library.webp',
+      alt: 'Personal library with saved media and playlists',
+      label: 'Your library',
+    },
+    {
       src: '/screenshots/shorts.webp',
       alt: 'SoNara shorts feed',
       label: 'Shorts',
@@ -117,17 +139,17 @@ export const siteData: SiteContent = {
   ],
   downloadOptions: [
     {
-      label: 'Latest release',
-      description: 'Get the current stable Android build.',
-      href: 'https://github.com/fuckyoustan/SoNara/releases/latest',
+      label: 'Browse releases',
+      description: 'Find published Android builds on GitHub.',
+      href: 'https://github.com/fuckyoustan/SoNara/releases',
       primary: true,
       meta: 'GitHub Releases',
     },
     {
-      label: 'Nightly build',
-      description: 'Try the newest build from the main branch.',
-      href: 'https://github.com/fuckyoustan/SoNara/releases/tag/nightly',
-      meta: 'For early testers',
+      label: 'Explore the source',
+      description: 'Follow development or build SoNara yourself.',
+      href: 'https://github.com/fuckyoustan/SoNara',
+      meta: 'Open development',
     },
   ],
   changelog: [],

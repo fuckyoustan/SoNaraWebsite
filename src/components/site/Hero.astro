@@ -1,0 +1,319 @@
+---
+import type { SiteConfig, Screenshot } from '../../data/site';
+import Reveal from '../ui/Reveal.astro';
+import AppScreenshot from '../ui/AppScreenshot.astro';
+
+interface Props {
+  config: SiteConfig;
+  screenshot: Screenshot;
+}
+
+const { config, screenshot } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <Reveal>
+        <p class="eyebrow">Open source Android media experience</p>
+      </Reveal>
+      <Reveal delay={70}>
+        <h1 id="hero-title" class="display">Your feed.<br /><span>Your taste.</span><br />Your device.</h1>
+      </Reveal>
+      <Reveal delay={140}>
+        <p class="lede">{config.description}</p>
+      </Reveal>
+      <Reveal delay={210} class="hero__actions">
+        <a class="button button--primary" href={config.primaryDownloadUrl}>Download SoNara <span aria-hidden="true">↗</span></a>
+        <a class="button button--secondary" href={config.repositoryUrl}>Explore on GitHub</a>
+      </Reveal>
+      <Reveal delay={280}>
+        <p class="hero__note"><span aria-hidden="true">✦</span> No account required. Recommendations stay on your phone.</p>
+      </Reveal>
+    </div>
+
+    <Reveal delay={120} class="hero__visual">
+      <div class="hero__halo" aria-hidden="true"></div>
+      <div class="device device--hero">
+        <div class="device__notch" aria-hidden="true"></div>
+        <div class="device__screen">
+          <AppScreenshot src={screenshot.src} alt={screenshot.alt} eager />
+        </div>
+      </div>
+      <div class="hero__float hero__float--top" aria-hidden="true">
+        <span class="hero__float-icon">◒</span>
+        <span><strong>Local by design</strong><small>Your profile stays yours</small></span>
+      </div>
+      <div class="hero__float hero__float--bottom" aria-hidden="true">
+        <span class="hero__wave">⌁</span>
+        <span><strong>Now playing</strong><small>Quietly in the background</small></span>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(5rem, 10vw, 9rem) 0 var(--space-20);
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 15%;
+    width: 20rem;
+    height: 20rem;
+    border-radius: 48% 52% 62% 38%;
+    background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+    filter: blur(2rem);
+    content: '';
+    opacity: 0.7;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(22rem, 0.96fr);
+    align-items: center;
+    gap: clamp(var(--space-12), 9vw, var(--space-24));
+  }
+
+  .hero__copy {
+    max-width: 43rem;
+  }
+
+  .hero h1 {
+    margin-top: var(--space-5);
+  }
+
+  .hero h1 span {
+    color: var(--color-primary);
+  }
+
+  .hero__copy .lede {
+    max-width: 34rem;
+    margin: var(--space-8) 0 0;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .hero__actions .button span {
+    margin-left: 0.45rem;
+  }
+
+  .hero__note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-6) 0 0;
+    color: var(--color-on-surface-muted);
+    font-size: 0.875rem;
+  }
+
+  .hero__note span {
+    color: var(--color-tertiary);
+  }
+
+  .hero__visual {
+    position: relative;
+    display: grid;
+    min-height: 42rem;
+    place-items: center;
+  }
+
+  .hero__halo {
+    position: absolute;
+    width: min(28rem, 78%);
+    aspect-ratio: 1;
+    border-radius: 45% 55% 52% 48%;
+    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--color-tertiary) 30%, transparent), transparent 68%);
+    filter: blur(0.25rem);
+    transform: rotate(-14deg);
+  }
+
+  .device {
+    position: relative;
+    overflow: hidden;
+    border: 0.75rem solid var(--color-surface-container-highest);
+    border-radius: 3rem;
+    background: var(--color-surface-container-highest);
+    box-shadow: 0 0 0 0.0625rem var(--color-outline-variant), var(--shadow-float);
+  }
+
+  .device--hero {
+    z-index: 2;
+    width: min(19rem, 72%);
+    transform: rotate(5deg) translateY(0.5rem);
+  }
+
+  .device__notch {
+    position: absolute;
+    z-index: 3;
+    top: 0.8rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.35rem;
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    transform: translateX(-50%);
+  }
+
+  .device__screen {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 0.5;
+    border-radius: 2.25rem;
+    background: var(--color-surface-container);
+  }
+
+  .device__screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .device__status {
+    position: absolute;
+    z-index: 2;
+    top: 0.6rem;
+    right: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 700;
+    mix-blend-mode: difference;
+  }
+
+  .hero__float {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.85rem 1rem;
+    border: 0.0625rem solid color-mix(in srgb, var(--color-outline-variant) 80%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-surface-container-high) 86%, transparent);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(1rem);
+  }
+
+  .hero__float strong,
+  .hero__float small {
+    display: block;
+  }
+
+  .hero__float strong {
+    font-size: 0.78rem;
+  }
+
+  .hero__float small {
+    margin-top: 0.1rem;
+    color: var(--color-on-surface-muted);
+    font-size: 0.68rem;
+  }
+
+  .hero__float-icon,
+  .hero__wave {
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    place-items: center;
+    border-radius: 0.75rem;
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    font-size: 1.1rem;
+  }
+
+  .hero__float--top {
+    top: 16%;
+    left: 0;
+    transform: rotate(-7deg);
+  }
+
+  .hero__float--bottom {
+    right: 0;
+    bottom: 15%;
+    transform: rotate(5deg);
+  }
+
+  .hero__float--bottom .hero__wave {
+    background: var(--color-tertiary-container);
+    color: var(--color-on-tertiary-container);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__halo { animation: halo-drift 18s ease-in-out infinite alternate; }
+    @keyframes halo-drift {
+      from { transform: rotate(-14deg) scale(0.94); opacity: .65; }
+      to { transform: rotate(10deg) scale(1.02); opacity: 1; }
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .hero__grid {
+      grid-template-columns: 1fr 0.78fr;
+      gap: var(--space-8);
+    }
+
+    .hero__visual {
+      min-height: 36rem;
+    }
+
+    .hero__float {
+      transform: scale(0.88);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero {
+      padding-top: var(--space-16);
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__visual {
+      min-height: 35rem;
+      margin-top: var(--space-4);
+    }
+
+    .device--hero {
+      width: min(18rem, 64%);
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .hero__visual {
+      min-height: 29rem;
+    }
+
+    .device--hero {
+      width: min(15rem, 64%);
+    }
+
+    .hero__float {
+      padding: 0.65rem;
+      transform: scale(0.74);
+      transform-origin: center;
+    }
+
+    .hero__float--top {
+      left: -1.25rem;
+    }
+
+    .hero__float--bottom {
+      right: -1.25rem;
+    }
+  }
+</style>

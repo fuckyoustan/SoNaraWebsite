@@ -1,0 +1,250 @@
+---
+import type { Feature } from '../../data/site';
+import Reveal from '../ui/Reveal.astro';
+import AppScreenshot from '../ui/AppScreenshot.astro';
+
+interface Props {
+  features: Feature[];
+}
+
+const { features } = Astro.props;
+---
+
+<section id="features" class="feature-section" aria-labelledby="features-title">
+  <div class="container">
+    <Reveal class="section-heading">
+      <p class="eyebrow">A better kind of familiar</p>
+      <h2 id="features-title">Everything you want to play. Nothing you need to give away.</h2>
+      <p>SoNara brings video, music, discovery, and your library into a single focused Android experience.</p>
+    </Reveal>
+
+    <div class="feature-showcase" data-feature-showcase>
+      <div class="feature-tabs" role="tablist" aria-label="SoNara features">
+        {features.map((feature, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`feature-tab-${feature.id}`}
+            tabindex={index === 0 ? 0 : -1}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`feature-panel-${feature.id}`}
+            data-feature-tab={feature.id}
+          >
+            <span class="feature-tabs__index">0{index + 1}</span>
+            <span>{feature.eyebrow}</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="feature-panels">
+        {features.map((feature, index) => (
+          <article id={`feature-panel-${feature.id}`} class:list={['feature-panel', { 'is-active': index === 0 }]} role="tabpanel" aria-labelledby={`feature-tab-${feature.id}`} tabindex="0" data-feature-panel={feature.id}>
+            <div class="feature-panel__copy">
+              <p class="eyebrow">{feature.eyebrow}</p>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+              <a href="#download">See how to get started <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="feature-panel__art">
+              <div class="feature-panel__glow" aria-hidden="true"></div>
+              <div class="device device--feature">
+                <div class="device__screen"><AppScreenshot src={feature.screenshot} alt="" /></div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-section {
+    padding: var(--space-32) 0;
+  }
+
+  .feature-showcase {
+    display: grid;
+    grid-template-columns: minmax(13rem, 0.34fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-3);
+    border: 0.0625rem solid var(--color-outline-variant);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-container-low);
+  }
+
+  .feature-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .feature-tabs button {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 3.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-on-surface-muted);
+    cursor: pointer;
+    font-weight: 650;
+    text-align: left;
+    transition: background var(--duration-short) var(--ease-standard), color var(--duration-short) var(--ease-standard);
+  }
+
+  .feature-tabs button:hover,
+  .feature-tabs button[aria-selected='true'] {
+    background: var(--color-surface-container-high);
+    color: var(--color-on-surface);
+  }
+
+  .feature-tabs__index {
+    color: var(--color-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .feature-panels {
+    min-width: 0;
+  }
+
+  .feature-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.72fr);
+    align-items: center;
+    min-height: 31rem;
+    padding: clamp(var(--space-6), 6vw, var(--space-12));
+    border-radius: calc(var(--radius-xl) - 0.3rem);
+    background: linear-gradient(135deg, var(--color-surface-container), color-mix(in srgb, var(--color-primary-container) 22%, var(--color-surface-container)));
+  }
+
+  .feature-showcase[data-enhanced] .feature-panel:not(.is-active) {
+    display: none;
+  }
+
+  .feature-panel__copy {
+    max-width: 28rem;
+  }
+
+  .feature-panel h3 {
+    margin: var(--space-4) 0 var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 620;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .feature-panel__copy > p:not(.eyebrow) {
+    color: var(--color-on-surface-muted);
+    font-size: 1.05rem;
+  }
+
+  .feature-panel__copy a {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-top: var(--space-5);
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .feature-panel__art {
+    position: relative;
+    display: grid;
+    min-height: 22rem;
+    place-items: center;
+  }
+
+  .feature-panel__glow {
+    position: absolute;
+    width: 18rem;
+    aspect-ratio: 1;
+    border-radius: 44% 56% 48% 52%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-tertiary) 40%, transparent), transparent 68%);
+  }
+
+  .device--feature {
+    z-index: 1;
+    width: min(12rem, 76%);
+    border-width: 0.5rem;
+    border-radius: 2rem;
+    transform: rotate(8deg);
+  }
+
+  .device--feature .device__screen {
+    border-radius: 1.5rem;
+  }
+
+  @media (max-width: 52rem) {
+    .feature-showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+  }
+
+  @media (max-width: 40rem) {
+    .feature-section {
+      padding: var(--space-24) 0;
+    }
+
+    .feature-tabs {
+      grid-template-columns: 1fr;
+    }
+
+
+    .feature-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-panel__art {
+      min-height: 17rem;
+      margin-top: var(--space-4);
+    }
+  }
+</style>
+
+<script>
+  const showcase = document.querySelector('[data-feature-showcase]');
+
+  if (showcase) {
+    showcase.setAttribute('data-enhanced', 'true');
+    const tabs = [...showcase.querySelectorAll('[data-feature-tab]')];
+    const panels = [...showcase.querySelectorAll('[data-feature-panel]')];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-feature-tab');
+        if (!id) return;
+
+        tabs.forEach((item) => {
+          item.setAttribute('aria-selected', item === tab ? 'true' : 'false');
+          item.setAttribute('tabindex', item === tab ? '0' : '-1');
+        });
+        panels.forEach((panel) => panel.classList.toggle('is-active', panel.getAttribute('data-feature-panel') === id));
+      });
+      tab.addEventListener('keydown', (event) => {
+        const key = (event as KeyboardEvent).key;
+        const current = tabs.indexOf(tab);
+        const next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1
+          : key === 'ArrowRight' || key === 'ArrowDown' ? (current + 1) % tabs.length
+          : key === 'ArrowLeft' || key === 'ArrowUp' ? (current - 1 + tabs.length) % tabs.length : -1;
+        if (next < 0) return;
+        event.preventDefault();
+        (tabs[next] as HTMLButtonElement).focus();
+        (tabs[next] as HTMLButtonElement).click();
+      });
+    });
+  }
+</script>

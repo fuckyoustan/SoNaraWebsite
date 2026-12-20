@@ -1,0 +1,45 @@
+<section class="value-strip" aria-label="SoNara highlights">
+  <div class="container value-strip__grid">
+    <div><strong>Open source</strong><span>Built in the open</span></div>
+    <div><strong>On-device</strong><span>Recommendations stay local</span></div>
+    <div><strong>No account</strong><span>Start without a sign-in</span></div>
+    <div><strong>Android</strong><span>Made for your phone</span></div>
+  </div>
+</section>
+
+<style>
+  .value-strip {
+    padding: var(--space-5) 0;
+    border-block: 0.0625rem solid var(--color-outline-variant);
+    background: var(--color-surface-container-low);
+  }
+
+  .value-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+
+  .value-strip__grid div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .value-strip strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .value-strip span {
+    color: var(--color-on-surface-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 48rem) {
+    .value-strip__grid {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  delay?: number;
+  class?: string;
+}
+
+const { delay = 0, class: className, ...attributes } = Astro.props;
+---
+
+<div {...attributes} class:list={['reveal', className]} data-reveal style={`--reveal-delay: ${delay}ms`}>
+  <slot />
+</div>
+
+<style>
+  .reveal {
+    --reveal-delay: 0ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal[data-reveal].will-reveal {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition: opacity var(--duration-long) var(--ease-standard) var(--reveal-delay), transform var(--duration-long) var(--ease-emphasized) var(--reveal-delay);
+    }
+
+    .reveal[data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+
+    elements.forEach((element) => {
+      // Keep initial viewport content immediately visible, including the download link.
+      if (element.getBoundingClientRect().top < innerHeight) return;
+      element.classList.add('will-reveal');
+      observer.observe(element);
+    });
+
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        elements.forEach((element) => element.classList.remove('will-reveal'));
+        observer.disconnect();
+      }
+    });
+  }
+</script>

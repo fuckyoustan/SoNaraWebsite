@@ -1,5 +1,6 @@
 ---
 import type { SiteConfig } from '../../data/site';
+import { withBase } from '../../lib/paths';
 
 interface Props {
   config: SiteConfig;
@@ -16,8 +17,7 @@ const navItems = [
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/" aria-label={`${config.name} home`}>
-      <span class="brand__mark" aria-hidden="true">S</span>
+    <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>
       <span class="brand__name">{config.name}</span>
     </a>
 
@@ -30,7 +30,7 @@ const navItems = [
     </a>
 
     <details class="mobile-nav">
-      <summary aria-label="Open navigation menu"><span aria-hidden="true">Menu</span></summary>
+      <summary role="button" aria-label="Open navigation menu"><span aria-hidden="true">Menu</span></summary>
       <nav aria-label="Mobile navigation">
         {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
         <a class="button button--primary" href={config.primaryDownloadUrl}>Download SoNara</a>
@@ -156,6 +156,7 @@ const navItems = [
       color: var(--color-on-surface);
       font-size: 0.875rem;
       font-weight: 700;
+      padding: .75rem;
     }
 
     .mobile-nav summary::-webkit-details-marker {
@@ -198,3 +199,14 @@ const navItems = [
     }
   }
 </style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

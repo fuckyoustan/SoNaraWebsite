@@ -18,8 +18,9 @@ const { config } = Astro.props;
     <div class="site-footer__links" aria-label="Footer links">
       <a href={config.repositoryUrl}>GitHub</a>
       <a href={config.releasesUrl}>Releases</a>
-      <a href="/privacy">Privacy</a>
-      <a href={config.repositoryUrl}>License: {config.license}</a>
+      <a href="#privacy">Privacy</a>
+      <a href={`${config.repositoryUrl}/blob/main/License`}>License: {config.license}</a>
+      <a href={`${config.repositoryUrl}#readme`}>Documentation</a>
     </div>
   </div>
   <div class="container site-footer__bottom">

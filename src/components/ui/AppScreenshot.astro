@@ -1,0 +1,35 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { withBase } from '../../lib/paths';
+
+interface Props { src: string; alt: string; eager?: boolean }
+const { src, alt, eager = false } = Astro.props;
+const available = src.startsWith('/screenshots/') && existsSync(path.join(process.cwd(), 'public', src));
+---
+
+<div data-app-screenshot>
+  {available && <img src={withBase(src)} alt={alt} width="540" height="1154" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />}
+  <div class="screenshot-fallback" hidden={available} role="img" aria-label={alt || 'App preview unavailable'}>
+    <span>SoNara</span><small>App preview coming soon</small>
+  </div>
+</div>
+
+<style>
+  img { display: block; width: 100%; height: auto; }
+  [hidden] { display: none !important; }
+  .screenshot-fallback { display: grid; align-content: center; gap: 1rem; min-height: 24rem; aspect-ratio: 0.45; padding: 1rem; text-align: center; background: var(--color-surface-container); color: var(--color-primary); }
+  .screenshot-fallback span { font-family: var(--font-display); font-size: 2rem; }
+  .screenshot-fallback small { color: var(--color-on-surface-muted); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLImageElement>('[data-app-screenshot] img').forEach((image) => {
+    const showFallback = () => {
+      image.hidden = true;
+      image.parentElement?.querySelector<HTMLElement>('.screenshot-fallback')?.removeAttribute('hidden');
+    };
+    image.addEventListener('error', showFallback);
+    if (image.complete && image.naturalWidth === 0) showFallback();
+  });
+</script>

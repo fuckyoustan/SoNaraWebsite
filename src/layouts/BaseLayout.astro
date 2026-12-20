@@ -2,6 +2,7 @@
 import type { SiteConfig } from '../data/site';
 import { buildSoftwareApplicationSchema } from '../lib/seo';
 import '../styles/global.css';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -10,7 +11,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description, config, image = '/og-image.svg' } = Astro.props;
+const { title, description, config, image = withBase('/og-image.png') } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
 const applicationSchema = buildSoftwareApplicationSchema(config);
 ---
@@ -23,7 +24,7 @@ const applicationSchema = buildSoftwareApplicationSchema(config);
     <meta name="theme-color" content="#0d0d12" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={config.name} />
     <meta property="og:title" content={title} />

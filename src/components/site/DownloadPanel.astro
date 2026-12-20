@@ -1,0 +1,48 @@
+---
+import type { SiteConfig, DownloadOption, ChangelogEntry } from '../../data/site';
+import Reveal from '../ui/Reveal.astro';
+interface Props { config: SiteConfig; options: DownloadOption[]; release: ChangelogEntry | null }
+const { config, options, release } = Astro.props;
+---
+
+<section id="download" class="download-section" aria-labelledby="download-title">
+  <div class="container">
+    <Reveal class="download-panel">
+      <div class="download-copy">
+        <p class="eyebrow">Your next favorite app</p>
+        <h2 id="download-title">Press play.<br /><em>Keep your privacy.</em></h2>
+        <p>Make yourself at home. SoNara is free, open source, and built around your Android.</p>
+        <div class="download-meta"><span>{config.androidRequirement}</span><span>{config.license}</span><span>No account required</span></div>
+      </div>
+      <div class="download-options">
+        {options.map((option) => (
+          <a class:list={['download-option', { 'download-option--primary': option.primary }]} href={option.primary && release ? release.href : option.href}>
+            <div><span class="download-option__meta">{option.primary && release ? release.version : option.meta}</span><h3>{option.label}</h3><p>{option.description}</p></div>
+            <span class="download-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+        <p class="download-help">{release ? 'Install the APK from GitHub Releases. Android may ask you to allow installation from your browser.' : 'Check GitHub Releases for published SoNara builds. Release details refresh each time this site is built.'}</p>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .download-section { padding: 1rem 0 var(--space-24); }
+  .download-panel { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(1.5rem, 6vw, 5rem); border: 1px solid var(--color-outline-variant); border-radius: 3rem 3rem 3rem .75rem; background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--color-primary) 15%, transparent), transparent 65%), var(--color-surface-container-low); }
+  h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.75rem); letter-spacing: -.065em; line-height: 1.04; font-weight: 550; margin: 1.5rem 0; }
+  h2 em { color: var(--color-primary); font-style: normal; }
+  .download-copy > p:not(.eyebrow) { color: var(--color-on-surface-muted); max-width: 24rem; }
+  .download-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .download-meta span { border: 1px solid var(--color-outline-variant); border-radius: 2rem; padding: .3rem .65rem; font-size: .7rem; color: var(--color-on-surface-muted); }
+  .download-options { display: grid; gap: .75rem; min-width: 0; }
+  .download-option { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem; border-radius: 1.5rem; background: var(--color-surface-container-high); text-decoration: none; transition: transform var(--duration-short) var(--ease-standard); }
+  .download-option:hover { transform: translateY(-3px); }
+  .download-option--primary { background: var(--color-primary); color: var(--color-on-primary); }
+  .download-option__meta { font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
+  h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -.04em; margin: .25rem 0; }
+  .download-option p { font-size: .8rem; margin: .25rem 0 0; }
+  .download-arrow { font-size: 1.75rem; }
+  .download-help { color: var(--color-on-surface-muted); font-size: .75rem; line-height: 1.7; margin: .5rem .25rem 0; }
+  @media (max-width: 52rem) { .download-panel { grid-template-columns: 1fr; } }
+</style>
