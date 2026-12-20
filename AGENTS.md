@@ -1,5 +1,5 @@
 <!-- antislop:start -->
-Read `DESIGN.md` and `.agents/skills/material-3/SKILL.md` for the approved MD3 direction before changing UI or copy. The current implementation plan is `docs/superpowers/plans/2026-12-20-md3-immersive.md`. Earlier reports `docs/extera-m3e-validation.md` and `docs/antislop-redesign-validation.md` describe historical designs.
+Read `DESIGN.md` and `.agents/skills/material-3/SKILL.md` for the approved immersive MD3 direction before changing UI or copy. The implementation plan is `docs/superpowers/plans/2026-12-20-md3-immersive.md`; current verification, provenance and the deferred enlarged-preview minor are in `docs/md3-immersive-validation.md`. Earlier reports `docs/extera-m3e-validation.md` and `docs/antislop-redesign-validation.md` describe historical designs.
 
 ## antislop
 For UI, copy, people, mobile layout, code comments, or a pixel clone from a reference, read these installed skill files directly (use these paths even if a same-named global skill exists):

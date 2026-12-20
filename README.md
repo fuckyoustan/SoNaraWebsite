@@ -1,6 +1,6 @@
 # SoNara Website
 
-A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), with expressive Material-inspired surfaces, self-hosted variable fonts, and genuine app screenshots. The centered three-screen opening, music/video preview, feature tabs, website accent studio, screenshot viewer, and system/light/dark selector use progressive enhancement.
+A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), rebuilt around an immersive Material You direction. Tonal surfaces, self-hosted Roboto Flex, local Material Symbols, adaptive navigation, a two-pane introduction with one genuine Music/Video preview, and six feature selectors use native HTML/CSS with progressive enhancement.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Browser tests use the configured URL's base path and cover stylesheet delivery, 320/390/768/1440px layouts, enlarged text, touch input, theme/accent persistence and blocked or invalid storage, browser chrome following explicit/system theme changes, both hero previews, all feature tabs and screenshots, gallery scroll boundaries, modal loading/errors and keyboard focus, mobile navigation, missing screenshots, no JavaScript, reduced motion, and light/dark accessibility scans across all three accents with axe. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally. Chromium checks are not a certification of every browser or assistive technology.
+The 48 Chromium browser tests use the configured URL's base path and cover stylesheet delivery; 320/390/600/840/1200/1600px layouts; enlarged text, including a 1440x800 rail with 200% root text; touch; appearance persistence, migration and blocked storage; browser chrome; rapid preview/feature selection; all screenshots; gallery boundaries; dialog loading/errors and keyboard focus; mobile navigation; no JavaScript; reduced motion; and axe scans across all six theme/accent pairs. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally. These checks are not certification of every browser or assistive technology.
 
 Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutdown after building. Use the pinned Node release for reproducible builds; the error is not treated as a successful build.
 
@@ -32,7 +32,8 @@ Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutd
 - `src/data/site.ts`: product copy, features, screenshots, Android requirements, and fallback download links.
 - `config.primaryDownloadUrl` is the single primary download destination. Primary cards omit `href`; secondary cards provide their own URL. A resolved release replaces that configuration once during page composition.
 - `src/lib/github.ts`: fetches the latest stable **SoNara** release at build time, with a five-second timeout. API failure, rate limits, or no stable release retain the configured links and static development message. No API calls or telemetry run in visitors' browsers.
-- `src/styles/tokens.css`: dark/light Material color roles, spacing, expressive corners, and motion durations.
+- `src/styles/tokens.css`: generated light/dark MD3 color roles, 15 typography roles, spacing, shape, state and motion tokens.
+- `src/data/navigation.ts`: shared Overview, Features, Screenshots and Download destinations for the rail and native navigation sheet.
 - `public/screenshots/`: optimized WebP images from the app repository. Preserve alt text when adding images.
 - `public/og-image.png` and `public/favicon.svg`: website sharing card and typographic browser icon.
 
@@ -52,26 +53,26 @@ Screenshots come from `fuckyoustan/SoNara/Assets` at source commit `fb820d2c9788
 
 SoNara's source repository currently contains upstream **Flow** branding in its README and screenshots. These genuine screenshots are retained rather than relabeled or edited to imply a newer SoNara interface. Flow and its contributors are credited in the [app repository](https://github.com/fuckyoustan/SoNara), whose [GPL-3.0 license](https://github.com/fuckyoustan/SoNara/blob/main/License) governs those assets. The website header uses a text wordmark; its favicon is a typographic site identifier.
 
-Inter and Space Grotesk are self-hosted via Fontsource and distributed under the SIL Open Font License. The `css-what` dependency is overridden to its patched 8.1 release to address the transitive selector parser advisories without downgrading Astro.
+Roboto Flex is self-hosted via Fontsource under the SIL Open Font License. Official Material Symbols SVGs are local, base-aware assets under Apache 2.0; see [`public/icons/README.md`](public/icons/README.md) and its license. Development-only Material Color Utilities generate the static Jade, Lavender and Clay Tonal Spot schemes; visitors do not run a color-generation library. The `css-what` dependency override retains its patched 8.1 release without downgrading Astro.
 
 ## Implementation decisions and review
 
 - Bash was unavailable, so execution progress was recorded manually. Automated task-script bookkeeping was unavailable.
-- Tasks 3–6 share layout, data, and browser checks and were committed together. This makes their history less granular.
+- The approved four-stage MD3 plan has separate foundation, product-exploration and supporting-surface commits, followed by a regression-tested review fix and delivery documentation.
 - With no published APK and issues disabled, the site uses the releases index, source, and commit history. A direct APK requires an app release.
 - The upstream Flow logo was replaced by a website text wordmark and typographic favicon. A final SoNara app icon remains to be supplied; genuine screenshot branding is preserved.
 - The initial GitHub Pages URL assumption was replaced with the owner's Vercel production URL after deployment exposed broken asset paths. Other hosts need `PUBLIC_SITE_URL` and a rebuild.
 - Node 22.24.0 avoids the observed Windows shutdown crash. Reproducing the build requires the documented compatible runtime.
 - The patched `css-what` override avoids a framework downgrade. It needs maintenance until the dependency chain updates.
 
-The initial independent review found a duplicated primary fallback destination. It is derived from configuration, with regression tests for fallback and resolved-release URLs and a browser assertion matching the download card to JSON-LD. The redesign also updates the mobile menu's accessible action label when it opens or closes.
+The primary download destination is derived from configuration, with regression tests for fallback/resolved-release URLs and agreement between hero, download card and JSON-LD. The final independent MD3 review found that enlarged desktop rail actions could be unreachable; internal scrolling fixes this, with a regression that failed first and then passed. One minor remains: preview copy can change the stage height by 40px at 320/390px with 200% root text. Content remains usable; default-size preview stability is covered.
 
 ## Antislop redesign
 
 The official `antislop-ai` 4.1.2 skills are installed for this project under `.opencode/skills/`, with their OpenCode pointer in `AGENTS.md`. The installer requires a terminal, so installation used the package's own project-target installer functions. No global preference or dependency was added. The owner selected During for this session; future sessions resolve their mode through the installed core skill.
 
-[`DESIGN.md`](DESIGN.md) records the extera-inspired centered product direction, graphite/paper surfaces, lavender default, and reasons for the layout, type, geometry, and motion. The appearance studio switches the website between Lavender, Sage, and Clay; it never recolors app screenshots or changes the Android app. The preview switches genuine screenshots, not audio/video playback. Mouse-only tilt stops for reduced motion. Theme/accent preferences use optional local storage, and controls continue to work if storage is blocked.
+[`DESIGN.md`](DESIGN.md) records the approved immersive MD3 direction and reasons for color, layout, type, geometry and bounded motion. The compact appearance dialog offers Jade (default), Lavender and Clay plus System/Light/Dark. Stored Sage migrates to Jade; valid preferences survive reload and controls still work with blocked storage. Appearance never recolors genuine screenshots or changes the Android app. Music/Video switches screenshots, not playback. There is no tilt or perpetual animation.
 
-The [exteraWebsite](https://github.com/exteraSquad/exteraWebsite) reference informed the concise centered opening, layered screens, and broad feature inspection. No reference assets or source components were copied. [Material Web's theming](https://github.com/material-components/material-web/tree/main/docs/theming) and [button documentation](https://github.com/material-components/material-web/blob/main/docs/components/button.md) informed semantic CSS color/type/shape roles, action hierarchy, and state layers. Material Web is in maintenance mode and is not a complete M3 Expressive toolkit; this is native Astro/CSS, not a claim of using or fully implementing its component library. No new runtime dependency was introduced.
+The installed `hamen/material-3-skill` is pinned in `skills-lock.json` and supplies the MD3 platform/token/adaptive guidance. This is native Astro/CSS, not Compose, Flutter or a complete Material Web component-library implementation. Material Web is in maintenance mode. Official Material page access had rendering/fetch limitations, documented in the validation report. The earlier extera-inspired composition is historical, not the current target; no reference assets or source components were copied.
 
-See the current complete [Delivery Gate and click-through evidence](docs/extera-m3e-validation.md). The [earlier redesign report](docs/antislop-redesign-validation.md) remains a historical record; its three deferred minor items (privacy URL, hero copy duplication, and fixed browser chrome tint) are addressed by the current implementation.
+See the current [MD3 validation, full Delivery Gate and click-through evidence](docs/md3-immersive-validation.md). The [extera report](docs/extera-m3e-validation.md) and [earlier redesign report](docs/antislop-redesign-validation.md) describe historical designs. A repository push does not prove a live Vercel rollout.

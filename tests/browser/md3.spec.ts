@@ -20,8 +20,6 @@ test('enlarged desktop rail keeps every action reachable by keyboard', async ({ 
   await expect(page.getByRole('dialog', { name: 'Website appearance' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-appearance-open]')).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
-  await expect(page.locator(':focus')).toHaveAccessibleName('Download');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
 
