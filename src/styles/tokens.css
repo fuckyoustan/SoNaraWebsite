@@ -54,6 +54,23 @@
   --duration-short: 180ms;
   --duration-medium: 320ms;
   --duration-long: 550ms;
+  /* Material system roles shared by native Astro components. */
+  --md-sys-color-primary: var(--color-primary);
+  --md-sys-color-on-primary: var(--color-on-primary);
+  --md-sys-color-primary-container: var(--color-primary-container);
+  --md-sys-color-on-primary-container: var(--color-on-primary-container);
+  --md-sys-color-surface: var(--color-surface);
+  --md-sys-color-on-surface: var(--color-on-surface);
+  --md-sys-color-surface-container: var(--color-surface-container);
+  --md-sys-shape-corner-small: .5rem;
+  --md-sys-shape-corner-medium: .75rem;
+  --md-sys-shape-corner-large: 1rem;
+  --md-sys-shape-corner-extra-large: 1.75rem;
+  --md-sys-shape-corner-full: 999px;
+  --md-ref-typeface-brand: var(--font-display);
+  --md-ref-typeface-plain: var(--font-sans);
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-label-large-size: .875rem;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;

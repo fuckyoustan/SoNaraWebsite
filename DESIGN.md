@@ -8,14 +8,15 @@ Reading this as: an Android music and video landing page for people who want the
 
 - Warm graphite and paper neutrals make the site feel like a listening space; lavender is the retained M3 seed accent, used for the primary action and product stage rather than glows everywhere.
 - Space Grotesk carries the large, rounded, conversational headlines, echoing Android's geometric interfaces; Inter keeps descriptions and controls readable at small sizes. Both stay self-hosted.
-- An oversized editorial headline leads into a wide, interactive app stage: the product, rather than invented statistics or floating labels, is the focal point.
+- A centered SoNara headline and concise introduction lead directly to download/source actions, then a layered trio of genuine screens. This follows the owner's exteraWebsite reference without copying its assets, colors, claims or implementation.
 - Real music and video previews are switchable, so visitors can see both halves of the app. This is a screenshot preview, not a pretend web player.
 - Fine-pointer tilt gives the phone a small physical response; it stops when the pointer leaves and is disabled for touch and reduced motion. No endless animation.
-- Feature tabs group six genuine capabilities; a broad panel provides context without a nested card grid.
+- Feature tabs group six genuine capabilities; a selected rail beside a broad screenshot field gives the product room without a nested card grid.
+- A live appearance studio offers Lavender, Sage and Clay website accents. It explicitly distinguishes website customization from the app screenshots, which are never artificially recolored. Material Web's semantic color/type/shape roles and filled/tonal/text hierarchy guide the native implementation; the maintenance-mode library is not presented as a complete M3E runtime.
 - The privacy section uses a quiet, contrasting reading surface and plain facts instead of a decorative pseudo-network diagram.
 - A scrollable screenshot contact sheet becomes a full-size native dialog on selection. Arrow controls and keyboard navigation provide the same actions as touch.
 - Download choices share one release destination, with source access as a secondary action. Unavailable release information uses the existing honest fallback.
-- System, light, and dark appearance controls respect the visitor's choice and remember it only on their device. Storage failure never blocks the page.
+- System, light, and dark appearance controls respect the visitor's choice and remember it only on their device. Storage failure never blocks the page. Browser theme-color follows the effective theme, including system changes.
 - Pill geometry identifies selectable controls and the primary action; open text sections, square-edged dividers, and generously rounded product surfaces establish different levels of hierarchy.
 - Spacing varies: a compact factual line after the hero, generous feature inspection, a shorter privacy reading interval, and an emphatic download close.
 - Shadows mark only the phone and modal elevation; surfaces are matte. Arrows are reserved for actual previous/next actions. No new image, logo, avatar, testimonial, or metric is generated.

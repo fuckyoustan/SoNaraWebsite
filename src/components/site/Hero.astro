@@ -7,85 +7,62 @@ const { config } = Astro.props;
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
     <div class="hero__intro">
-      <h1 id="hero-title" class="display">Less noise.<br />More <em>your thing.</em></h1>
+      <h1 id="hero-title" class="display">SoNara</h1>
       <div class="hero__copy">
-        <p>Videos for your curiosity.<br />Music for everything else.</p>
-        <p class="hero__description">A YouTube and YouTube Music client for Android. Your recommendations stay on your phone.</p>
-        <a class="button button--primary" href={config.primaryDownloadUrl}>Download SoNara</a>
-        <a class="hero__source" href={config.repositoryUrl}>View source on GitHub</a>
+        <p class="hero__tagline">Your music. Your videos.<br /><em>Your kind of Android app.</em></p>
+        <p class="hero__description">{config.description}</p>
+        <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}>Download SoNara</a>
+        <a class="button button--tonal hero__source" href={config.repositoryUrl}>View source</a></div>
       </div>
     </div>
     <div class="hero__visual" data-product-stage>
       <div class="hero__stage-copy">
-        <p class="stage-label">One app. Both moods.</p>
-        <p class="stage-title">Stay for<br />the <span>listening.</span></p>
-        <p class="stage-description" data-preview-description>Background playback, synced lyrics, and a queue that goes with you.</p>
         <div class="preview-controls js-only" role="group" aria-label="App preview">
           <button type="button" aria-label="Preview music" aria-pressed="true" data-preview="music">Music</button>
           <button type="button" aria-label="Preview video" aria-pressed="false" data-preview="video">Video</button>
         </div>
-        <small>Real screens from the Android app.</small>
+        <p class="stage-description" data-preview-description>Background playback, synced lyrics, and a queue that goes with you.</p>
       </div>
       <div class="hero__phones">
         <div class="hero__halo" aria-hidden="true"></div>
+        <div class="device device--companion device--left" aria-hidden="true"><div class="device__screen"><AppScreenshot src="/screenshots/home.webp" alt="" /></div></div>
+        <div class="device device--companion device--right" aria-hidden="true"><div class="device__screen"><AppScreenshot src="/screenshots/your-taste.webp" alt="" /></div></div>
         <div class="device device--hero" data-tilt>
           <div class="device__screen" data-preview-panel="music"><AppScreenshot src="/screenshots/music-player.webp" alt="SoNara music player with album artwork, lyrics, and playback controls" eager /></div>
           <div class="device__screen" data-preview-panel="video" hidden><AppScreenshot src="/screenshots/video-player.webp" alt="SoNara video player and video details" /></div>
         </div>
-        <span class="preview-caption">A closer look at SoNara</span>
       </div>
+      <p class="preview-caption">Real screens from the Android app. A preview, not a web player.</p>
     </div>
     <div class="hero__footnote"><span>Made for Android 8.0 and up</span><a href="#features">Take a closer look</a><span>Free and open source</span></div>
   </div>
 </section>
 <style>
-  .hero { padding: clamp(3rem, 7vw, 6.5rem) 0 0; }
-  .hero__intro { display: grid; grid-template-columns: 1.65fr 1fr; align-items: end; gap: 4rem; margin-bottom: 3.5rem; }
-  h1 em { font-style: normal; color: var(--color-primary); }
-  .hero__copy { padding-bottom: .3rem; max-width: 24rem; }
-  .hero__copy > p:first-child { margin: 0 0 1rem; font-size: 1.25rem; line-height: 1.5; }
-  .hero__description { color: var(--color-on-surface-muted); font-size: .9rem; margin-bottom: 1.5rem; }
-  .hero__source { display: flex; width: fit-content; align-items: center; margin-top: .5rem; font-size: .8rem; }
-  .hero__visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; padding: 3rem clamp(1.5rem, 6vw, 5rem); border-radius: 2rem 5rem 2rem 2rem; background: var(--stage); color: var(--stage-ink); }
-  .stage-label { margin: 0 0 1.25rem; font-size: .85rem; }
-  .stage-title { font: 500 clamp(3rem, 6.7vw, 6.5rem)/.96 var(--font-display); letter-spacing: -.065em; margin: 0 0 1.5rem; }
-  .stage-title span { display: inline-block; }
-  .stage-description { max-width: 22rem; min-height: 3.5rem; font-size: .95rem; }
-  .preview-controls { display: inline-flex; gap: .3rem; padding: .3rem; margin-top: 1rem; border: 1px solid #736282; border-radius: 2rem; }
-  .preview-controls button { min-height: 2.75rem; min-width: 6rem; border: 0; border-radius: 2rem; background: transparent; color: var(--stage-ink); padding: .6rem 1.25rem; font-size: .85rem; font-weight: 600; transition: background 180ms, transform 180ms; }
-  .preview-controls button[aria-pressed='true'] { color: #fff; background: #3a2c49; }
-  .preview-controls button:hover { box-shadow: inset 0 0 0 2px #3a2c49; }
-  .preview-controls button:focus-visible { outline-color: var(--stage-ink); }
-  .hero__stage-copy small { display: block; margin-top: .85rem; font-size: .7rem; }
-  .hero__phones { position: relative; display: grid; justify-items: center; padding: 1rem 0; perspective: 900px; min-width: 0; }
-  .hero__halo { position: absolute; top: 20%; width: 100%; max-width: 25rem; aspect-ratio: 1; border: 1px solid #a897b9; border-radius: 50%; }
-  .device--hero { width: min(17rem, 80%); transform: rotate(-4deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 260ms ease-out; }
-  .preview-caption { margin-top: 1.5rem; font-size: .7rem; }
-  .hero__footnote { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; font-size: .75rem; color: var(--color-on-surface-muted); align-items: center; }
+  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 0; }
+  .hero__intro { text-align: center; max-width: 48rem; margin: 0 auto; }
+  h1 { font-size: clamp(5rem, 13vw, 10rem); font-weight: 650; letter-spacing: -.08em; }
+  .hero__tagline { font: 500 clamp(1.5rem, 3.4vw, 2.7rem)/1.2 var(--font-display); letter-spacing: -.04em; margin: 1.4rem 0 1rem; }
+  em { color: var(--color-primary); font-style: normal; }
+  .hero__description { max-width: 34rem; margin: 0 auto; color: var(--color-on-surface-muted); font-size: .95rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+  .hero__visual { position: relative; margin-top: 2.5rem; }
+  .hero__stage-copy { text-align: center; }
+  .stage-description { max-width: 32rem; min-height: 3.3em; margin: .9rem auto 0; color: var(--color-on-surface-muted); font-size: .8rem; }
+  .preview-controls { display: inline-flex; gap: .25rem; padding: .25rem; border: 1px solid var(--color-outline); border-radius: var(--radius-full); }
+  .preview-controls button { min-height: 2.75rem; min-width: 6rem; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-on-surface); padding: .5rem 1.25rem; font-size: .85rem; font-weight: 600; transition: background 180ms, border-radius 180ms; }
+  .preview-controls button[aria-pressed='true'] { color: var(--color-on-primary); background: var(--color-primary); }
+  .preview-controls button:hover { box-shadow: inset 0 0 0 2px currentColor; border-radius: 1rem; }
+  .hero__phones { position: relative; display: grid; justify-items: center; width: min(100%, 58rem); margin: 1rem auto 0; padding: 1.5rem 0 2rem; perspective: 900px; }
+  .hero__halo { position: absolute; inset: 18% -3% 6%; background: var(--color-primary-container); border-radius: 5rem 5rem 2rem 2rem; }
+  .device--hero { z-index: 2; width: 32%; transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 260ms ease-out; }
+  .device--companion { position: absolute; top: 14%; width: 25%; }
+  .device--left { left: 8%; transform: rotate(-10deg); }
+  .device--right { right: 8%; transform: rotate(10deg); }
+  .preview-caption { text-align: center; color: var(--color-on-surface-muted); font-size: .7rem; margin: .5rem 0 1rem; }
+  .hero__footnote { display: flex; justify-content: center; gap: 2rem; padding: .7rem 0; font-size: .75rem; color: var(--color-on-surface-muted); align-items: center; flex-wrap: wrap; }
   .hero__footnote a { display: inline-flex; align-items: center; }
-  @media (max-width: 64rem) { .hero__intro { gap: 2rem; grid-template-columns: 1.3fr 1fr; } .display { font-size: clamp(3.5rem, 8vw, 6rem); } }
-  @media (max-width: 48rem) {
-    .hero__intro { grid-template-columns: 1fr; gap: 1.75rem; margin-bottom: 2.5rem; }
-    .hero__copy { max-width: 35rem; }
-    .hero__copy > p:first-child br { display: none; }
-    .hero__visual { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 2rem 1.25rem; border-top-right-radius: 3rem; }
-    .stage-title { font-size: clamp(2rem, 7vw, 3.5rem); }
-    .stage-description { font-size: .8rem; }
-    .preview-controls button { min-width: 0; padding-inline: .8rem; }
-    .device--hero { width: 90%; border-width: .3rem; border-radius: 1.6rem; }
-    .device__screen { border-radius: 1.3rem; }
-    .preview-caption { font-size: .6rem; text-align: center; }
-    .hero__footnote { flex-wrap: wrap; font-size: .65rem; }
-  }
-  @media (max-width: 34rem) {
-    .hero__visual { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
-    .stage-title br { display: none; }
-    .stage-title { font-size: 3rem; }
-    .hero__phones { margin-top: 1rem; }
-    .device--hero { width: 13rem; }
-    .hero__halo { width: 100%; max-width: 18rem; }
-    .hero__footnote > :last-child { display: none; }
-  }
+  @media (max-width: 48rem) { .hero__halo { inset-inline: 0; border-radius: 3rem 3rem 1.5rem 1.5rem; } .device { border-width: .25rem; border-radius: 1.5rem; } .device__screen { border-radius: 1.25rem; } .device--hero { width: 38%; } .device--companion { width: 29%; } .device--left { left: 3%; } .device--right { right: 3%; } }
+  @media (max-width: 34rem) { .hero__description { font-size: .85rem; } .device--hero { width: 48%; } .device--companion { width: 32%; top: 20%; } .device--left { left: 1%; transform: rotate(-6deg); } .device--right { right: 1%; transform: rotate(6deg); } .hero__footnote { gap: .5rem 1rem; font-size: .7rem; } .hero__phones { padding-top: .5rem; } }
   @media (prefers-reduced-motion: reduce) { .device--hero { transform: none; } }
 </style>
 <script>
@@ -96,8 +73,6 @@ const { config } = Astro.props;
     const mode = button.dataset.preview === 'video' ? 'video' : 'music';
     buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
     stage?.querySelectorAll<HTMLElement>('[data-preview-panel]').forEach((panel) => { panel.hidden = panel.dataset.previewPanel !== mode; });
-    const title = stage?.querySelector('.stage-title span');
-    if (title) title.textContent = mode === 'music' ? 'listening.' : 'watching.';
     const description = stage?.querySelector('[data-preview-description]');
     if (description) description.textContent = descriptions[mode];
   }));
