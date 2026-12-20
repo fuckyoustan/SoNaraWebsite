@@ -1,6 +1,7 @@
 ---
 import type { SiteConfig } from '../../data/site';
 import { withBase } from '../../lib/paths';
+import MaterialIcon from '../ui/MaterialIcon.astro';
 interface Props { config: SiteConfig }
 const { config } = Astro.props;
 const navItems = [
@@ -15,7 +16,7 @@ const navItems = [
     <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}<span class="brand__sub">for Android</span></a>
     <nav class="desktop-nav" aria-label="Primary navigation">{navItems.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
     <div class="header-actions">
-      <label class="appearance js-only"><span>Theme</span><select data-theme-select><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <button class="icon-button js-only" type="button" data-appearance-open aria-label="Website appearance"><MaterialIcon name="palette" /></button>
       <a class="button button--small button--primary site-header__download" href={config.primaryDownloadUrl}>Download</a>
       <details class="mobile-nav">
         <summary role="button" aria-label="Menu: open navigation">Menu <span aria-hidden="true">+</span></summary>
@@ -52,17 +53,6 @@ const navItems = [
   }
 </style>
 <script>
-  const select = document.querySelector<HTMLSelectElement>('[data-theme-select]');
-  if (select) {
-    select.value = document.documentElement.dataset.theme || 'system';
-    select.addEventListener('change', () => {
-      const value = select.value;
-      if (value === 'system') delete document.documentElement.dataset.theme;
-      else document.documentElement.dataset.theme = value;
-      try { localStorage.setItem('sonara-theme', value); } catch {}
-      document.dispatchEvent(new Event('sonara-theme-change'));
-    });
-  }
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   menu?.addEventListener('toggle', () => menu.querySelector('summary')?.setAttribute('aria-label', menu.open ? 'Menu: close navigation' : 'Menu: open navigation'));
   menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));

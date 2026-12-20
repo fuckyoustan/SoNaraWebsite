@@ -3,6 +3,7 @@ import type { SiteConfig } from '../data/site';
 import { buildSoftwareApplicationSchema } from '../lib/seo';
 import '../styles/global.css';
 import { withBase } from '../lib/paths';
+import AppearanceBootstrap from '../components/ui/AppearanceBootstrap.astro';
 
 interface Props {
   title: string;
@@ -21,25 +22,8 @@ const applicationSchema = buildSoftwareApplicationSchema(config);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#151516" />
-    <script is:inline>
-      document.documentElement.setAttribute('data-enhanced', '');
-      try {
-        const theme = localStorage.getItem('sonara-theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-        const accent = localStorage.getItem('sonara-accent');
-        if (['lavender', 'sage', 'clay'].includes(accent)) document.documentElement.dataset.accent = accent;
-      } catch {}
-      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-      const syncChrome = () => {
-        const theme = document.documentElement.dataset.theme;
-        const dark = theme === 'dark' || (!theme && systemTheme.matches);
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#151516' : '#faf8f3');
-      };
-      syncChrome();
-      systemTheme.addEventListener('change', syncChrome);
-      document.addEventListener('sonara-theme-change', syncChrome);
-    </script>
+    <meta name="theme-color" content="#f4fbf8" />
+    <AppearanceBootstrap />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />

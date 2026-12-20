@@ -1,57 +1,73 @@
 ---
-import AppScreenshot from '../ui/AppScreenshot.astro';
-const accents = ['Lavender', 'Sage', 'Clay'];
+import MaterialIcon from '../ui/MaterialIcon.astro';
+const accents = ['Jade', 'Lavender', 'Clay'];
 ---
-<section class="studio-section" aria-labelledby="studio-title">
-  <div class="container studio">
-    <div class="studio__copy">
-      <p class="eyebrow">Make some room for you</p>
-      <h2 id="studio-title">A different mood.<br />Still SoNara.</h2>
-      <p>The Android app brings Material 3 styling and multiple themes. Try a little of that personal touch here, on the website.</p>
-      <div class="studio__controls js-only" role="group" aria-label="Website accent">
-        {accents.map((accent, i) => <button type="button" data-accent-choice={accent.toLowerCase()} aria-label={`${accent} website accent`} aria-pressed={i === 0 ? 'true' : 'false'}><span class:list={['swatch', `swatch--${accent.toLowerCase()}`]} aria-hidden="true"></span>{accent}</button>)}
-      </div>
-      <p class="studio__status js-only" data-accent-status role="status">Lavender selected</p>
-      <p class="studio__note">Website colors only. App screenshots stay unchanged.</p>
-    </div>
-    <div class="studio__art">
-      <span class="studio__shape" aria-hidden="true"></span>
-      <div class="device studio__phone"><div class="device__screen"><AppScreenshot src="/screenshots/music-player.webp" alt="The music player in the Android app, with its original colors" /></div></div>
-      <p>Made for your Android.</p>
-    </div>
+<dialog class="appearance-panel" aria-label="Website appearance" data-appearance-dialog>
+  <div class="appearance-panel__heading"><h2>Make it yours</h2><button class="icon-button" type="button" data-appearance-close aria-label="Close appearance" autofocus><MaterialIcon name="close" /></button></div>
+  <p>Choose the website colors that feel right for you.</p>
+  <label class="theme-field"><span>Theme</span><select data-theme-select><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <p class="appearance-panel__label" id="accent-label">Color palette</p>
+  <div class="accent-choices" role="group" aria-labelledby="accent-label">
+    {accents.map((accent, i) => <button type="button" data-accent-choice={accent.toLowerCase()} aria-label={`${accent} website accent`} aria-pressed={i === 0 ? 'true' : 'false'}><span class:list={['accent-swatch', `accent-swatch--${accent.toLowerCase()}`]} aria-hidden="true"><MaterialIcon name="check" /></span>{accent}</button>)}
   </div>
-</section>
+  <p data-accent-status role="status">Jade selected</p>
+  <p class="appearance-panel__note">Website colors only. App screenshots stay unchanged.</p>
+</dialog>
 <style>
-  .studio-section { padding: 1rem 0 clamp(5rem, 9vw, 8rem); }
-  .studio { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3rem; }
-  h2 { font: 500 clamp(2.6rem, 5.5vw, 5rem)/1.05 var(--font-display); letter-spacing: -.065em; margin: 1rem 0 1.5rem; }
-  .studio__copy > p:not(.eyebrow) { max-width: 32rem; color: var(--color-on-surface-muted); }
-  .studio__controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
-  .studio__controls button { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .6rem 1rem; border: 1px solid var(--color-outline); border-radius: 1rem; background: var(--color-surface); color: var(--color-on-surface); font-size: .85rem; }
-  .studio__controls button:hover { background: var(--color-surface-container); }
-  .studio__controls button[aria-pressed='true'] { border: 2px solid var(--color-primary); padding: calc(.6rem - 1px) calc(1rem - 1px); background: var(--color-primary-container); color: var(--color-on-primary-container); font-weight: 650; }
-  .swatch { width: 1rem; height: 1rem; flex: 0 0 auto; border-radius: 50%; }
-  .swatch--lavender { background: #8763b6; } .swatch--sage { background: #567d5f; } .swatch--clay { background: #a46550; }
-  .studio__copy .studio__status { display: block; font-size: .8rem; margin: 1rem 0 .5rem; }
-  .studio__copy .studio__note { font-size: .75rem; }
-  .studio__art { position: relative; isolation: isolate; display: grid; place-items: center; padding: 2rem; border-radius: 4rem 1.5rem 4rem 1.5rem; background: var(--color-primary-container); color: var(--color-on-primary-container); overflow: hidden; }
-  .studio__shape { position: absolute; z-index: -1; width: 24rem; height: 24rem; border: 1px solid currentColor; opacity: .2; border-radius: 38%; transform: rotate(25deg); }
-  .studio__phone { width: min(12rem, 75%); transform: rotate(6deg); }
-  .studio__art p { font: 500 1.25rem var(--font-display); margin-bottom: 0; text-align: center; }
-  @media (max-width: 48rem) { .studio { grid-template-columns: 1fr; gap: 2rem; } .studio__art { padding: 2rem 1rem; } }
+  .appearance-panel { width: 30rem; }
+  .appearance-panel__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+  h2 { margin: var(--space-2) 0; font: var(--md-sys-typescale-headline-small); }
+  p { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+  .theme-field { display: grid; gap: var(--space-2); margin-block: var(--space-6); font: var(--md-sys-typescale-label-large); }
+  select { width: 100%; min-height: 3.5rem; border: 0; border-radius: var(--md-sys-shape-corner-small); padding: var(--space-4); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+  .appearance-panel__label { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); }
+  .accent-choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .accent-choices button { display: flex; flex: 1 1 6rem; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3); min-width: 3rem; min-height: 3rem; border: 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); transition: border-radius var(--duration-medium), background var(--duration-short); }
+  .accent-choices button:hover { background: var(--md-sys-color-surface-container-highest); }
+  .accent-choices button[aria-pressed='true'] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: var(--md-sys-shape-corner-extra-large); }
+  .accent-swatch { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--md-sys-shape-corner-full); }
+  .accent-swatch { color: var(--palette-on-seed); }
+  .accent-swatch--jade { background: var(--palette-jade); }
+  .accent-swatch--lavender { background: var(--palette-lavender); }
+  .accent-swatch--clay { background: var(--palette-clay); }
+  .accent-swatch :global(.material-icon) { visibility: hidden; }
+  [aria-pressed='true'] .accent-swatch :global(.material-icon) { visibility: visible; }
+  .appearance-panel__note { font: var(--md-sys-typescale-body-small); }
 </style>
 <script>
-  const choices = [...document.querySelectorAll<HTMLButtonElement>('[data-accent-choice]')];
-  const status = document.querySelector('[data-accent-status]');
+  const root = document.documentElement;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-appearance-dialog]')!;
+  const choices = [...dialog.querySelectorAll<HTMLButtonElement>('[data-accent-choice]')];
+  const select = dialog.querySelector<HTMLSelectElement>('[data-theme-select]')!;
+  let opener: HTMLElement | null = null;
+  const persist = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch {} };
   const updateAccent = (accent: string) => {
-    document.documentElement.dataset.accent = accent;
+    root.dataset.accent = accent;
     choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.accentChoice === accent)));
-    if (status) status.textContent = `${accent[0].toUpperCase()}${accent.slice(1)} selected`;
+    dialog.querySelector('[data-accent-status]')!.textContent = `${accent[0].toUpperCase()}${accent.slice(1)} selected`;
+    document.dispatchEvent(new Event('sonara-appearance-change'));
   };
-  updateAccent(document.documentElement.dataset.accent || 'lavender');
+  updateAccent(root.dataset.accent || 'jade');
+  select.value = root.dataset.theme || 'system';
   choices.forEach(button => button.addEventListener('click', () => {
     const accent = button.dataset.accentChoice!;
-    updateAccent(accent);
-    try { localStorage.setItem('sonara-accent', accent); } catch {}
+    updateAccent(accent); persist('sonara-accent', accent);
   }));
+  select.addEventListener('change', () => {
+    if (select.value === 'system') delete root.dataset.theme;
+    else root.dataset.theme = select.value;
+    persist('sonara-theme', select.value);
+    document.dispatchEvent(new Event('sonara-appearance-change'));
+  });
+  document.addEventListener('click', event => {
+    const trigger = (event.target as Element).closest<HTMLElement>('[data-appearance-open]');
+    if (!trigger || dialog.open) return;
+    opener = trigger; dialog.showModal();
+  });
+  dialog.querySelector('[data-appearance-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    const box = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 </script>

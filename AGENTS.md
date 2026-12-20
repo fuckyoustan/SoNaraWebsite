@@ -1,5 +1,5 @@
 <!-- antislop:start -->
-Read `DESIGN.md` for the website's visual direction before changing UI or copy. Current validation and the complete redesign Delivery Gate are documented in `docs/extera-m3e-validation.md`; `docs/antislop-redesign-validation.md` is the earlier historical report.
+Read `DESIGN.md` and `.agents/skills/material-3/SKILL.md` for the approved MD3 direction before changing UI or copy. The current implementation plan is `docs/superpowers/plans/2026-12-20-md3-immersive.md`. Earlier reports `docs/extera-m3e-validation.md` and `docs/antislop-redesign-validation.md` describe historical designs.
 
 ## antislop
 For UI, copy, people, mobile layout, code comments, or a pixel clone from a reference, read these installed skill files directly (use these paths even if a same-named global skill exists):

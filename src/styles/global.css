@@ -1,6 +1,5 @@
 @import './tokens.css';
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/roboto-flex/wght.css';
 
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; background: var(--color-surface); scroll-padding-top: 6rem; }
@@ -8,7 +7,7 @@ body { margin: 0; background: var(--color-surface); color: var(--color-on-surfac
 a { color: inherit; text-underline-offset: .25em; }
 a[href], button, summary, select, label[for] { cursor: pointer; }
 a[href], button, summary, select { -webkit-tap-highlight-color: transparent; }
-a[href] { min-height: 2.75rem; }
+a[href] { min-height: 3rem; }
 button, select { color: inherit; font: inherit; }
 button:disabled, select:disabled { cursor: not-allowed; opacity: .45; }
 button:active:not(:disabled), .button:active { transform: scale(.97); }
@@ -32,15 +31,23 @@ section[id] { scroll-margin-top: 5rem; }
 .device { position: relative; overflow: hidden; border: .45rem solid #343237; border-radius: 2.3rem; background: #18171a; box-shadow: var(--shadow-float); }
 .device__screen { overflow: hidden; border-radius: 1.85rem; }
 .device__screen img { width: 100%; height: auto; }
-.button { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.5rem; padding: .85rem 1.75rem; border: 1px solid transparent; border-radius: var(--md-sys-shape-corner-full); font-weight: 600; text-decoration: none; transition: transform 180ms, border-radius 180ms, background 180ms; }
+.button { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 3.5rem; padding: var(--space-4) var(--space-6); border: 0; border-radius: var(--md-sys-shape-corner-full); font: var(--md-sys-typescale-label-large); text-align: center; text-decoration: none; transition: transform var(--duration-short), border-radius var(--duration-medium), background var(--duration-short); }
 .button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity 180ms; }
 .button:hover { transform: translateY(-2px); border-radius: var(--md-sys-shape-corner-large); }
 .button:hover::after { opacity: .08; }
 .button:active::after { opacity: .12; }
 .button--primary { background: var(--color-primary); color: var(--color-on-primary); }
-.button--secondary { background: transparent; border-color: var(--color-outline); color: var(--color-on-surface); }
+.button--secondary { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .button--tonal { background: var(--color-primary-container); color: var(--color-on-primary-container); }
-.button--small { min-height: 2.75rem; padding: .55rem 1.1rem; font-size: .85rem; }
+.button--small { min-height: 3rem; padding: var(--space-3) var(--space-4); }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-width: 3rem; min-height: 3rem; padding: var(--space-3); border: 0; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
+.icon-button:hover { background: var(--md-sys-color-surface-container-highest); }
+.icon-button:active { border-radius: var(--md-sys-shape-corner-medium); }
+dialog { border: 0; border-radius: var(--md-sys-shape-corner-extra-large); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); padding: var(--space-6); max-width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; }
+dialog::backdrop { background: color-mix(in srgb, var(--md-sys-color-scrim) 45%, transparent); }
+html:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { dialog[open] { animation: dialog-enter var(--duration-medium) var(--ease-emphasized); } }
+@keyframes dialog-enter { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
 .js-only { display: none !important; }
 html[data-enhanced] .js-only { display: inline-flex !important; }
 @media (max-width: 48rem) { .container { width: calc(100% - 2rem); } }

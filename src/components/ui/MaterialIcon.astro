@@ -1,0 +1,9 @@
+---
+import { withBase } from '../../lib/paths';
+interface Props { name: string; class?: string }
+const { name, class: className } = Astro.props;
+---
+<span class:list={['material-icon', className]} aria-hidden="true" style={`--icon-url: url("${withBase(`/icons/${name}.svg`)}")`}></span>
+<style>
+  .material-icon { display: inline-block; width: 1.5rem; height: 1.5rem; flex: 0 0 1.5rem; background: currentColor; mask: var(--icon-url) center / contain no-repeat; }
+</style>

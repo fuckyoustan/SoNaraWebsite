@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { openAppearance, closeAppearance } from './helpers/appearance';
 
 test('palettes work without light-dark CSS function support', async ({ page }) => {
   await page.goto('./');
@@ -15,16 +16,18 @@ test('palettes work without light-dark CSS function support', async ({ page }) =
     };
     for (const sheet of document.styleSheets) removeUnsupportedColors(sheet.cssRules);
   });
+  await openAppearance(page);
   const appearance = page.getByRole('combobox', { name: 'Theme' });
   await appearance.selectOption('light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 248, 243)');
+  const light = await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor);
+  expect(light).toBe('rgb(244, 251, 248)');
   await appearance.selectOption('dark');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 21, 22)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(14, 21, 19)');
   await appearance.selectOption('system');
   await page.emulateMedia({ colorScheme: 'dark' });
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 21, 22)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(14, 21, 19)');
   await page.emulateMedia({ colorScheme: 'light' });
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 248, 243)');
+  await expect(page.locator('body')).toHaveCSS('background-color', light);
 });
 
 test('touch movement never tilts the phone on a hybrid device', async ({ page }) => {
@@ -81,11 +84,13 @@ test('mobile menu accessible name starts with its visible label', async ({ page 
 
 test('appearance changes the actual palette and persists across reloads', async ({ page }) => {
   await page.goto('./');
+  await openAppearance(page);
   const appearance = page.getByRole('combobox', { name: 'Theme' });
   await appearance.selectOption('light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   const light = await page.locator('body').evaluate((node) => getComputedStyle(node).backgroundColor);
   await page.reload();
+  await openAppearance(page);
   await expect(appearance).toHaveValue('light');
   await appearance.selectOption('dark');
   const dark = await page.locator('body').evaluate((node) => getComputedStyle(node).backgroundColor);
@@ -139,8 +144,10 @@ test('appearance and previews still work when local storage is blocked', async (
     Object.defineProperty(Storage.prototype, 'setItem', { value: () => { throw new Error('Storage disabled'); } });
   });
   await page.goto('./');
+  await openAppearance(page);
   await page.getByRole('combobox', { name: 'Theme' }).selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await closeAppearance(page);
   await page.getByRole('button', { name: 'Preview video' }).click();
   await expect(page.locator('[data-preview-panel="video"]')).toBeVisible();
 });
