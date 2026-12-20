@@ -1,62 +1,83 @@
 ---
 import type { SiteConfig } from '../../data/site';
+import { navItems } from '../../data/navigation';
 import { withBase } from '../../lib/paths';
 import MaterialIcon from '../ui/MaterialIcon.astro';
 interface Props { config: SiteConfig }
 const { config } = Astro.props;
-const navItems = [
-  { label: 'Features', href: '#features' },
-  { label: 'Privacy', href: '#privacy' },
-  { label: 'Screenshots', href: '#screenshots' },
-  { label: 'Changelog', href: '#changelog' },
-];
 ---
 <header class="site-header">
-  <div class="container site-header__inner">
-    <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}<span class="brand__sub">for Android</span></a>
-    <nav class="desktop-nav" aria-label="Primary navigation">{navItems.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
-    <div class="header-actions">
-      <button class="icon-button js-only" type="button" data-appearance-open aria-label="Website appearance"><MaterialIcon name="palette" /></button>
-      <a class="button button--small button--primary site-header__download" href={config.primaryDownloadUrl}>Download</a>
-      <details class="mobile-nav">
-        <summary role="button" aria-label="Menu: open navigation">Menu <span aria-hidden="true">+</span></summary>
-        <nav aria-label="Mobile navigation">{navItems.map((item) => <a href={item.href}>{item.label}</a>)}<a href={config.primaryDownloadUrl}>Download SoNara</a></nav>
-      </details>
-    </div>
+  <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}<span>for Android</span></a>
+  <nav class="navigation-rail" data-nav-rail aria-label="Primary navigation">
+    {navItems.map((item, i) => <a href={item.href} data-section-link aria-current={i === 0 ? 'location' : undefined}><span class="nav-indicator"><MaterialIcon name={item.icon} /></span>{item.label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <button class="icon-button js-only" type="button" data-appearance-open aria-label="Website appearance"><MaterialIcon name="palette" /></button>
+    <button class="menu-trigger icon-button js-only" type="button" data-mobile-menu-open aria-label="Menu: open navigation" aria-haspopup="dialog"><MaterialIcon name="menu" /><span>Menu</span></button>
   </div>
+  <noscript><nav class="fallback-navigation" aria-label="Section navigation">{navItems.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
 </header>
+<dialog class="navigation-sheet" aria-label="Site navigation" data-navigation-dialog>
+  <div class="navigation-sheet__heading"><h2>Where to?</h2><button class="icon-button" type="button" data-navigation-close aria-label="Close navigation" autofocus><MaterialIcon name="close" /></button></div>
+  <nav aria-label="Mobile navigation">{navItems.map((item, i) => <a href={item.href} data-section-link aria-current={i === 0 ? 'location' : undefined}><MaterialIcon name={item.icon} /><span>{item.label}</span></a>)}</nav>
+</dialog>
 <style>
-  .site-header { position: sticky; z-index: 20; top: 0; background: var(--color-surface); border-bottom: 1px solid var(--color-outline-variant); }
-  .site-header__inner, .header-actions, .desktop-nav { display: flex; align-items: center; gap: 1.25rem; }
-  .site-header__inner { min-height: 5rem; justify-content: space-between; flex-wrap: wrap; row-gap: .5rem; }
-  .header-actions { flex-wrap: wrap; }
-  .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font: 650 1.6rem var(--font-display); letter-spacing: -.06em; }
-  .brand__sub { font: 400 .72rem var(--font-sans); letter-spacing: 0; color: var(--color-on-surface-muted); border-left: 1px solid var(--color-outline-variant); padding-left: .75rem; }
-  .desktop-nav { gap: 1.5rem; margin-left: auto; margin-right: 1rem; }
-  nav a { display: flex; align-items: center; text-decoration: none; font-size: .8rem; color: var(--color-on-surface-muted); }
-  nav a:hover { color: var(--color-on-surface); text-decoration: underline; }
-  .appearance select { width: 5.4rem; min-height: 2.75rem; border: 1px solid var(--color-outline); border-radius: .75rem; padding: .4rem; background: var(--color-surface); font-size: .75rem; }
-  .appearance { align-items: center; gap: .4rem; font-size: .7rem; color: var(--color-on-surface-muted); }
-  .mobile-nav { display: none; }
-  summary { min-height: 2.75rem; padding: .55rem .5rem; list-style: none; font-size: .85rem; }
-  summary::-webkit-details-marker { display: none; }
-  summary span { display: inline-block; font-size: 1.1rem; margin-left: .4rem; transition: transform 180ms; }
-  .mobile-nav[open] summary span { transform: rotate(45deg); }
-  summary:hover { text-decoration: underline; }
-  @media (max-width: 64rem) { .brand__sub { display: none; } .desktop-nav { gap: 1rem; } .header-actions { gap: .5rem; } }
-  @media (max-width: 52rem) {
-    .site-header__inner { min-height: 4.25rem; }
-    .desktop-nav, .site-header__download { display: none; }
-    .mobile-nav { display: block; }
-    .mobile-nav nav { position: absolute; top: 100%; left: 0; right: 0; padding: 1rem; border-bottom: 1px solid var(--color-outline); background: var(--color-surface); box-shadow: 0 1rem 1rem #00000015; }
-    .mobile-nav nav a { min-height: 3rem; padding-inline: 1rem; }
+  .site-header { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--md-sys-color-surface); }
+  .brand { display: inline-flex; flex-direction: column; justify-content: center; text-decoration: none; font: var(--md-sys-typescale-title-large); font-weight: 650; }
+  .brand span { font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant); }
+  .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+  .navigation-rail { display: none; }
+  .menu-trigger { font: var(--md-sys-typescale-label-large); }
+  .navigation-sheet { width: 24rem; }
+  .navigation-sheet__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+  h2 { font: var(--md-sys-typescale-headline-small); margin: 0; min-width: 0; }
+  .navigation-sheet nav { display: grid; gap: var(--space-2); }
+  .navigation-sheet a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--md-sys-shape-corner-large); font: var(--md-sys-typescale-label-large); text-decoration: none; }
+  .navigation-sheet a:hover { background: var(--md-sys-color-surface-container-highest); }
+  .navigation-sheet a[aria-current] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+  .navigation-sheet a[aria-current] { font-weight: 750; }
+  .fallback-navigation { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .fallback-navigation a { display: inline-flex; align-items: center; }
+  @media (min-width: 75rem) and (min-height: 40rem) {
+    .site-header { position: fixed; inset: 0 auto 0 0; width: 6.5rem; padding: var(--space-6) var(--space-2); flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: var(--space-8); background: var(--md-sys-color-surface-container-low); }
+    .brand { text-align: center; font: var(--md-sys-typescale-title-medium); font-weight: 650; }
+    .navigation-rail { display: flex; flex-direction: column; width: 100%; gap: var(--space-3); }
+    .navigation-rail a { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding-block: var(--space-2); text-decoration: none; font: var(--md-sys-typescale-label-medium); }
+    .nav-indicator { display: grid; place-items: center; width: 3.5rem; height: 2rem; border-radius: var(--md-sys-shape-corner-full); transition: background var(--duration-short), border-radius var(--duration-medium); }
+    .navigation-rail a:hover .nav-indicator { background: var(--md-sys-color-surface-container-highest); }
+    .navigation-rail a[aria-current] { font-weight: 750; }
+    .navigation-rail a[aria-current] .nav-indicator { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: var(--md-sys-shape-corner-medium); }
+    .header-actions { margin-top: auto; justify-content: center; }
+    .header-actions .menu-trigger { display: none !important; }
+    .fallback-navigation { display: none; }
   }
+  @media (max-height: 32rem) { .site-header { position: relative; } }
 </style>
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
-  menu?.addEventListener('toggle', () => menu.querySelector('summary')?.setAttribute('aria-label', menu.open ? 'Menu: close navigation' : 'Menu: open navigation'));
-  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  import { navItems } from '../../data/navigation';
+  const dialog = document.querySelector<HTMLDialogElement>('[data-navigation-dialog]')!;
+  const trigger = document.querySelector<HTMLButtonElement>('[data-mobile-menu-open]')!;
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('[data-navigation-close]')!.addEventListener('click', () => dialog.close());
+  dialog.querySelectorAll('a').forEach(link => link.addEventListener('click', () => dialog.close()));
+  dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+  dialog.addEventListener('click', event => {
+    const box = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
   });
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+  const sections = navItems.map(item => document.querySelector<HTMLElement>(item.href)!);
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const marker = innerHeight * .4;
+    const current = [...sections].reverse().find(section => section.getBoundingClientRect().top <= marker) || sections[0];
+    links.forEach(link => {
+      if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
 </script>

@@ -34,11 +34,11 @@ if (validationErrors.length > 0) {
     <Hero config={config} />
     <ValueStrip />
     <FeatureShowcase features={siteData.features} />
-    <AppearanceStudio />
     <PrivacySection config={config} />
     <ScreenshotGallery screenshots={siteData.screenshots} />
     <DownloadPanel config={config} options={siteData.downloadOptions} release={release} />
     <ChangelogPreview config={config} entries={changelog} />
   </main>
   <Footer config={siteData.config} />
+  <AppearanceStudio />
 </BaseLayout>

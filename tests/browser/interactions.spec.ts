@@ -30,14 +30,14 @@ test('palettes work without light-dark CSS function support', async ({ page }) =
   await expect(page.locator('body')).toHaveCSS('background-color', light);
 });
 
-test('touch movement never tilts the phone on a hybrid device', async ({ page }) => {
+test('pointer movement keeps the genuine preview still on a hybrid device', async ({ page }) => {
   await page.goto('./');
   expect(await page.evaluate(() => matchMedia('(pointer: fine)').matches)).toBe(true);
   const stage = page.locator('[data-product-stage]');
   await stage.dispatchEvent('pointermove', { pointerType: 'mouse', clientX: 100, clientY: 100 });
-  await expect.poll(() => page.locator('[data-tilt]').evaluate((node) => node.style.getPropertyValue('--tilt-y'))).not.toBe('');
   await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 150, clientY: 150 });
-  await expect.poll(() => page.locator('[data-tilt]').evaluate((node) => node.style.getPropertyValue('--tilt-y'))).toBe('');
+  await expect(page.locator('[data-tilt]')).toHaveCount(0);
+  await expect(stage.locator('.device')).toHaveCSS('transform', 'none');
 });
 
 test('obsolete screenshot events cannot change the selected image state', async ({ page }) => {
@@ -76,10 +76,10 @@ test('obsolete screenshot events cannot change the selected image state', async 
 test('mobile menu accessible name starts with its visible label', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  const menu = page.locator('.mobile-nav summary');
+  const menu = page.locator('[data-mobile-menu-open]');
   await expect(menu).toHaveAccessibleName(/^Menu\b.*open/i);
   await menu.click();
-  await expect(menu).toHaveAccessibleName(/^Menu\b.*close/i);
+  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
 });
 
 test('appearance changes the actual palette and persists across reloads', async ({ page }) => {
@@ -167,18 +167,18 @@ test('all feature choices show the matching panel and support Home and End', asy
   await expect(tabs.last()).toBeFocused();
 });
 
-test('phone responds to a fine pointer and stops under reduced motion', async ({ page }) => {
+test('reduced motion changes real panels immediately without pointer effects', async ({ page }) => {
   await page.goto('./');
   const stage = page.locator('[data-product-stage]');
-  const phone = page.locator('[data-tilt]');
   await stage.scrollIntoViewIfNeeded();
   const bounds = await stage.boundingBox();
   await page.mouse.move(bounds!.x + bounds!.width * .8, bounds!.y + 10);
-  await expect.poll(() => phone.evaluate((node) => node.style.getPropertyValue('--tilt-y'))).not.toBe('');
+  await expect(page.locator('[data-tilt]')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect.poll(() => phone.evaluate((node) => node.style.getPropertyValue('--tilt-y'))).toBe('');
+  await page.getByRole('button', { name: 'Preview video' }).click();
   await page.mouse.move(bounds!.x + 20, bounds!.y + 20);
-  await expect(phone).toHaveCSS('transform', 'none');
+  await expect(stage.locator('.device')).toHaveCSS('transform', 'none');
+  expect(await stage.evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
 test('dialog buttons navigate in both directions and show a recoverable image error', async ({ page }) => {
@@ -200,7 +200,7 @@ test('mobile menu supports Escape and every visible control has a touch target',
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('./');
   await page.getByRole('button', { name: 'Menu: open navigation' }).click();
-  await expect(page.getByRole('button', { name: 'Menu: close navigation' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Menu: open navigation' })).toBeFocused();
   const tooSmall = await page.locator('a[href], button, select, summary').evaluateAll((nodes) => nodes.filter((node) => {
@@ -246,16 +246,19 @@ test('navigation and download links activate their declared destinations', async
   });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    if (width === 390) await page.getByRole('button', { name: 'Menu: open navigation' }).click();
-    const links = await page.locator('a[href]:visible:not([data-gallery-item]):not(.skip-link)').elementHandles();
+    const links = await page.locator('a[href]:visible:not(dialog a):not([data-gallery-item]):not(.skip-link)').elementHandles();
     for (const link of links) {
-      // Mobile navigation closes on selection; reopen it before its next link.
-      if (await link.evaluate((node) => !!(node as Element).closest('.mobile-nav'))) {
-        await page.locator('.mobile-nav').evaluate((node) => { (node as HTMLDetailsElement).open = true; });
-      }
       const href = await link.evaluate((node) => (node as HTMLAnchorElement).href);
       await link.click();
       await expect(page.locator('html')).toHaveAttribute('data-activated-href', href);
+    }
+    if (width === 390) {
+      for (const link of await page.locator('[data-navigation-dialog] a').all()) {
+        await page.locator('[data-mobile-menu-open]').click();
+        const href = await link.evaluate(node => (node as HTMLAnchorElement).href);
+        await link.click();
+        await expect(page.locator('html')).toHaveAttribute('data-activated-href', href);
+      }
     }
   }
 });
@@ -278,7 +281,7 @@ test('touch users can change previews and open screenshots without pointer effec
   await page.goto(baseURL!);
   await page.getByRole('button', { name: 'Preview video' }).tap();
   await expect(page.locator('[data-preview-panel="video"]')).toBeVisible();
-  expect(await page.locator('[data-tilt]').evaluate((node) => node.style.getPropertyValue('--tilt-y'))).toBe('');
+  await expect(page.locator('[data-tilt]')).toHaveCount(0);
   await page.getByRole('link', { name: 'Enlarge Home feed' }).tap();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Close', exact: true }).tap();

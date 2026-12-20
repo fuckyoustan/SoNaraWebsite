@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://appsonara.vercel.app/';
 const siteBase = new URL(siteUrl).pathname;
 
-for (const width of [320, 390, 768, 1440]) {
+for (const width of [320, 390, 600, 840, 1200, 1600]) {
   test(`page works at ${width}px without overflow or broken images`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = [];
@@ -39,8 +39,8 @@ test('features support arrow keys and mobile navigation closes after selection',
   await expect(page.getByRole('tabpanel')).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Menu: open navigation' }).click();
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Privacy' }).click();
-  await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open');
+  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeHidden();
 });
 
 test('content and download remain visible without JavaScript', async ({ browser, baseURL }) => {
@@ -58,7 +58,7 @@ test('reduced motion leaves reveals readable and removes animation', async ({ pa
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   expect(await page.locator('[data-reveal]').evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).opacity === '1'))).toBe(true);
-  expect(await page.locator('.hero__halo').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+  expect(await page.locator('[data-product-stage]').evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
 test('metadata and local assets use the configured project URL', async ({ page }) => {

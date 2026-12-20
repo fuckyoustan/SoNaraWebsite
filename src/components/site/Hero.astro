@@ -1,92 +1,74 @@
 ---
 import type { SiteConfig } from '../../data/site';
 import AppScreenshot from '../ui/AppScreenshot.astro';
+import MaterialIcon from '../ui/MaterialIcon.astro';
 interface Props { config: SiteConfig }
 const { config } = Astro.props;
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container">
+<section id="overview" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__layout">
     <div class="hero__intro">
       <h1 id="hero-title" class="display">SoNara</h1>
-      <div class="hero__copy">
-        <p class="hero__tagline">Your music. Your videos.<br /><em>Your kind of Android app.</em></p>
-        <p class="hero__description">{config.description}</p>
-        <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}>Download SoNara</a>
-        <a class="button button--tonal hero__source" href={config.repositoryUrl}>View source</a></div>
-      </div>
+      <p class="hero__tagline">Stay for the music.<br /><em>Watch what you love.</em></p>
+      <p class="hero__description">{config.description}</p>
+      <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--tonal" href={config.repositoryUrl}>View source</a></div>
+      <p class="hero__requirement">Free and open source. Android 8.0 and up.</p>
+      <a class="hero__closer" href="#features">Take a closer look</a>
     </div>
     <div class="hero__visual" data-product-stage>
-      <div class="hero__stage-copy">
-        <div class="preview-controls js-only" role="group" aria-label="App preview">
-          <button type="button" aria-label="Preview music" aria-pressed="true" data-preview="music">Music</button>
-          <button type="button" aria-label="Preview video" aria-pressed="false" data-preview="video">Video</button>
-        </div>
-        <p class="stage-description" data-preview-description>Background playback, synced lyrics, and a queue that goes with you.</p>
+      <div class="preview-controls js-only" role="group" aria-label="App preview">
+        <button type="button" aria-label="Preview music" aria-pressed="true" data-preview="music"><MaterialIcon name="check" />Music</button><button type="button" aria-label="Preview video" aria-pressed="false" data-preview="video"><MaterialIcon name="check" />Video</button>
       </div>
-      <div class="hero__phones">
-        <div class="hero__halo" aria-hidden="true"></div>
-        <div class="device device--companion device--left" aria-hidden="true"><div class="device__screen"><AppScreenshot src="/screenshots/home.webp" alt="" /></div></div>
-        <div class="device device--companion device--right" aria-hidden="true"><div class="device__screen"><AppScreenshot src="/screenshots/your-taste.webp" alt="" /></div></div>
-        <div class="device device--hero" data-tilt>
-          <div class="device__screen" data-preview-panel="music"><AppScreenshot src="/screenshots/music-player.webp" alt="SoNara music player with album artwork, lyrics, and playback controls" eager /></div>
-          <div class="device__screen" data-preview-panel="video" hidden><AppScreenshot src="/screenshots/video-player.webp" alt="SoNara video player and video details" /></div>
-        </div>
+      <div class="hero__preview-copy"><p class="preview-title" data-preview-title>Make room for music.</p><p data-preview-description>Background playback, synced lyrics, and a queue that goes with you.</p></div>
+      <div class="device device--hero">
+        <div class="device__screen" data-preview-panel="music"><AppScreenshot src="/screenshots/music-player.webp" alt="SoNara music player with album artwork, lyrics, and playback controls" eager /></div>
+        <div class="device__screen" data-preview-panel="video" hidden><AppScreenshot src="/screenshots/video-player.webp" alt="SoNara video player and video details" /></div>
       </div>
-      <p class="preview-caption">Real screens from the Android app. A preview, not a web player.</p>
+      <p class="preview-caption">Real screens from the Android app.<br />Select Music or Video to change the preview.</p>
     </div>
-    <div class="hero__footnote"><span>Made for Android 8.0 and up</span><a href="#features">Take a closer look</a><span>Free and open source</span></div>
   </div>
 </section>
 <style>
-  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 0; }
-  .hero__intro { text-align: center; max-width: 48rem; margin: 0 auto; }
-  h1 { font-size: clamp(5rem, 13vw, 10rem); font-weight: 650; letter-spacing: -.08em; }
-  .hero__tagline { font: 500 clamp(1.5rem, 3.4vw, 2.7rem)/1.2 var(--font-display); letter-spacing: -.04em; margin: 1.4rem 0 1rem; }
-  em { color: var(--color-primary); font-style: normal; }
-  .hero__description { max-width: 34rem; margin: 0 auto; color: var(--color-on-surface-muted); font-size: .95rem; }
-  .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
-  .hero__visual { position: relative; margin-top: 2.5rem; }
-  .hero__stage-copy { text-align: center; }
-  .stage-description { max-width: 32rem; min-height: 3.3em; margin: .9rem auto 0; color: var(--color-on-surface-muted); font-size: .8rem; }
-  .preview-controls { display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 100%; gap: .25rem; padding: .25rem; border: 1px solid var(--color-outline); border-radius: var(--radius-full); }
-  .preview-controls button { min-height: 2.75rem; min-width: 6rem; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-on-surface); padding: .5rem 1.25rem; font-size: .85rem; font-weight: 600; transition: background 180ms, border-radius 180ms; }
-  .preview-controls button[aria-pressed='true'] { color: var(--color-on-primary); background: var(--color-primary); }
-  .preview-controls button:hover { box-shadow: inset 0 0 0 2px currentColor; border-radius: 1rem; }
-  .hero__phones { position: relative; display: grid; justify-items: center; width: min(100%, 58rem); margin: 1rem auto 0; padding: 1.5rem 0 2rem; perspective: 900px; }
-  .hero__halo { position: absolute; inset: 18% -3% 6%; background: var(--color-primary-container); border-radius: 5rem 5rem 2rem 2rem; }
-  .device--hero { z-index: 2; width: 32%; transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 260ms ease-out; }
-  .device--companion { position: absolute; top: 14%; width: 25%; }
-  .device--left { left: 8%; transform: rotate(-10deg); }
-  .device--right { right: 8%; transform: rotate(10deg); }
-  .preview-caption { text-align: center; color: var(--color-on-surface-muted); font-size: .7rem; margin: .5rem 0 1rem; }
-  .hero__footnote { display: flex; justify-content: center; gap: 2rem; padding: .7rem 0; font-size: .75rem; color: var(--color-on-surface-muted); align-items: center; flex-wrap: wrap; }
-  .hero__footnote a { display: inline-flex; align-items: center; }
-  @media (max-width: 48rem) { .hero__halo { inset-inline: 0; border-radius: 3rem 3rem 1.5rem 1.5rem; } .device { border-width: .25rem; border-radius: 1.5rem; } .device__screen { border-radius: 1.25rem; } .device--hero { width: 38%; } .device--companion { width: 29%; } .device--left { left: 3%; } .device--right { right: 3%; } }
-  @media (max-width: 34rem) { .hero__description { font-size: .85rem; } .device--hero { width: 48%; } .device--companion { width: 32%; top: 20%; } .device--left { left: 1%; transform: rotate(-6deg); } .device--right { right: 1%; transform: rotate(6deg); } .hero__footnote { gap: .5rem 1rem; font-size: .7rem; } .hero__phones { padding-top: .5rem; } }
-  @media (prefers-reduced-motion: reduce) { .device--hero { transform: none; } }
+  .hero { padding-block: var(--space-8) var(--space-12); }
+  .hero__layout { display: grid; gap: var(--space-8); align-items: center; }
+  .hero__intro { min-width: 0; }
+  h1 { font-size: clamp(3.5rem, 7vw, 5.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -.035em; }
+  .hero__tagline { font: var(--md-sys-typescale-headline-large); margin-block: var(--space-6); }
+  em { color: var(--md-sys-color-primary); font-style: normal; }
+  .hero__description { max-width: 30rem; font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+  .hero__actions a { max-width: 100%; }
+  .hero__requirement { margin-top: var(--space-6); color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-small); }
+  .hero__closer { display: inline-flex; align-items: center; font: var(--md-sys-typescale-label-large); margin-top: var(--space-4); }
+  .hero__visual { position: relative; display: grid; justify-items: center; gap: var(--space-6); min-width: 0; padding: var(--space-6); border-radius: var(--md-sys-shape-corner-extra-extra-large); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+  .preview-controls { flex-wrap: wrap; justify-content: center; gap: var(--space-1); padding: var(--space-1); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container); }
+  .preview-controls button { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 3rem; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--md-sys-shape-corner-full); background: transparent; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); transition: background var(--duration-short), border-radius var(--duration-medium); }
+  .preview-controls button :global(.material-icon) { width: 0; opacity: 0; transition: width var(--duration-medium), opacity var(--duration-short); }
+  .preview-controls button[aria-pressed='true'] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-radius: var(--md-sys-shape-corner-medium); }
+  .preview-controls button[aria-pressed='true'] :global(.material-icon) { width: 1.25rem; opacity: 1; }
+  .preview-controls button:hover { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+  .hero__preview-copy { text-align: center; min-height: 7rem; }
+  .preview-title { font: var(--md-sys-typescale-title-large); margin: 0 0 var(--space-2); }
+  [data-preview-description] { max-width: 22rem; margin: 0; font: var(--md-sys-typescale-body-medium); }
+  .device--hero { display: grid; width: min(100%, 15rem); aspect-ratio: 540 / 1154; }
+  .device--hero > .device__screen { grid-area: 1 / 1; }
+  .preview-caption { margin: 0; text-align: center; font: var(--md-sys-typescale-body-small); }
+  @media (min-width: 52.5rem) { .hero__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); } .hero { padding-top: var(--space-12); } }
+  @media (min-width: 37.5rem) and (max-width: 52.49rem) { .hero__intro { max-width: 36rem; } .hero__visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .preview-controls { grid-column: 1; } .hero__preview-copy { grid-column: 1; align-self: start; } .device--hero { grid-column: 2; grid-row: 1 / 4; } .preview-caption { grid-column: 1; } }
+  @media (prefers-reduced-motion: no-preference) { .hero__intro { animation: hero-enter 500ms var(--ease-emphasized); } .hero__visual { animation: hero-enter 650ms var(--ease-emphasized); } @keyframes hero-enter { from { opacity: .4; transform: translateY(1rem); } to { opacity: 1; transform: none; } } }
 </style>
 <script>
-  const stage = document.querySelector<HTMLElement>('[data-product-stage]');
-  const buttons = stage?.querySelectorAll<HTMLButtonElement>('[data-preview]');
-  const descriptions = { music: 'Background playback, synced lyrics, and a queue that goes with you.', video: 'Video playback, chapters, picture-in-picture, and familiar gestures.' };
-  buttons?.forEach((button) => button.addEventListener('click', () => {
+  import { switchPanel } from '../../lib/selection-motion';
+  const stage = document.querySelector<HTMLElement>('[data-product-stage]')!;
+  const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-preview]')];
+  const panels = [...stage.querySelectorAll<HTMLElement>('[data-preview-panel]')];
+  const copy = { music: ['Make room for music.', 'Background playback, synced lyrics, and a queue that goes with you.'], video: ['Watch your way.', 'Video playback, chapters, picture-in-picture, and familiar gestures.'] };
+  switchPanel(panels, panels[0]);
+  buttons.forEach(button => button.addEventListener('click', () => {
     const mode = button.dataset.preview === 'video' ? 'video' : 'music';
-    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-    stage?.querySelectorAll<HTMLElement>('[data-preview-panel]').forEach((panel) => { panel.hidden = panel.dataset.previewPanel !== mode; });
-    const description = stage?.querySelector('[data-preview-description]');
-    if (description) description.textContent = descriptions[mode];
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    switchPanel(panels, panels.find(panel => panel.dataset.previewPanel === mode)!, mode === 'video' ? 1 : -1);
+    stage.querySelector('[data-preview-title]')!.textContent = copy[mode][0];
+    stage.querySelector('[data-preview-description]')!.textContent = copy[mode][1];
   }));
-  const phone = stage?.querySelector<HTMLElement>('[data-tilt]');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const pointer = matchMedia('(pointer: fine)');
-  const reset = () => { phone?.style.removeProperty('--tilt-x'); phone?.style.removeProperty('--tilt-y'); };
-  stage?.addEventListener('pointermove', (event) => {
-    if (!phone || motion.matches || !pointer.matches || event.pointerType !== 'mouse') { reset(); return; }
-    const bounds = stage.getBoundingClientRect();
-    phone.style.setProperty('--tilt-x', `${(0.5 - (event.clientY - bounds.top) / bounds.height) * 6}deg`);
-    phone.style.setProperty('--tilt-y', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 6}deg`);
-  });
-  stage?.addEventListener('pointerleave', reset);
-  motion.addEventListener('change', reset);
-  pointer.addEventListener('change', reset);
 </script>
