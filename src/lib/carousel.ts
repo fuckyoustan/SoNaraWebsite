@@ -55,13 +55,17 @@ export function initializeCarousel({ track, items, previous = null, next = null,
     startY = event.clientY;
     startLeft = track.scrollLeft;
     pointerId = event.pointerId;
-    try { track.setPointerCapture(pointerId); } catch {}
   };
   const onPointerMove = (event: PointerEvent) => {
     if (!dragging || event.pointerId !== pointerId) return;
     if (Math.abs(event.clientY - startY) > Math.abs(event.clientX - startX) - 4) return; // mostly vertical: keep page scrolling
     const dx = event.clientX - startX;
-    if (Math.abs(dx) > 4) moved = true;
+    if (Math.abs(dx) > 4) {
+      moved = true;
+      if (!track.hasPointerCapture(pointerId)) {
+        try { track.setPointerCapture(pointerId); } catch {}
+      }
+    }
     track.scrollLeft = startLeft - dx;
   };
   const onPointerEnd = (event: PointerEvent) => {

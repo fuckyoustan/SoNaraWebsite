@@ -154,3 +154,50 @@ test('product explainer and feature tracklist explain SoNara before six features
 
   await expect(page.locator('[data-theme-select], [data-appearance-open]')).toHaveCount(0);
 });
+
+test('gallery and native viewer keep six genuine screenshots with dark chrome', async ({ page }) => {
+  await page.goto('./');
+  const cards = page.locator('.gallery-card');
+  await expect(cards).toHaveCount(6);
+  const labels = ['Home feed', 'Video player', 'Music player', 'Your taste', 'Your library', 'Shorts'];
+  for (let i = 0; i < labels.length; i++) await expect(cards.nth(i)).toContainText(labels[i]);
+
+  const firstSurface = cards.nth(0).locator('.gallery-card__image');
+  await firstSurface.scrollIntoViewIfNeeded();
+  await expect(firstSurface).toHaveCSS('background-color', 'rgb(29, 32, 37)');
+  await expect(firstSurface).toHaveCSS('border-radius', '14px');
+
+  const indicator = page.locator('[data-gallery-indicator]');
+  const previous = page.locator('[data-gallery-prev]');
+  const next = page.locator('[data-gallery-next]');
+  const track = page.locator('[data-gallery-track]');
+  await expect(indicator).toHaveText('1 / 6');
+  await expect(previous).toBeDisabled();
+  await expect(next).toBeEnabled();
+
+  for (let i = 0; i < labels.length; i++) {
+    const image = cards.nth(i).locator('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(image).toHaveCSS('filter', 'none');
+  }
+
+  await track.focus();
+  await page.keyboard.press('Home');
+  await expect(indicator).toHaveText('1 / 6');
+  await expect(previous).toBeDisabled();
+  await track.focus();
+  await page.keyboard.press('End');
+  await expect(next).toBeDisabled();
+  await expect(previous).toBeEnabled();
+  await track.focus();
+  await page.keyboard.press('Home');
+  await expect(previous).toBeDisabled();
+
+  await cards.nth(0).locator('[data-gallery-item]').click();
+  const dialog = page.locator('dialog[data-screenshot-viewer]');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-viewer-label]')).toHaveText('Home feed');
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+});
