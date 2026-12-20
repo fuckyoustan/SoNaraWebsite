@@ -1,6 +1,6 @@
 # SoNara Website
 
-A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), with Material 3 Expressive surfaces, self-hosted variable fonts, and genuine app screenshots. The music/video preview, feature tabs, screenshot viewer, and system/light/dark selector run locally with progressive enhancement.
+A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), with expressive Material-inspired surfaces, self-hosted variable fonts, and genuine app screenshots. The centered three-screen opening, music/video preview, feature tabs, website accent studio, screenshot viewer, and system/light/dark selector use progressive enhancement.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Browser tests use the configured URL's base path and cover stylesheet delivery, 320/390/768/1440px layouts, enlarged text, touch input, theme persistence and blocked storage, both hero previews, all feature tabs and screenshots, gallery scroll boundaries, modal loading/errors and keyboard focus, mobile navigation, missing screenshots, no JavaScript, reduced motion, and dark/light WCAG checks with axe. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally. Chromium checks are not a certification of every browser or assistive technology.
+Browser tests use the configured URL's base path and cover stylesheet delivery, 320/390/768/1440px layouts, enlarged text, touch input, theme/accent persistence and blocked or invalid storage, browser chrome following explicit/system theme changes, both hero previews, all feature tabs and screenshots, gallery scroll boundaries, modal loading/errors and keyboard focus, mobile navigation, missing screenshots, no JavaScript, reduced motion, and light/dark accessibility scans across all three accents with axe. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally. Chromium checks are not a certification of every browser or assistive technology.
 
 Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutdown after building. Use the pinned Node release for reproducible builds; the error is not treated as a successful build.
 
@@ -70,6 +70,8 @@ The initial independent review found a duplicated primary fallback destination. 
 
 The official `antislop-ai` 4.1.2 skills are installed for this project under `.opencode/skills/`, with their OpenCode pointer in `AGENTS.md`. The installer requires a terminal, so installation used the package's own project-target installer functions. No global preference or dependency was added. The owner selected During for this session; future sessions resolve their mode through the installed core skill.
 
-[`DESIGN.md`](DESIGN.md) records the editorial M3 direction, graphite/paper surfaces, lavender accent, and reasons for the layout, type, geometry, and motion. The preview switches genuine screenshots; it does not play audio or video. Pointer tilt is a small desktop effect and stops for reduced motion. The theme preference uses only local storage, and the page continues to work if storage is blocked.
+[`DESIGN.md`](DESIGN.md) records the extera-inspired centered product direction, graphite/paper surfaces, lavender default, and reasons for the layout, type, geometry, and motion. The appearance studio switches the website between Lavender, Sage, and Clay; it never recolors app screenshots or changes the Android app. The preview switches genuine screenshots, not audio/video playback. Mouse-only tilt stops for reduced motion. Theme/accent preferences use optional local storage, and controls continue to work if storage is blocked.
 
-See the complete [Delivery Gate and click-through evidence](docs/antislop-redesign-validation.md) for the verification scope and limitations.
+The [exteraWebsite](https://github.com/exteraSquad/exteraWebsite) reference informed the concise centered opening, layered screens, and broad feature inspection. No reference assets or source components were copied. [Material Web's theming](https://github.com/material-components/material-web/tree/main/docs/theming) and [button documentation](https://github.com/material-components/material-web/blob/main/docs/components/button.md) informed semantic CSS color/type/shape roles, action hierarchy, and state layers. Material Web is in maintenance mode and is not a complete M3 Expressive toolkit; this is native Astro/CSS, not a claim of using or fully implementing its component library. No new runtime dependency was introduced.
+
+See the current complete [Delivery Gate and click-through evidence](docs/extera-m3e-validation.md). The [earlier redesign report](docs/antislop-redesign-validation.md) remains a historical record; its three deferred minor items (privacy URL, hero copy duplication, and fixed browser chrome tint) are addressed by the current implementation.

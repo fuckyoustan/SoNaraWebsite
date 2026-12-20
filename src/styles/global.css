@@ -3,8 +3,8 @@
 @import '@fontsource-variable/space-grotesk/wght.css';
 
 * { box-sizing: border-box; }
-html { min-width: 20rem; scroll-behavior: smooth; background: var(--color-surface); scroll-padding-top: 6rem; }
-body { margin: 0; background: var(--color-surface); color: var(--color-on-surface); font: 1rem/1.65 var(--font-sans); -webkit-font-smoothing: antialiased; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--color-surface); scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--color-surface); color: var(--color-on-surface); font: 1rem/1.65 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-wrap: anywhere; }
 a { color: inherit; text-underline-offset: .25em; }
 a[href], button, summary, select, label[for] { cursor: pointer; }
 a[href], button, summary, select { -webkit-tap-highlight-color: transparent; }

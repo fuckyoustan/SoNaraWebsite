@@ -1,5 +1,5 @@
 <!-- antislop:start -->
-Read `DESIGN.md` for the website's visual direction before changing UI or copy. Validation and the complete redesign Delivery Gate are documented in `docs/antislop-redesign-validation.md`.
+Read `DESIGN.md` for the website's visual direction before changing UI or copy. Current validation and the complete redesign Delivery Gate are documented in `docs/extera-m3e-validation.md`; `docs/antislop-redesign-validation.md` is the earlier historical report.
 
 ## antislop
 For UI, copy, people, mobile layout, code comments, or a pixel clone from a reference, read these installed skill files directly (use these paths even if a same-named global skill exists):

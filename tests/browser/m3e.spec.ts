@@ -69,3 +69,21 @@ test('every website accent passes tested contrast and accessibility states in bo
     }
   }
 });
+
+test('narrow screens keep enlarged text and essential controls within the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.locator('html').evaluate(node => { node.style.fontSize = '200%'; });
+  const widths = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: innerWidth,
+    overflowing: [...document.querySelectorAll('body *')].filter(node => {
+      const box = node.getBoundingClientRect(); return box.width > 0 && (box.right > innerWidth + 1 || box.left < -1);
+    }).map(node => `${node.tagName}.${node.className}`).slice(0, 30) }));
+  expect(widths.content, JSON.stringify(widths.overflowing)).toBeLessThanOrEqual(widths.viewport + 1);
+  for (const control of [page.locator('.hero__actions a').first(), page.getByRole('button', { name: 'Sage website accent' })]) {
+    const box = await control.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(321);
+  }
+});
