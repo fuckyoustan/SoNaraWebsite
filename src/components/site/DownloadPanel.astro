@@ -4,6 +4,7 @@ import Reveal from '../ui/Reveal.astro';
 import { getDownloadHref } from '../../lib/downloads';
 interface Props { config: SiteConfig; options: DownloadOption[]; release: ChangelogEntry | null }
 const { config, options, release } = Astro.props;
+const secondary = options.filter(option => !option.primary && option.href !== config.repositoryUrl);
 ---
 
 <section id="download" class="download-section" aria-labelledby="download-title">
@@ -12,36 +13,54 @@ const { config, options, release } = Astro.props;
       <div class="download-copy">
         <p class="eyebrow">Take it with you</p>
         <h2 id="download-title">Press play.<br /><em>Keep your privacy.</em></h2>
-        <p>Make yourself at home. SoNara is free, open source, and built around your Android.</p>
+        <p class="download-lede">Make yourself at home. SoNara is free, open source, and built around your Android.</p>
+        <div class="download-actions">
+          <a class="button button--primary download-primary" href={config.primaryDownloadUrl}>Browse releases</a>
+          <a class="download-source" href={config.repositoryUrl}>Read the source</a>
+        </div>
+        <p class="download-note">{release ? 'Release files are listed on GitHub Releases. Android may ask you to allow installation from your browser.' : 'No published release yet. Release files appear on the GitHub releases page; no APK is bundled here.'}</p>
         <div class="download-meta"><span>{config.androidRequirement}</span><span>{config.license}</span><span>No account required</span></div>
       </div>
-      <div class="download-options">
-        {options.map((option) => (
-          <a class:list={['download-option', { 'download-option--primary': option.primary }]} href={getDownloadHref(config, option)}>
-            <div><span class="download-option__meta">{option.primary && release ? release.version : option.meta}</span><h3>{option.label}</h3><p>{option.description}</p></div>
-          </a>
-        ))}
-        <p class="download-help">{release ? 'Install the APK from GitHub Releases. Android may ask you to allow installation from your browser.' : 'Check GitHub Releases for published SoNara builds. Release details refresh each time this site is built.'}</p>
-      </div>
+      {secondary.length > 0 && (
+        <div class="download-options">
+          <p class="download-options__label">More ways to start</p>
+          {secondary.map((option) => (
+            <a class="download-option" href={getDownloadHref(config, option)}>
+              <span class="download-option__meta">{option.meta}</span>
+              <span class="download-option__title">{option.label}</span>
+              <span class="download-option__desc">{option.description}</span>
+            </a>
+          ))}
+        </div>
+      )}
     </Reveal>
   </div>
 </section>
 
 <style>
-  .download-section { padding-block: var(--space-4) var(--space-16); }
-  .download-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-12); padding: var(--space-12); border-radius: var(--md-sys-shape-corner-extra-extra-large); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
-  h2 { font: var(--md-sys-typescale-display-medium); margin-block: var(--space-6); }
-  h2 em { font-style: normal; }
-  .download-copy > p:not(.eyebrow) { max-width: 24rem; font: var(--md-sys-typescale-body-large); }
-  .download-copy .eyebrow { color: inherit; }
-  .download-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); font: var(--md-sys-typescale-body-small); }
-  .download-options { display: grid; gap: var(--space-3); min-width: 0; }
-  .download-option { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-6); border: 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); text-decoration: none; transition: transform var(--duration-short) var(--ease-standard); }
-  .download-option:hover { transform: translateY(-3px); }
-  .download-option--primary { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
-  .download-option__meta { font: var(--md-sys-typescale-label-medium); }
-  h3 { font: var(--md-sys-typescale-title-large); margin-block: var(--space-1) var(--space-2); }
-  .download-option p { font: var(--md-sys-typescale-body-medium); margin: 0; }
-  .download-help { font: var(--md-sys-typescale-body-small); margin: var(--space-2) 0 0; }
-  @media (max-width: 52.49rem) { .download-panel { grid-template-columns: 1fr; padding: var(--space-6); gap: var(--space-8); border-radius: var(--md-sys-shape-corner-extra-large); } h2 { font: var(--md-sys-typescale-display-small); } }
+  .download-section { padding-block: var(--space-4) var(--space-20); }
+  .download-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--space-12); padding: clamp(1.5rem, 5vw, 4rem); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-extra-large); background: var(--sonara-ink-1); color: var(--sonara-text); }
+  .download-panel::before { content: ''; position: absolute; right: -12%; top: -45%; width: 26rem; max-width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--sonara-accent-wash) 0%, transparent 65%); pointer-events: none; }
+  .download-copy, .download-options { position: relative; z-index: 1; min-width: 0; }
+  .eyebrow { margin: 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-large); }
+  h2 { font: var(--md-sys-typescale-display-medium); margin-block: var(--space-4) var(--space-5); }
+  h2 em { font-style: normal; color: var(--sonara-accent); }
+  .download-lede { max-width: 26rem; margin: 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); }
+  .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-8); }
+  .download-primary { min-height: 3.5rem; padding: var(--space-4) var(--space-8); font: var(--md-sys-typescale-title-medium); box-shadow: 0 12px 36px rgba(242, 182, 76, .22); }
+  .download-source { display: inline-flex; align-items: center; min-height: 3rem; color: var(--sonara-text); font: var(--md-sys-typescale-label-large); text-underline-offset: .3em; }
+  .download-source:hover { color: var(--sonara-accent); }
+  .download-note { margin: var(--space-6) 0 0; max-width: 30rem; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-small); }
+  .download-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-6); color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-small); }
+  .download-options { display: grid; gap: var(--space-3); align-content: center; }
+  .download-options__label { margin: 0 0 var(--space-1); color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-medium); }
+  .download-option { display: grid; gap: var(--space-1); padding: var(--space-5); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-large); background: var(--sonara-ink-2); color: var(--sonara-text); text-decoration: none; transition: transform var(--duration-short) var(--ease-standard), border-color var(--duration-short); }
+  .download-option:hover { border-color: var(--sonara-accent); transform: translateY(-2px); }
+  .download-option__meta { color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-medium); }
+  .download-option__title { font: var(--md-sys-typescale-title-medium); }
+  .download-option__desc { color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-small); }
+  @media (max-width: 52.49rem) {
+    .download-panel { grid-template-columns: 1fr; gap: var(--space-8); padding: var(--space-6); }
+    h2 { font: var(--md-sys-typescale-display-small); }
+  }
 </style>

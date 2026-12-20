@@ -201,3 +201,31 @@ test('gallery and native viewer keep six genuine screenshots with dark chrome', 
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
 });
+
+test('privacy interlude and download close stay honest and resolved', async ({ page }) => {
+  await page.goto('./');
+  const downloadUrl = await page.evaluate(() => {
+    const script = document.querySelector('script[type="application/ld+json"]');
+    return JSON.parse(script?.textContent || '{}').downloadUrl as string;
+  });
+  const primary = page.locator('#download .download-primary');
+  await expect(primary).toHaveCount(1);
+  await expect(primary).toHaveAttribute('href', downloadUrl);
+  await expect(primary).toContainText('Browse releases');
+  const source = page.locator('#download .download-source');
+  await expect(source).toHaveCount(1);
+  await expect(source).toHaveAttribute('href', 'https://github.com/fuckyoustan/SoNara');
+  await expect(source).toContainText('Read the source');
+  const note = page.locator('#download .download-note');
+  await expect(note).toHaveCount(1);
+  const hasRelease = (await page.locator('#changelog .release-card', { hasText: 'Latest release' }).count()) > 0;
+  if (!hasRelease) await expect(note).toContainText(/published release/i);
+
+  const bodyText = await page.locator('body').innerText();
+  expect(bodyText).not.toMatch(/\.apk\b/i);
+  expect(bodyText).not.toMatch(/\bv\d+\.\d+/i);
+
+  const privacy = await page.locator('#privacy').innerText();
+  expect(privacy.length).toBeGreaterThan(80);
+  expect(privacy).not.toMatch(/certified|military-grade|bank-level|unhackable|end-to-end encrypted/i);
+});
