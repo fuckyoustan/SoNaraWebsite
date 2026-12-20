@@ -56,3 +56,17 @@ test('stage foundation uses dark ink, Sora and accessible contrast', async ({ pa
   expect(contrast(accent!, ink!)).toBeGreaterThanOrEqual(9);
   expect(contrast(accentInk!, accent!)).toBeGreaterThanOrEqual(8);
 });
+
+test('header shows SoNara, four real destinations and no appearance toggle', async ({ page }) => {
+  await page.goto('./');
+  const brand = (await page.locator('.site-header .brand').innerText()).trim();
+  expect(brand).toBe('SoNara');
+
+  const nav = page.locator('.navigation-rail a');
+  await expect(nav).toHaveCount(4);
+  const labels = (await nav.allInnerTexts()).map(label => label.trim());
+  expect(labels).toEqual(['Overview', 'Features', 'Screenshots', 'Download']);
+
+  await expect(page.locator('[data-appearance-open]')).toHaveCount(0);
+  await expect(page.locator('footer.site-footer')).toHaveCount(1);
+});

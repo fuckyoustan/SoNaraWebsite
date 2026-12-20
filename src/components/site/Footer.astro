@@ -31,7 +31,8 @@ const { config } = Astro.props;
 <style>
   .site-footer {
     padding: var(--space-12) 0 var(--space-8);
-    background: var(--md-sys-color-surface-container-low);
+    background: var(--sonara-ink-1);
+    border-top: 1px solid var(--sonara-line);
   }
 
   .site-footer__grid {
@@ -69,7 +70,7 @@ const { config } = Astro.props;
   }
 
   .site-footer__links a:hover {
-    color: var(--color-on-surface);
+    color: var(--sonara-accent);
     text-decoration: underline;
   }
 
@@ -78,7 +79,8 @@ const { config } = Astro.props;
     justify-content: space-between;
     gap: var(--space-4);
     padding-top: var(--space-5);
-    color: var(--md-sys-color-on-surface-variant);
+    border-top: 1px solid var(--sonara-line);
+    color: var(--sonara-text-muted);
     font: var(--md-sys-typescale-body-small);
   }
 
