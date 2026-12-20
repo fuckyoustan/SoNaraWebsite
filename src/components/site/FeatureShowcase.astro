@@ -30,18 +30,19 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
 </section>
 <style>
   .feature-section { padding: clamp(5rem, 10vw, 9rem) 0; }
-  .feature-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-  .feature-tabs button { min-height: 3rem; border: 1px solid var(--color-outline); border-radius: 2rem; padding: .6rem 1.5rem; color: var(--color-on-surface-muted); background: transparent; font-size: .85rem; transition: background 180ms, transform 180ms; }
-  .feature-tabs button:hover { transform: translateY(-2px); color: var(--color-on-surface); }
-  .feature-tabs button[aria-selected='true'] { background: var(--color-on-surface); border-color: var(--color-on-surface); color: var(--color-surface); font-weight: 650; }
-  .feature-panel { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3rem; padding: clamp(2rem, 6vw, 5rem); border-radius: 2rem; background: var(--color-surface-container-low); margin-bottom: 1rem; }
+  .section-heading { text-align: center; margin-inline: auto; }
+  .feature-tabs { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem; border-radius: 2rem; background: var(--color-surface-container-low); margin-bottom: 1rem; }
+  .feature-tabs button { flex: 1 0 auto; min-height: 3.5rem; border: 0; border-radius: 1.5rem; padding: .7rem 1.25rem; color: var(--color-on-surface-muted); background: transparent; font-size: .9rem; transition: background 180ms, border-radius 180ms; }
+  .feature-tabs button:hover { background: var(--color-surface-container); color: var(--color-on-surface); }
+  .feature-tabs button[aria-selected='true'] { background: var(--color-primary); color: var(--color-on-primary); font-weight: 650; border-radius: .8rem; text-decoration: underline; text-underline-offset: .3rem; }
+  .feature-panel { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(2rem, 5vw, 4rem); border-radius: 2.5rem; background: var(--color-surface-container-low); margin-bottom: 1rem; overflow: hidden; }
   .feature-showcase[data-enhanced] .feature-panel:not(.is-active) { display: none; }
   .feature-panel__copy { max-width: 31rem; }
   h3 { font: 500 clamp(2.25rem, 4.7vw, 4.5rem)/1.04 var(--font-display); letter-spacing: -.065em; margin: 1rem 0 1.5rem; }
   .feature-panel__copy > p:not(.eyebrow) { color: var(--color-on-surface-muted); font-size: 1rem; }
   .feature-panel__copy a { display: inline-flex; align-items: center; font-size: .85rem; margin-top: 1rem; }
-  .feature-panel__art { display: grid; place-items: center; min-width: 0; }
-  .device--feature { width: min(14rem, 80%); border-width: .4rem; transform: rotate(3deg); }
+  .feature-panel__art { display: grid; place-items: center; min-width: 0; padding: 2rem 1rem; border-radius: 5rem 1rem 5rem 1rem; background: var(--color-primary-container); }
+  .device--feature { width: min(14.5rem, 85%); border-width: .4rem; transform: rotate(3deg); }
   @media (prefers-reduced-motion: no-preference) { .feature-showcase[data-enhanced] .feature-panel.is-active { animation: panel-in 240ms ease-out; } @keyframes panel-in { from { opacity: .6; transform: translateY(.4rem); } to { opacity: 1; transform: none; } } }
   @media (max-width: 48rem) { .feature-panel { gap: 2rem; padding: 2rem; } .feature-tabs button { flex: 1 0 28%; padding-inline: .8rem; } }
   @media (max-width: 34rem) { .feature-panel { grid-template-columns: 1fr; padding: 2rem 1.5rem; } .feature-panel__art { padding-top: .5rem; } .device--feature { width: 11rem; } }

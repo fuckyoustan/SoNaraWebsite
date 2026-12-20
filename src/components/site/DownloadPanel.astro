@@ -29,19 +29,20 @@ const { config, options, release } = Astro.props;
 
 <style>
   .download-section { padding: 1rem 0 var(--space-24); }
-  .download-panel { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(1.5rem, 6vw, 5rem); border-radius: 3rem 3rem 3rem .75rem; background: var(--color-surface-container-low); }
+  .download-panel { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(1.5rem, 6vw, 5rem); border-radius: 3rem 3rem 3rem .75rem; background: var(--color-primary-container); color: var(--color-on-primary-container); }
   h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.75rem); letter-spacing: -.065em; line-height: 1.04; font-weight: 550; margin: 1.5rem 0; }
-  h2 em { color: var(--color-primary); font-style: normal; }
-  .download-copy > p:not(.eyebrow) { color: var(--color-on-surface-muted); max-width: 24rem; }
+  h2 em { font-style: normal; }
+  .download-copy > p:not(.eyebrow) { max-width: 24rem; }
+  .download-copy .eyebrow { color: inherit; }
   .download-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-  .download-meta span { padding: .3rem .65rem .3rem 0; font-size: .7rem; color: var(--color-on-surface-muted); }
+  .download-meta span { padding: .3rem .65rem .3rem 0; font-size: .7rem; }
   .download-options { display: grid; gap: .75rem; min-width: 0; }
-  .download-option { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem; border-radius: 1.5rem; background: var(--color-surface-container-high); text-decoration: none; transition: transform var(--duration-short) var(--ease-standard); }
+  .download-option { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem; border-radius: 1.5rem; background: var(--color-surface); color: var(--color-on-surface); text-decoration: none; transition: transform var(--duration-short) var(--ease-standard); }
   .download-option:hover { transform: translateY(-3px); }
   .download-option--primary { background: var(--color-primary); color: var(--color-on-primary); }
   .download-option__meta { font-size: .75rem; }
   h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -.04em; margin: .25rem 0; }
   .download-option p { font-size: .8rem; margin: .25rem 0 0; }
-  .download-help { color: var(--color-on-surface-muted); font-size: .75rem; line-height: 1.7; margin: .5rem .25rem 0; }
+  .download-help { font-size: .75rem; line-height: 1.7; margin: .5rem .25rem 0; }
   @media (max-width: 52rem) { .download-panel { grid-template-columns: 1fr; } }
 </style>

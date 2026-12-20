@@ -1,0 +1,57 @@
+---
+import AppScreenshot from '../ui/AppScreenshot.astro';
+const accents = ['Lavender', 'Sage', 'Clay'];
+---
+<section class="studio-section" aria-labelledby="studio-title">
+  <div class="container studio">
+    <div class="studio__copy">
+      <p class="eyebrow">Make some room for you</p>
+      <h2 id="studio-title">A different mood.<br />Still SoNara.</h2>
+      <p>The Android app brings Material 3 styling and multiple themes. Try a little of that personal touch here, on the website.</p>
+      <div class="studio__controls js-only" role="group" aria-label="Website accent">
+        {accents.map((accent, i) => <button type="button" data-accent-choice={accent.toLowerCase()} aria-label={`${accent} website accent`} aria-pressed={i === 0 ? 'true' : 'false'}><span class:list={['swatch', `swatch--${accent.toLowerCase()}`]} aria-hidden="true"></span>{accent}</button>)}
+      </div>
+      <p class="studio__status js-only" data-accent-status role="status">Lavender selected</p>
+      <p class="studio__note">Website colors only. App screenshots stay unchanged.</p>
+    </div>
+    <div class="studio__art">
+      <span class="studio__shape" aria-hidden="true"></span>
+      <div class="device studio__phone"><div class="device__screen"><AppScreenshot src="/screenshots/music-player.webp" alt="The music player in the Android app, with its original colors" /></div></div>
+      <p>Made for your Android.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .studio-section { padding: 1rem 0 clamp(5rem, 9vw, 8rem); }
+  .studio { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3rem; }
+  h2 { font: 500 clamp(2.6rem, 5.5vw, 5rem)/1.05 var(--font-display); letter-spacing: -.065em; margin: 1rem 0 1.5rem; }
+  .studio__copy > p:not(.eyebrow) { max-width: 32rem; color: var(--color-on-surface-muted); }
+  .studio__controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .studio__controls button { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .6rem 1rem; border: 1px solid var(--color-outline); border-radius: 1rem; background: var(--color-surface); color: var(--color-on-surface); font-size: .85rem; }
+  .studio__controls button:hover { background: var(--color-surface-container); }
+  .studio__controls button[aria-pressed='true'] { border: 2px solid var(--color-primary); padding: calc(.6rem - 1px) calc(1rem - 1px); background: var(--color-primary-container); color: var(--color-on-primary-container); font-weight: 650; }
+  .swatch { width: 1rem; height: 1rem; flex: 0 0 auto; border-radius: 50%; }
+  .swatch--lavender { background: #8763b6; } .swatch--sage { background: #567d5f; } .swatch--clay { background: #a46550; }
+  .studio__copy .studio__status { display: block; font-size: .8rem; margin: 1rem 0 .5rem; }
+  .studio__copy .studio__note { font-size: .75rem; }
+  .studio__art { position: relative; isolation: isolate; display: grid; place-items: center; padding: 2rem; border-radius: 4rem 1.5rem 4rem 1.5rem; background: var(--color-primary-container); color: var(--color-on-primary-container); overflow: hidden; }
+  .studio__shape { position: absolute; z-index: -1; width: 24rem; height: 24rem; border: 1px solid currentColor; opacity: .2; border-radius: 38%; transform: rotate(25deg); }
+  .studio__phone { width: min(12rem, 75%); transform: rotate(6deg); }
+  .studio__art p { font: 500 1.25rem var(--font-display); margin-bottom: 0; text-align: center; }
+  @media (max-width: 48rem) { .studio { grid-template-columns: 1fr; gap: 2rem; } .studio__art { padding: 2rem 1rem; } }
+</style>
+<script>
+  const choices = [...document.querySelectorAll<HTMLButtonElement>('[data-accent-choice]')];
+  const status = document.querySelector('[data-accent-status]');
+  const updateAccent = (accent: string) => {
+    document.documentElement.dataset.accent = accent;
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.accentChoice === accent)));
+    if (status) status.textContent = `${accent[0].toUpperCase()}${accent.slice(1)} selected`;
+  };
+  updateAccent(document.documentElement.dataset.accent || 'lavender');
+  choices.forEach(button => button.addEventListener('click', () => {
+    const accent = button.dataset.accentChoice!;
+    updateAccent(accent);
+    try { localStorage.setItem('sonara-accent', accent); } catch {}
+  }));
+</script>

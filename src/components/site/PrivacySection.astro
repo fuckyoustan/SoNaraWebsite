@@ -1,6 +1,11 @@
+---
+import type { SiteConfig } from '../../data/site';
+interface Props { config: SiteConfig }
+const { config } = Astro.props;
+---
 <section id="privacy" class="privacy-section" aria-labelledby="privacy-title">
   <div class="container privacy-layout">
-    <div class="privacy-copy"><p class="eyebrow">Your taste is personal</p><h2 id="privacy-title">So is your<br />listening history.</h2><p>FlowNeuro learns from what you watch, skip, like, and search for. The recommendation profile stays on your device.</p><a href="https://github.com/fuckyoustan/SoNara#readme">Read about on-device recommendations</a></div>
+    <div class="privacy-copy"><p class="eyebrow">Your taste is personal</p><h2 id="privacy-title">So is your<br />listening history.</h2><p>FlowNeuro learns from what you watch, skip, like, and search for. The recommendation profile stays on your device.</p><a href={`${config.repositoryUrl}#readme`}>Read about on-device recommendations</a></div>
     <div class="privacy-details">
       <p class="privacy-heading">On your phone.<br />Under your control.</p>
       <dl>

@@ -60,6 +60,7 @@ const navItems = [
       if (value === 'system') delete document.documentElement.dataset.theme;
       else document.documentElement.dataset.theme = value;
       try { localStorage.setItem('sonara-theme', value); } catch {}
+      document.dispatchEvent(new Event('sonara-theme-change'));
     });
   }
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
