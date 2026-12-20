@@ -10,10 +10,10 @@ const { screenshots } = Astro.props;
   <div class="container">
     <Reveal class="gallery-heading">
       <div class="section-heading"><p class="eyebrow">Inside SoNara</p><h2 id="gallery-title">Looks like a good<br />place to press play.</h2></div>
-      <div class="gallery-controls js-only"><button type="button" aria-label="Previous screenshots" data-gallery-prev>Previous</button><button type="button" aria-label="Next screenshots" data-gallery-next>Next</button></div>
+      <div class="gallery-controls js-only"><button type="button" aria-label="Previous screenshots" data-gallery-prev>Previous</button><span class="gallery-position" data-gallery-indicator aria-live="polite">1 / {screenshots.length}</span><button type="button" aria-label="Next screenshots" data-gallery-next>Next</button></div>
     </Reveal>
-    <div class="gallery" data-gallery-track tabindex="0" aria-label="SoNara app screenshots, scroll horizontally for more">
-      {screenshots.map((screenshot, index) => <figure class="gallery-card"><a class="gallery-card__image" href={withBase(screenshot.src)} aria-label={`Enlarge ${screenshot.label}`} data-gallery-item data-label={screenshot.label} data-alt={screenshot.alt}><AppScreenshot src={screenshot.src} alt={screenshot.alt} /></a><figcaption><span>{String(index + 1).padStart(2, '0')}</span>{screenshot.label}</figcaption></figure>)}
+    <div class="gallery" data-gallery-track tabindex="0" aria-label="SoNara app screenshots, scroll horizontally for more" aria-roledescription="carousel">
+      {screenshots.map((screenshot, index) => <figure class="gallery-card" data-gallery-index={index}><a class="gallery-card__image" href={withBase(screenshot.src)} aria-label={`Enlarge ${screenshot.label}`} data-gallery-item data-label={screenshot.label} data-alt={screenshot.alt}><AppScreenshot src={screenshot.src} alt={screenshot.alt} /></a><figcaption><span>{String(index + 1).padStart(2, '0')}</span>{screenshot.label}</figcaption></figure>)}
     </div>
     <p class="gallery-provenance">Screenshots from the SoNara repository. Some screens retain the upstream Flow name.</p>
   </div>
@@ -27,11 +27,13 @@ const { screenshots } = Astro.props;
   .gallery-section { padding-block: var(--space-16); }
   .gallery-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
   .gallery-heading :global(.section-heading) { margin-bottom: var(--space-8); }
-  .gallery-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8); }
+  .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-8); }
+  .gallery-position { min-width: 3.5rem; text-align: center; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant); }
   button { min-width: 3rem; min-height: 3rem; padding: var(--space-3) var(--space-4); border: 0; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: var(--md-sys-shape-corner-full); font: var(--md-sys-typescale-label-large); transition: border-radius var(--duration-medium), transform var(--duration-short); }
   button:hover:not(:disabled) { border-radius: var(--md-sys-shape-corner-medium); }
-  .gallery { display: flex; gap: var(--space-6); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2); scrollbar-color: var(--md-sys-color-outline) transparent; padding: var(--space-2) var(--space-2) var(--space-4); }
-  .gallery-card { flex: 0 0 clamp(12.5rem, 21vw, 16rem); min-width: 0; margin: 0; scroll-snap-align: start; }
+  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: var(--sonara-carousel-item-width); gap: var(--sonara-carousel-gap); padding-inline: max(1rem, calc((100% - var(--sonara-carousel-item-width)) / 2)); padding-block: var(--space-2) var(--space-4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-color: var(--md-sys-color-outline) transparent; touch-action: pan-y; }
+  .gallery-card { margin: 0; scroll-snap-align: center; }
+  .gallery img { user-select: none; -webkit-user-drag: none; }
   .gallery-card__image { display: block; overflow: hidden; border: 0; border-radius: var(--md-sys-shape-corner-large); aspect-ratio: 540 / 1154; background: var(--md-sys-color-surface-container); transition: transform var(--duration-short); }
   .gallery-card__image:hover { transform: translateY(-4px); }
   figcaption { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4); font: var(--md-sys-typescale-label-large); }
@@ -48,27 +50,13 @@ const { screenshots } = Astro.props;
   @media (max-width: 37.49rem) { .gallery { gap: var(--space-4); } .viewer-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .viewer-navigation span { grid-column: 1 / -1; grid-row: 1; text-align: center; } .viewer-navigation button { width: 100%; min-width: 0; overflow-wrap: anywhere; } }
 </style>
 <script>
+  import { initializeCarousel } from '../../lib/carousel';
   const track = document.querySelector<HTMLElement>('[data-gallery-track]');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const scroll = (direction: number) => {
-    if (!track) return;
-    const card = track.querySelector('figure');
-    const step = (card?.getBoundingClientRect().width || track.clientWidth) + parseFloat(getComputedStyle(track).gap);
-    track.scrollBy({ left: step * direction, behavior: motion.matches ? 'instant' : 'smooth' });
-  };
+  const items = track ? [...track.querySelectorAll<HTMLElement>('[data-gallery-item]')] : [];
   const previous = document.querySelector<HTMLButtonElement>('[data-gallery-prev]');
   const next = document.querySelector<HTMLButtonElement>('[data-gallery-next]');
-  previous?.addEventListener('click', () => scroll(-1));
-  next?.addEventListener('click', () => scroll(1));
-  const updateControls = () => {
-    if (!track) return;
-    if (previous) previous.disabled = track.scrollLeft <= 1;
-    if (next) next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
-  };
-  track?.addEventListener('scroll', updateControls, { passive: true });
-  if (track && typeof ResizeObserver !== 'undefined') new ResizeObserver(updateControls).observe(track);
-  window.addEventListener('resize', updateControls);
-  updateControls();
+  const indicator = document.querySelector<HTMLElement>('[data-gallery-indicator]');
+  if (track && items.length) initializeCarousel({ track, items, previous, next, indicator });
   const dialog = document.querySelector<HTMLDialogElement>('[data-screenshot-viewer]');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]')];
   let image = dialog?.querySelector<HTMLImageElement>('[data-viewer-image]');
