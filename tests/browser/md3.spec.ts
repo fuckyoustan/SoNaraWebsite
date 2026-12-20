@@ -2,6 +2,29 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { openAppearance, closeAppearance } from './helpers/appearance';
 
+test('enlarged desktop rail keeps every action reachable by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.locator('.brand').focus();
+  for (const name of ['Overview', 'Features', 'Screenshots', 'Download', 'Website appearance']) {
+    await page.keyboard.press('Tab');
+    const action = page.locator(':focus');
+    await expect(action).toHaveAccessibleName(name);
+    const box = await action.boundingBox();
+    expect(box!.y, name).toBeGreaterThanOrEqual(0);
+    expect(box!.y + box!.height, name).toBeLessThanOrEqual(800);
+  }
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Website appearance' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-appearance-open]')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator(':focus')).toHaveAccessibleName('Download');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});
+
 test('failed gallery media stays inside its reserved area at enlarged compact sizes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.route('**/screenshots/home.webp', route => route.abort());
