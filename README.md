@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-The default project URL is `/SoNaraWebsite/`, including in development. Open the URL printed by Astro. To use a custom domain, copy `.env.example` to `.env` and set `PUBLIC_SITE_URL` to its absolute URL. Its pathname configures Astro's base path automatically. For example, `https://sonara.your-domain.com/` serves from `/`.
+The production URL defaults to `https://appsonara.vercel.app/`, serving from `/`, including in development. Open the URL printed by Astro. To use another domain or a project subpath, copy `.env.example` to `.env` and set `PUBLIC_SITE_URL` to its absolute URL. Its pathname configures Astro's base path automatically. For example, `https://fuckyoustan.github.io/SoNaraWebsite/` serves from `/SoNaraWebsite/`.
 
 ## Verify
 
@@ -23,7 +23,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Browser tests use the default `/SoNaraWebsite/` base path and cover 320/390/768/1440px layouts, feature keyboard controls, mobile navigation, missing screenshots, no JavaScript, reduced motion, and dark/light WCAG checks with axe. Run them without a custom `PUBLIC_SITE_URL`. `npm run preview` serves the production output locally.
+Browser tests use the configured URL's base path and cover stylesheet delivery, 320/390/768/1440px layouts, feature keyboard controls, mobile navigation, missing screenshots, no JavaScript, reduced motion, and dark/light WCAG checks with axe. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally.
 
 Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutdown after building. Use the pinned Node release for reproducible builds; the error is not treated as a successful build.
 
@@ -40,7 +40,9 @@ The app repository had **no published releases** when this website was prepared.
 
 ## Static hosting
 
-`npm run build` produces `dist/`. Upload that directory to any static host. The default URL anticipates a GitHub Pages project site; it does not activate Pages or claim that the website is already deployed. For GitHub Pages, configure an Actions deployment that builds with Node 22.24.0, uploads `dist` using `actions/upload-pages-artifact`, and deploys with `actions/deploy-pages`. Set Pages to GitHub Actions in repository settings. For Cloudflare Pages, Netlify, or Vercel, use build command `npm run build`, output `dist`, and set `PUBLIC_SITE_URL` to the actual public URL.
+`npm run build` produces `dist/`. The production site is hosted by the owner at [appsonara.vercel.app](https://appsonara.vercel.app/). On Vercel, use the Astro preset, build command `npm run build`, output `dist`, and set `PUBLIC_SITE_URL=https://appsonara.vercel.app/` for Production and Preview. An existing environment variable overrides the repository default: remove or replace any old GitHub Pages URL, then redeploy. Do not use `/SoNaraWebsite/` for a Vercel domain served at `/`, because that makes stylesheet, script, screenshot, and home links return 404 despite a successful build.
+
+For another static host, set `PUBLIC_SITE_URL` to its actual public URL. For GitHub Pages, use `PUBLIC_SITE_URL=https://fuckyoustan.github.io/SoNaraWebsite/` and configure an Actions deployment that builds with Node 22.24.0, uploads `dist` using `actions/upload-pages-artifact`, and deploys with `actions/deploy-pages`. Set Pages to GitHub Actions in repository settings.
 
 Canonical metadata, Open Graph URLs, sitemap, robots output, and local asset URLs follow `PUBLIC_SITE_URL`. Rebuild whenever it changes or a new release should appear. Hosting at a project subpath requires serving `dist` at that path; do not duplicate the directory inside `dist`.
 
@@ -58,7 +60,7 @@ Inter and Space Grotesk are self-hosted via Fontsource and distributed under the
 - Tasks 3–6 share layout, data, and browser checks and were committed together. This makes their history less granular.
 - With no published APK and issues disabled, the site uses the releases index, source, and commit history. A direct APK requires an app release.
 - The upstream Flow logo was replaced by a website text wordmark and typographic favicon. A final SoNara app icon remains to be supplied; genuine screenshot branding is preserved.
-- GitHub Pages is the default URL assumption. Other hosts need `PUBLIC_SITE_URL` and a rebuild; hosting has not been activated.
+- The initial GitHub Pages URL assumption was replaced with the owner's Vercel production URL after deployment exposed broken asset paths. Other hosts need `PUBLIC_SITE_URL` and a rebuild.
 - Node 22.24.0 avoids the observed Windows shutdown crash. Reproducing the build requires the documented compatible runtime.
 - The patched `css-what` override avoids a framework downgrade. It needs maintenance until the dependency chain updates.
 

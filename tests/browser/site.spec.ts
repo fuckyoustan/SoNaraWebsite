@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://appsonara.vercel.app/';
+const siteBase = new URL(siteUrl).pathname;
+
 for (const width of [320, 390, 768, 1440]) {
   test(`page works at ${width}px without overflow or broken images`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -40,10 +43,10 @@ test('features support arrow keys and mobile navigation closes after selection',
   await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open');
 });
 
-test('content and download remain visible without JavaScript', async ({ browser }) => {
+test('content and download remain visible without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4321/SoNaraWebsite/');
+  await page.goto(baseURL!);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Download SoNara' }).last()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Your music, in motion.' })).toBeVisible();
@@ -60,15 +63,23 @@ test('reduced motion leaves reveals readable and removes animation', async ({ pa
 
 test('metadata and local assets use the configured project URL', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://fuckyoustan.github.io/SoNaraWebsite/');
-  await expect(page.locator('.brand')).toHaveAttribute('href', '/SoNaraWebsite/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', siteUrl);
+  await expect(page.locator('.brand')).toHaveAttribute('href', siteBase);
   const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(ogImage).toBe('https://fuckyoustan.github.io/SoNaraWebsite/og-image.png');
+  expect(ogImage).toBe(new URL('og-image.png', siteUrl).href);
   for (const asset of ['og-image.png', 'favicon.svg', 'robots.txt', 'sitemap-index.xml']) {
     expect((await page.request.get(asset)).ok()).toBe(true);
   }
   const robots = await (await page.request.get('robots.txt')).text();
-  expect(robots).toContain('https://fuckyoustan.github.io/SoNaraWebsite/sitemap-index.xml');
+  expect(robots).toContain(new URL('sitemap-index.xml', siteUrl).href);
+  const stylesheetSources = await page.locator('link[rel="stylesheet"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(stylesheetSources.length).toBeGreaterThan(0);
+  for (const src of stylesheetSources) {
+    expect(src.startsWith(siteBase)).toBe(true);
+    const response = await page.request.get(src);
+    expect(response.ok(), `Stylesheet must load: ${src}`).toBe(true);
+    expect(response.headers()['content-type']).toContain('text/css');
+  }
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
   expect(schema.name).toBe('SoNara');
   expect(schema.downloadUrl).toMatch(/^https:\/\/github.com\/fuckyoustan\/SoNara\/releases/);
