@@ -1,45 +1,213 @@
 ---
 import type { Feature } from '../../data/site';
 import AppScreenshot from '../ui/AppScreenshot.astro';
-import MaterialIcon from '../ui/MaterialIcon.astro';
 interface Props { features: Feature[] }
 const { features } = Astro.props;
 const labels: Record<string, string> = { video: 'Video', music: 'Music', recommendations: 'Your taste', library: 'Library', privacy: 'Privacy', appearance: 'Appearance' };
 ---
 <section id="features" class="feature-section" aria-labelledby="features-title">
   <div class="container">
-    <div class="section-heading"><p class="eyebrow">The app, up close</p><h2 id="features-title">From one more video<br />to one more song.</h2><p>Keep your music, videos, and saved favorites in the same place.</p></div>
-    <div class="feature-showcase" data-feature-showcase>
-      <div class="feature-tabs js-only" role="tablist" aria-label="SoNara features">
-        {features.map((feature, index) => <button type="button" role="tab" id={`feature-tab-${feature.id}`} tabindex={index === 0 ? 0 : -1} aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`feature-panel-${feature.id}`} data-feature-tab={feature.id}><span>{labels[feature.id] || feature.eyebrow}</span><MaterialIcon name="check" /></button>)}
+    <div class="section-heading">
+      <p class="eyebrow">Built for everyday listening</p>
+      <h2 id="features-title">Six tracks on one stage.</h2>
+      <p>Pick a row to see the screen behind it.</p>
+    </div>
+    <div class="tracklist" data-feature-showcase>
+      <div class="tracklist__rows" role="tablist" aria-label="SoNara features">
+        {features.map((feature, index) => (
+          <button
+            type="button"
+            role="tab"
+            class="tracklist__row"
+            id={`feature-tab-${feature.id}`}
+            tabindex={index === 0 ? 0 : -1}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`feature-panel-${feature.id}`}
+            data-feature-tab={feature.id}
+          >
+            <span class="tracklist__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="tracklist__title">{feature.title}</span>
+          </button>
+        ))}
       </div>
-      <div class="feature-panels" data-feature-panels>
-        {features.map(feature => <article id={`feature-panel-${feature.id}`} class="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${feature.id}`} tabindex="0" data-feature-panel={feature.id}><div class="feature-panel__copy"><p class="eyebrow">{feature.eyebrow}</p><h3>{feature.title}</h3><p>{feature.description}</p><a href="#download">Get SoNara</a></div><div class="feature-panel__art"><div class="device device--feature"><div class="device__screen"><AppScreenshot src={feature.screenshot} alt={`${labels[feature.id] || feature.eyebrow} in the Android app`} /></div></div></div></article>)}
+      <div class="tracklist__detail" data-feature-panels>
+        {features.map(feature => (
+          <article
+            id={`feature-panel-${feature.id}`}
+            class="tracklist__panel"
+            role="tabpanel"
+            aria-labelledby={`feature-tab-${feature.id}`}
+            tabindex="0"
+            data-feature-panel={feature.id}
+          >
+            <div class="tracklist__copy">
+              <p class="eyebrow">{feature.eyebrow}</p>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+              <a href="#download">Get SoNara</a>
+            </div>
+            <div class="tracklist__art">
+              <div class="tracklist__device">
+                <div class="tracklist__screen">
+                  <AppScreenshot src={feature.screenshot} alt={`${labels[feature.id] || feature.eyebrow} in the Android app`} />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </div>
 </section>
+
 <style>
-  .feature-section { padding-block: var(--space-16); }
-  .feature-showcase { display: grid; gap: var(--space-4); align-items: start; }
-  .feature-tabs { flex-wrap: wrap; gap: var(--space-2); }
-  .feature-tabs button { display: flex; align-items: center; justify-content: space-between; flex: 1 1 7rem; gap: var(--space-2); min-height: 3.5rem; border: 0; border-radius: var(--md-sys-shape-corner-full); padding: var(--space-4); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); text-align: left; transition: background var(--duration-short), border-radius var(--duration-medium); }
-  .feature-tabs button :global(.material-icon) { width: 1.25rem; visibility: hidden; }
-  .feature-tabs button:hover { background: var(--md-sys-color-surface-container-highest); }
-  .feature-tabs button[aria-selected='true'] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: var(--md-sys-shape-corner-medium); font-weight: 750; }
-  .feature-tabs button[aria-selected='true'] :global(.material-icon) { visibility: visible; }
-  .feature-panels { min-width: 0; display: grid; }
-  .feature-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-8); padding: var(--space-6); border-radius: var(--md-sys-shape-corner-extra-large); background: var(--md-sys-color-surface-container-low); margin-bottom: var(--space-4); min-width: 0; }
-  [data-enhanced] .feature-panel { grid-area: 1 / 1; margin-bottom: 0; }
-  .feature-panel__copy { min-width: 0; }
-  h3 { font: var(--md-sys-typescale-headline-large); margin-block: var(--space-4); }
-  .feature-panel__copy > p:not(.eyebrow) { font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
-  .feature-panel__copy a { display: inline-flex; align-items: center; font: var(--md-sys-typescale-label-large); margin-top: var(--space-4); }
-  .feature-panel__art { display: grid; place-items: center; min-width: 0; }
-  .device--feature { width: min(100%, 12rem); }
-  @media (min-width: 37.5rem) { .feature-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: var(--space-8); } }
-  @media (min-width: 75rem) { .feature-showcase { grid-template-columns: minmax(9rem, .24fr) minmax(0, 1fr); gap: var(--space-6); } .feature-tabs { flex-direction: column; } .feature-tabs button { flex: initial; } }
+  .feature-section {
+    padding-block: var(--space-16);
+    border-top: 1px solid var(--sonara-line);
+    background: var(--sonara-ink-0);
+  }
+
+  .feature-section .section-heading {
+    margin-bottom: var(--space-10);
+  }
+
+  .feature-section .section-heading h2 {
+    color: var(--sonara-text);
+  }
+
+  .tracklist {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .tracklist__rows {
+    display: grid;
+    align-content: start;
+    border-top: 1px solid var(--sonara-line);
+  }
+
+  .tracklist__row {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 3.75rem;
+    padding: var(--space-4) var(--space-3);
+    border: 0;
+    border-bottom: 1px solid var(--sonara-line);
+    border-left: 2px solid transparent;
+    background: transparent;
+    color: var(--sonara-text-muted);
+    text-align: left;
+    transition: background-color var(--duration-short) var(--ease-standard), color var(--duration-short) var(--ease-standard), border-color var(--duration-short) var(--ease-standard);
+  }
+
+  .tracklist__row:hover {
+    color: var(--sonara-text);
+    background: var(--sonara-accent-wash);
+  }
+
+  .tracklist__row[aria-selected='true'] {
+    color: var(--sonara-text);
+    background: var(--sonara-accent-wash);
+    border-left-color: var(--sonara-accent);
+  }
+
+  .tracklist__number {
+    font: var(--md-sys-typescale-label-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--sonara-accent);
+  }
+
+  .tracklist__title {
+    font: 600 1.0625rem/1.4 var(--md-ref-typeface-plain);
+    overflow-wrap: anywhere;
+  }
+
+  .tracklist__detail {
+    display: grid;
+    min-width: 0;
+  }
+
+  .tracklist__panel {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+    min-width: 0;
+  }
+
+  [data-enhanced] .tracklist__panel {
+    grid-area: 1 / 1;
+  }
+
+  .tracklist__copy {
+    min-width: 0;
+  }
+
+  .tracklist__copy h3 {
+    margin: var(--space-3) 0;
+    font: var(--md-sys-typescale-headline-medium);
+    color: var(--sonara-text);
+  }
+
+  .tracklist__copy > p:not(.eyebrow) {
+    margin: 0;
+    font: var(--md-sys-typescale-body-large);
+    color: var(--sonara-text-muted);
+  }
+
+  .tracklist__copy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: var(--space-4);
+    color: var(--sonara-accent);
+    font: var(--md-sys-typescale-label-large);
+  }
+
+  .tracklist__copy a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .tracklist__art {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+  }
+
+  .tracklist__device {
+    width: min(100%, 15rem);
+    padding: .5rem;
+    border: 1px solid var(--sonara-line);
+    border-radius: 1.5rem;
+    background: var(--sonara-ink-2);
+    box-shadow: var(--shadow-float);
+  }
+
+  .tracklist__screen {
+    overflow: hidden;
+    border-radius: 1.05rem;
+  }
+
+  @media (min-width: 60rem) {
+    .tracklist {
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: var(--space-12);
+    }
+
+    .tracklist__panel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+      gap: var(--space-8);
+      padding: var(--space-8);
+      border: 1px solid var(--sonara-line);
+      border-radius: 1.5rem;
+      background: var(--sonara-ink-1);
+    }
+  }
 </style>
+
 <script>
   import { switchPanel } from '../../lib/selection-motion';
   const showcase = document.querySelector<HTMLElement>('[data-feature-showcase]')!;

@@ -4,9 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 import Hero from '../components/site/Hero.astro';
-import ValueStrip from '../components/site/ValueStrip.astro';
+import WhatIs from '../components/site/WhatIs.astro';
 import FeatureShowcase from '../components/site/FeatureShowcase.astro';
-import AppearanceStudio from '../components/site/AppearanceStudio.astro';
 import PrivacySection from '../components/site/PrivacySection.astro';
 import ScreenshotGallery from '../components/site/ScreenshotGallery.astro';
 import DownloadPanel from '../components/site/DownloadPanel.astro';
@@ -32,13 +31,12 @@ if (validationErrors.length > 0) {
   <Header config={config} />
   <main id="main-content">
     <Hero config={config} screenshots={selectHeroScreenshots(siteData.screenshots)} />
-    <ValueStrip />
+    <WhatIs />
     <FeatureShowcase features={siteData.features} />
-    <PrivacySection config={config} />
     <ScreenshotGallery screenshots={siteData.screenshots} />
+    <PrivacySection config={config} />
     <DownloadPanel config={config} options={siteData.downloadOptions} release={release} />
     <ChangelogPreview config={config} entries={changelog} />
   </main>
   <Footer config={siteData.config} />
-  <AppearanceStudio />
 </BaseLayout>

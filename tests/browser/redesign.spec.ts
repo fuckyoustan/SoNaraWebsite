@@ -115,3 +115,42 @@ test('hero stage keeps the document inside a 320px viewport at 200% text', async
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   expect(await overflow()).toBeLessThanOrEqual(1);
 });
+
+test('product explainer and feature tracklist explain SoNara before six features', async ({ page }) => {
+  await page.goto('./');
+  const whatIs = page.locator('#what-is');
+  await expect(whatIs).toHaveCount(1);
+  const beforeFeatures = await page.evaluate(() => {
+    const first = document.querySelector('#what-is');
+    const second = document.querySelector('#features');
+    return Boolean(first && second && (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  expect(beforeFeatures).toBe(true);
+  const lines = whatIs.locator('li');
+  await expect(lines).toHaveCount(3);
+  for (const statement of await lines.allInnerTexts()) {
+    expect(statement.trim().length).toBeGreaterThan(20);
+  }
+
+  const rows = page.locator('#features .tracklist__row');
+  await expect(rows).toHaveCount(6);
+  await expect(rows.nth(0)).toContainText('01');
+  await expect(rows.nth(5)).toContainText('06');
+  const visiblePanel = page.locator('#features [data-feature-panel]:visible');
+
+  await rows.nth(2).click();
+  await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'true');
+  await expect(visiblePanel).toHaveCount(1);
+  await expect(visiblePanel).toContainText('Recommendations that stay local.');
+  await expect(visiblePanel.locator('img')).toHaveAttribute('src', /your-taste\.webp$/);
+
+  await rows.nth(4).click();
+  await rows.nth(1).click();
+  await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(rows.nth(4)).toHaveAttribute('aria-selected', 'false');
+  await expect(visiblePanel).toHaveCount(1);
+  await expect(visiblePanel).toContainText('Your music, in motion.');
+  await expect(visiblePanel.locator('img')).toHaveAttribute('src', /music-player\.webp$/);
+
+  await expect(page.locator('[data-theme-select], [data-appearance-open]')).toHaveCount(0);
+});

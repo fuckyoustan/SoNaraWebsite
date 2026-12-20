@@ -1,0 +1,83 @@
+<section id="what-is" class="what-is" aria-labelledby="what-is-title">
+  <div class="container what-is__layout">
+    <div class="what-is__intro">
+      <p class="eyebrow">What is SoNara</p>
+      <h2 id="what-is-title">A private Android client for YouTube and YouTube Music.</h2>
+    </div>
+    <ul class="what-is__lines">
+      <li>
+        <strong>Video</strong>
+        <span>Watch YouTube in a calmer player with SponsorBlock, DeArrow and picture-in-picture.</span>
+      </li>
+      <li>
+        <strong>Music</strong>
+        <span>Play YouTube Music with album art, queue control, synced lyrics and background playback.</span>
+      </li>
+      <li>
+        <strong>On device</strong>
+        <span>Recommendations are computed on your phone, so no account, telemetry or remote profile is required.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .what-is {
+    padding-block: var(--space-16);
+    border-top: 1px solid var(--sonara-line);
+    background: var(--sonara-ink-0);
+  }
+
+  .what-is__layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .what-is__intro h2 {
+    max-width: 18ch;
+    margin: var(--space-3) 0 0;
+    font: var(--md-sys-typescale-headline-large);
+    color: var(--sonara-text);
+  }
+
+  .what-is__lines {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sonara-line);
+  }
+
+  .what-is__lines li {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, .25fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--sonara-line);
+  }
+
+  .what-is__lines strong {
+    font: var(--md-sys-typescale-label-large);
+    color: var(--sonara-accent);
+  }
+
+  .what-is__lines span {
+    font: var(--md-sys-typescale-body-large);
+    color: var(--sonara-text);
+  }
+
+  @media (min-width: 60rem) {
+    .what-is__layout {
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: var(--space-16);
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .what-is__lines li {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>
