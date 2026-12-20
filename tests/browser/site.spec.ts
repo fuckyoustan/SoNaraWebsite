@@ -11,7 +11,7 @@ for (const width of [320, 390, 600, 840, 1200, 1600]) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    expect(await page.locator('.hero__visual').evaluate((element) => getComputedStyle(element).position)).toBe('relative');
+    await expect(page.locator('.hero__stage')).toBeVisible();
     expect(await page.locator('.download-panel').evaluate((element) => getComputedStyle(element).display)).toBe('grid');
     await expect(page.getByRole('link', { name: 'Download SoNara' }).last()).toBeVisible();
     await page.locator('#screenshots').scrollIntoViewIfNeeded();
@@ -49,8 +49,8 @@ test('content and download remain visible without JavaScript', async ({ browser,
   await page.goto(baseURL!);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Download SoNara' }).last()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Your music, in motion.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Press play/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'A private Android client for YouTube and YouTube Music.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /place to press play/ })).toBeVisible();
   await context.close();
 });
 
@@ -83,22 +83,20 @@ test('metadata and local assets use the configured project URL', async ({ page }
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
   expect(schema.name).toBe('SoNara');
   expect(schema.downloadUrl).toMatch(/^https:\/\/github.com\/fuckyoustan\/SoNara\/releases/);
-  await expect(page.locator('.download-option--primary')).toHaveAttribute('href', schema.downloadUrl);
+  await expect(page.locator('.download-primary')).toHaveAttribute('href', schema.downloadUrl);
 });
 
 test('missing screenshots get a readable fallback', async ({ page }) => {
   await page.route('**/screenshots/music-player.webp', (route) => route.abort());
   await page.goto('./');
-  await expect(page.locator('.hero [data-preview-panel="music"] .screenshot-fallback')).toBeVisible();
-  await expect(page.locator('.hero [data-preview-panel="music"] img')).toBeHidden();
+  await expect(page.locator('.hero .hero-screen--music .screenshot-fallback')).toBeVisible();
+  await expect(page.locator('.hero .hero-screen--music img')).toBeHidden();
 });
 
-for (const colorScheme of ['dark', 'light'] as const) {
-  test(`accessible page in ${colorScheme} mode`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    await page.goto('./');
-    await page.locator('#changelog').scrollIntoViewIfNeeded();
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    expect(result.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map((node) => ({ target: node.target, summary: node.failureSummary })) }))).toEqual([]);
-  });
-}
+test('accessible page in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.locator('#changelog').scrollIntoViewIfNeeded();
+  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(result.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map((node) => ({ target: node.target, summary: node.failureSummary })) }))).toEqual([]);
+});

@@ -6,7 +6,7 @@ const { config } = Astro.props;
 <section id="privacy" class="privacy-section" aria-labelledby="privacy-title">
   <div class="container privacy-layout">
     <div class="privacy-copy">
-      <span class="privacy-marker" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="privacy-marker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
       <p class="eyebrow">Your taste is personal</p>
       <h2 id="privacy-title">So is your listening history.</h2>
       <p>FlowNeuro learns from what you watch, skip, like, and search for. The recommendation profile stays on your device.</p>
@@ -29,15 +29,17 @@ const { config } = Astro.props;
   .privacy-layout::before { content: ''; position: absolute; top: 0; left: 0; width: 4.5rem; height: 2px; background: var(--sonara-accent); }
   .privacy-marker { display: flex; align-items: flex-end; gap: .25rem; height: 1rem; margin-bottom: var(--space-4); }
   .privacy-marker span { width: .22rem; border-radius: 9999px; background: var(--sonara-accent); }
-  .privacy-marker span:nth-child(1) { height: 45%; }
-  .privacy-marker span:nth-child(2) { height: 100%; }
-  .privacy-marker span:nth-child(3) { height: 65%; }
+  .privacy-marker span:nth-child(1) { height: 35%; }
+  .privacy-marker span:nth-child(2) { height: 70%; }
+  .privacy-marker span:nth-child(3) { height: 100%; }
+  .privacy-marker span:nth-child(4) { height: 55%; }
+  .privacy-marker span:nth-child(5) { height: 25%; }
   .eyebrow { margin: 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-large); }
   h2 { font: var(--md-sys-typescale-display-small); margin-block: var(--space-4) var(--space-6); max-width: 18ch; }
   .privacy-copy > p:not(.eyebrow) { color: var(--sonara-text-muted); max-width: 30rem; font: var(--md-sys-typescale-body-large); }
   .privacy-copy a { display: inline-flex; align-items: center; margin-top: var(--space-4); color: var(--sonara-text); font: var(--md-sys-typescale-label-large); }
   .privacy-copy a:hover { color: var(--sonara-accent); }
-  .privacy-details { padding: var(--space-8); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-large); background: var(--sonara-ink-2); }
+  .privacy-details { padding: var(--space-8); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-medium); background: var(--sonara-ink-2); }
   .privacy-heading { font: var(--md-sys-typescale-title-large); margin: 0 0 var(--space-6); }
   dl { margin: 0; }
   dl div { padding-block: 0 var(--space-5); }

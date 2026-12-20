@@ -264,3 +264,9 @@ PASS here means the stated check passed for this implementation and recorded tes
 ## Delivery limitations
 
 The deferred enlarged-preview height change remains. No new SoNara app icon, published APK, runtime player, analytics, increased-contrast setting or wallpaper-derived scheme was invented. External release availability can change; the build-time fallback handles absence. Physical-device, non-Chromium, screen-reader and field-performance coverage is not claimed. Remote synchronization and live deployment are different checks; the final handoff records the pushed commit after comparing it with `origin/main`.
+
+## Later redesign (2026-12-20)
+
+This report is historical and describes the immersive MD3 site as it shipped before the approved hi-fi redesign. The later redesign replaced the generated palette schemes, Google Sans Flex, Material Web appearance select, appearance persistence and adaptive theme dialog with one dark stage, self-hosted Sora, a static three-screen hero, a feature tracklist, privacy interlude and honest download close. Material Web and Google Sans Flex are no longer shipped, and there is no theme toggle to persist. Links, genuine screenshot assets and build-time release resolution remain.
+
+Current verification, the full Antislop Delivery Gate and known limitations are in [`hi-fi-redesign-validation.md`](hi-fi-redesign-validation.md). The results above remain unchanged as the record for the earlier design and are not evidence for the current build.

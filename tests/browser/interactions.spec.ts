@@ -1,44 +1,5 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { openAppearance, closeAppearance } from './helpers/appearance';
-
-test('palettes work without light-dark CSS function support', async ({ page }) => {
-  await page.goto('./');
-  await page.evaluate(() => {
-    const removeUnsupportedColors = (rules: CSSRuleList) => {
-      for (const rule of rules) {
-        if (rule instanceof CSSStyleRule) {
-          for (const property of [...rule.style]) {
-            if (rule.style.getPropertyValue(property).includes('light-dark(')) rule.style.removeProperty(property);
-          }
-        } else if (rule instanceof CSSGroupingRule) removeUnsupportedColors(rule.cssRules);
-      }
-    };
-    for (const sheet of document.styleSheets) removeUnsupportedColors(sheet.cssRules);
-  });
-  await openAppearance(page);
-  const appearance = page.getByRole('combobox', { name: 'Theme' });
-  await appearance.selectOption('light');
-  const light = await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor);
-  expect(light).toBe('rgb(244, 251, 248)');
-  await appearance.selectOption('dark');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(14, 21, 19)');
-  await appearance.selectOption('system');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(14, 21, 19)');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(page.locator('body')).toHaveCSS('background-color', light);
-});
-
-test('pointer movement keeps the genuine preview still on a hybrid device', async ({ page }) => {
-  await page.goto('./');
-  expect(await page.evaluate(() => matchMedia('(pointer: fine)').matches)).toBe(true);
-  const stage = page.locator('[data-product-stage]');
-  await stage.dispatchEvent('pointermove', { pointerType: 'mouse', clientX: 100, clientY: 100 });
-  await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 150, clientY: 150 });
-  await expect(page.locator('[data-tilt]')).toHaveCount(0);
-  await expect(stage.locator('.device')).toHaveCSS('transform', 'none');
-});
 
 test('obsolete screenshot events cannot change the selected image state', async ({ page }) => {
   let releaseImage!: () => void;
@@ -82,35 +43,6 @@ test('mobile menu accessible name starts with its visible label', async ({ page 
   await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
 });
 
-test('appearance changes the actual palette and persists across reloads', async ({ page }) => {
-  await page.goto('./');
-  await openAppearance(page);
-  const appearance = page.getByRole('combobox', { name: 'Theme' });
-  await appearance.selectOption('light');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  const light = await page.locator('body').evaluate((node) => getComputedStyle(node).backgroundColor);
-  await page.reload();
-  await openAppearance(page);
-  await expect(appearance).toHaveValue('light');
-  await appearance.selectOption('dark');
-  const dark = await page.locator('body').evaluate((node) => getComputedStyle(node).backgroundColor);
-  expect(dark).not.toBe(light);
-  await appearance.selectOption('system');
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-});
-
-test('preview buttons switch genuine music and video screens without fake playback', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Preview video' }).click();
-  await expect(page.getByRole('button', { name: 'Preview video' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-preview-panel="video"]')).toBeVisible();
-  await expect(page.locator('[data-preview-panel="music"]')).toBeHidden();
-  await expect(page.locator('[data-preview-panel="video"] img')).toHaveAttribute('src', /video-player.webp$/);
-  await page.getByRole('button', { name: 'Preview music' }).focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('[data-preview-panel="music"]')).toBeVisible();
-});
-
 test('screenshot dialog opens, changes images with arrow keys, and restores focus', async ({ page }) => {
   await page.goto('./');
   const shot = page.getByRole('link', { name: 'Enlarge Home feed' });
@@ -138,20 +70,6 @@ test('gallery next and previous controls move the screenshot strip', async ({ pa
   await expect.poll(() => gallery.evaluate((node) => node.scrollLeft)).toBeLessThan(2);
 });
 
-test('appearance and previews still work when local storage is blocked', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(Storage.prototype, 'getItem', { value: () => { throw new Error('Storage disabled'); } });
-    Object.defineProperty(Storage.prototype, 'setItem', { value: () => { throw new Error('Storage disabled'); } });
-  });
-  await page.goto('./');
-  await openAppearance(page);
-  await page.getByRole('combobox', { name: 'Theme' }).selectOption('dark');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await closeAppearance(page);
-  await page.getByRole('button', { name: 'Preview video' }).click();
-  await expect(page.locator('[data-preview-panel="video"]')).toBeVisible();
-});
-
 test('all feature choices show the matching panel and support Home and End', async ({ page }) => {
   await page.goto('./');
   const tabs = page.getByRole('tab');
@@ -175,9 +93,10 @@ test('reduced motion changes real panels immediately without pointer effects', a
   await page.mouse.move(bounds!.x + bounds!.width * .8, bounds!.y + 10);
   await expect(page.locator('[data-tilt]')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.getByRole('button', { name: 'Preview video' }).click();
-  await page.mouse.move(bounds!.x + 20, bounds!.y + 20);
-  await expect(stage.locator('.device')).toHaveCSS('transform', 'none');
+  await page.locator('[data-feature-tab="video"]').click();
+  await expect(page.locator('[data-feature-panel="video"]')).toBeVisible();
+  await expect(page.getByRole('tabpanel')).toHaveCount(1);
+  expect(await page.locator('#features').evaluate(node => node.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
   expect(await stage.evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
 });
 
@@ -275,12 +194,12 @@ test('text remains usable when enlarged to 200 percent', async ({ page }) => {
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
 });
 
-test('touch users can change previews and open screenshots without pointer effects', async ({ browser, baseURL }) => {
+test('touch users can change feature panels and open screenshots without pointer effects', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await page.goto(baseURL!);
-  await page.getByRole('button', { name: 'Preview video' }).tap();
-  await expect(page.locator('[data-preview-panel="video"]')).toBeVisible();
+  await page.locator('[data-feature-tab="library"]').tap();
+  await expect(page.locator('[data-feature-panel="library"]')).toBeVisible();
   await expect(page.locator('[data-tilt]')).toHaveCount(0);
   await page.getByRole('link', { name: 'Enlarge Home feed' }).tap();
   await expect(page.getByRole('dialog')).toBeVisible();

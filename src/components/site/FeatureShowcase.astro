@@ -183,12 +183,11 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
     border: 1px solid var(--sonara-line);
     border-radius: 1.5rem;
     background: var(--sonara-ink-2);
-    box-shadow: var(--shadow-float);
   }
 
   .tracklist__screen {
     overflow: hidden;
-    border-radius: 1.05rem;
+    border-radius: var(--md-sys-shape-corner-medium);
   }
 
   @media (min-width: 60rem) {
@@ -202,7 +201,7 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
       gap: var(--space-8);
       padding: var(--space-8);
       border: 1px solid var(--sonara-line);
-      border-radius: 1.5rem;
+      border-radius: var(--md-sys-shape-corner-medium);
       background: var(--sonara-ink-1);
     }
   }

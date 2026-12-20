@@ -32,7 +32,7 @@ const { config } = Astro.props;
   .navigation-sheet__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
   h2 { font: var(--md-sys-typescale-headline-small); margin: 0; min-width: 0; }
   .navigation-sheet nav { display: grid; gap: var(--space-2); }
-  .navigation-sheet a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--md-sys-shape-corner-large); font: var(--md-sys-typescale-label-large); text-decoration: none; color: var(--sonara-text-muted); }
+  .navigation-sheet a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--md-sys-shape-corner-small); font: var(--md-sys-typescale-label-large); text-decoration: none; color: var(--sonara-text-muted); }
   .navigation-sheet a:hover { background: var(--md-sys-color-surface-container-highest); color: var(--sonara-accent); }
   .navigation-sheet a[aria-current] { background: var(--sonara-accent-wash); color: var(--sonara-accent); font-weight: 700; }
   .fallback-navigation { display: flex; flex-wrap: wrap; gap: var(--space-4); }
@@ -42,10 +42,10 @@ const { config } = Astro.props;
     .brand { text-align: center; font: 700 1.05rem/1.4 var(--md-ref-typeface-brand); }
     .navigation-rail { display: flex; flex-direction: column; width: 100%; gap: var(--space-3); }
     .navigation-rail a { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding-block: var(--space-2); text-decoration: none; font: var(--md-sys-typescale-label-medium); }
-    .nav-indicator { display: grid; place-items: center; width: 3.5rem; height: 2rem; border-radius: var(--md-sys-shape-corner-full); transition: background var(--duration-short), border-radius var(--duration-medium); }
+    .nav-indicator { display: grid; place-items: center; width: 3.5rem; height: 2rem; border-radius: var(--md-sys-shape-corner-small); transition: background var(--duration-short); }
     .navigation-rail a:hover .nav-indicator { background: var(--md-sys-color-surface-container-highest); }
     .navigation-rail a[aria-current] { font-weight: 700; }
-    .navigation-rail a[aria-current] .nav-indicator { background: var(--sonara-accent-wash); color: var(--sonara-accent); border-radius: var(--md-sys-shape-corner-medium); }
+    .navigation-rail a[aria-current] .nav-indicator { background: var(--sonara-accent-wash); color: var(--sonara-accent); border-radius: var(--md-sys-shape-corner-small); }
     .header-actions { margin-top: auto; justify-content: center; }
     .header-actions .menu-trigger { display: none !important; }
     .fallback-navigation { display: none; }

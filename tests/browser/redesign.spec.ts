@@ -84,6 +84,11 @@ test('hero stage is static, names SoNara, keeps the fixed tagline once and uses 
   const equalizer = page.locator('.hero .equalizer');
   await expect(equalizer).toHaveAttribute('aria-hidden', 'true');
   await expect(equalizer.locator('span')).toHaveCount(5);
+  await expect(equalizer).toHaveClass(/is-revealed/);
+  await expect(page.locator('#privacy .privacy-marker span')).toHaveCount(5);
+  const downloadMarker = page.locator('#download .equalizer');
+  await expect(downloadMarker).toHaveAttribute('aria-hidden', 'true');
+  await expect(downloadMarker.locator('span')).toHaveCount(5);
 
   const screens = page.locator('.hero__stage .hero-screen');
   await expect(screens).toHaveCount(3);
@@ -144,8 +149,20 @@ test('product explainer and feature tracklist explain SoNara before six features
   await expect(visiblePanel).toContainText('Recommendations that stay local.');
   await expect(visiblePanel.locator('img')).toHaveAttribute('src', /your-taste\.webp$/);
 
+  await page.evaluate(() => {
+    const frames: string[] = [];
+    (window as Window & { motionFrames?: string[] }).motionFrames = frames;
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      for (const frame of keyframes as Keyframe[]) if (typeof frame.transform === 'string') frames.push(frame.transform);
+      return original.call(this, keyframes, options);
+    };
+  });
   await rows.nth(4).click();
   await rows.nth(1).click();
+  const motionFrames = await page.evaluate(() => (window as Window & { motionFrames?: string[] }).motionFrames ?? []);
+  expect(motionFrames.some((frame) => frame.startsWith('translateY'))).toBe(true);
+  expect(motionFrames.some((frame) => frame.startsWith('translateX'))).toBe(false);
   await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true');
   await expect(rows.nth(4)).toHaveAttribute('aria-selected', 'false');
   await expect(visiblePanel).toHaveCount(1);
@@ -216,6 +233,30 @@ test('privacy interlude and download close stay honest and resolved', async ({ p
   await expect(source).toHaveCount(1);
   await expect(source).toHaveAttribute('href', 'https://github.com/fuckyoustan/SoNara');
   await expect(source).toContainText('Read the source');
+
+  const stageEffects = await page.evaluate(() => {
+    const style = (selector: string, pseudo?: string) => getComputedStyle(document.querySelector(selector)!, pseudo);
+    return {
+      heroLight: style('.hero__stage', '::before').backgroundImage,
+      heroLift: style('.hero-screen--home .hero-screen__art').boxShadow,
+      downloadLight: style('.download-panel', '::before').backgroundImage,
+      tracklistLift: style('.tracklist__device').boxShadow,
+      downloadGlow: style('.download-primary').boxShadow,
+      viewerLift: style('dialog[data-screenshot-viewer]').boxShadow,
+      heroControlRadius: style('.hero__actions .button--secondary').borderRadius,
+      primaryRadius: style('.download-primary').borderRadius,
+      panelRadius: style('.download-panel').borderRadius,
+    };
+  });
+  expect(stageEffects.heroLight).toContain('gradient');
+  expect(stageEffects.heroLift).not.toBe('none');
+  expect(stageEffects.downloadLight).toBe('none');
+  expect(stageEffects.tracklistLift).toBe('none');
+  expect(stageEffects.downloadGlow).toBe('none');
+  expect(stageEffects.viewerLift).not.toBe('none');
+  expect(stageEffects.heroControlRadius).toBe('8px');
+  expect(stageEffects.primaryRadius).toBe('9999px');
+  expect(stageEffects.panelRadius).toBe('14px');
   const note = page.locator('#download .download-note');
   await expect(note).toHaveCount(1);
   const hasRelease = (await page.locator('#changelog .release-card', { hasText: 'Latest release' }).count()) > 0;
@@ -250,6 +291,6 @@ test('copy stays concrete and free of hype or leftover appearance wording', asyn
     expect(item.body.length).toBeGreaterThan(20);
   }
   expect(bodyText).not.toMatch(/appearance/i);
-  const alts = await page.locator('img').evaluateAll((images) => images.map((image) => image.alt));
+  const alts = await page.locator('img').evaluateAll((images) => images.map((image) => (image as HTMLImageElement).alt));
   for (const alt of alts) expect(alt).not.toMatch(/appearance/i);
 });

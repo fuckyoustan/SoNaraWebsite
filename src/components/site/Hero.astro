@@ -56,12 +56,14 @@ const { config, screenshots: [music, home, video] } = Astro.props;
     .hero-screen--home { position: relative; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__stage.will-reveal { opacity: 0; transform: translateY(var(--sonara-reveal-distance)); transition: opacity var(--sonara-reveal-duration) var(--ease-standard), transform var(--sonara-reveal-duration) var(--ease-emphasized); }
-    .hero__stage.is-revealed { opacity: 1; transform: translateY(0); }
+    .hero__stage.will-reveal, .hero__intro .equalizer.will-reveal { opacity: 0; transform: translateY(var(--sonara-reveal-distance)); transition: opacity var(--sonara-reveal-duration) var(--ease-standard), transform var(--sonara-reveal-duration) var(--ease-emphasized); }
+    .hero__stage.is-revealed, .hero__intro .equalizer.is-revealed { opacity: 1; transform: translateY(0); }
   }
 </style>
 <script>
   import { revealOnce } from '../../lib/selection-motion';
   const stage = document.querySelector<HTMLElement>('[data-product-stage]');
   if (stage) revealOnce(stage);
+  const equalizer = document.querySelector<HTMLElement>('.hero__intro .equalizer');
+  if (equalizer) revealOnce(equalizer);
 </script>

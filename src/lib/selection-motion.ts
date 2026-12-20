@@ -20,7 +20,7 @@ export function switchPanel(panels: HTMLElement[], next: HTMLElement, direction:
   });
   if (!previous || previous === next || motion?.matches) return;
   previous.hidden = false;
-  const exit = previous.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-direction * 8}px)` }], { duration: 200, easing: 'cubic-bezier(.2, 0, 0, 1)' });
+  const exit = previous.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: `translateY(${-direction * 8}px)` }], { duration: 200, easing: 'cubic-bezier(.2, 0, 0, 1)' });
   animations.set(previous, exit);
   moving.add(previous);
   void exit.finished.then(() => {
@@ -29,7 +29,7 @@ export function switchPanel(panels: HTMLElement[], next: HTMLElement, direction:
     animations.delete(previous);
     moving.delete(previous);
   }).catch(() => {});
-  const enter = next.animate([{ opacity: 0, transform: `translateX(${direction * 8}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: 200, easing: 'cubic-bezier(.05, .7, .1, 1)' });
+  const enter = next.animate([{ opacity: 0, transform: `translateY(${direction * 8}px)` }, { opacity: 1, transform: 'translateY(0)' }], { duration: 200, easing: 'cubic-bezier(.05, .7, .1, 1)' });
   animations.set(next, enter);
   moving.add(next);
   void enter.finished.then(() => { if (animations.get(next) === enter) { animations.delete(next); moving.delete(next); } }).catch(() => {});

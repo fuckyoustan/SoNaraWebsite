@@ -136,4 +136,3 @@ Theme handling:
 - Whether the two depth screens behind the hero are cropped by the stage or faded; both must avoid document overflow.
 - The precise equalizer bar heights and spacing.
 - Final copy for the three "What is SoNara" statements and the download honesty line, written during the copy task against real product facts.
-
