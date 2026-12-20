@@ -8,6 +8,8 @@ The implementation uses native Astro, semantic HTML/CSS and progressive scripts.
 
 Implementation history: `de0a030` approved direction/skill installation; `9a6d8eb` foundations; `d3df96e` navigation/product exploration; `523bd72` supporting narrative; `2c268c3` enlarged-rail review fix. The reviewed baseline is `e3bacb054fab087c2f1f73064d28944fa6a06624`. Delivery documentation and remote verification follow these source commits.
 
+**Later refinement (after this report):** a subsequent screenshot-presentation refinement replaced the two-pane Music/Video preview with a static three-screen hero (Music, Home, Video, Home centered), made the gallery the only interactive screenshot surface (a native bounded carousel), switched the self-hosted typeface from Roboto Flex to Google Sans Flex, and uses Material Web selectively for the appearance select. It also removed the copy strings `for Android`, `Free and open source. Android 8.0 and up.`, `Take a closer look`, and `Website colors only. App screenshots stay unchanged.` The evidence in this report describes the earlier completed redesign; the refinement was source-reviewed and passed `npm run check` and `npm run build` without running the test suites (no tests were added or run).
+
 ## Verification evidence
 
 | Check | Observed result |

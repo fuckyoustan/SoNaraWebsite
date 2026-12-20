@@ -1,6 +1,6 @@
 # SoNara Website
 
-A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), rebuilt around an immersive Material You direction. Tonal surfaces, self-hosted Roboto Flex, local Material Symbols, adaptive navigation, a two-pane introduction with one genuine Music/Video preview, and six feature selectors use native HTML/CSS with progressive enhancement.
+A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), rebuilt around an immersive Material You direction. Tonal surfaces, self-hosted Google Sans Flex, local Material Symbols, adaptive navigation, a three-screen hero with the genuine Music, Home and Video screens (Home centered), and six feature selectors use native HTML/CSS with progressive enhancement. The screenshot gallery is a native bounded carousel; Material Web is used selectively for the appearance select.
 
 ## Run locally
 
@@ -53,7 +53,7 @@ Screenshots come from `fuckyoustan/SoNara/Assets` at source commit `fb820d2c9788
 
 SoNara's source repository currently contains upstream **Flow** branding in its README and screenshots. These genuine screenshots are retained rather than relabeled or edited to imply a newer SoNara interface. Flow and its contributors are credited in the [app repository](https://github.com/fuckyoustan/SoNara), whose [GPL-3.0 license](https://github.com/fuckyoustan/SoNara/blob/main/License) governs those assets. The website header uses a text wordmark; its favicon is a typographic site identifier.
 
-Roboto Flex is self-hosted via Fontsource under the SIL Open Font License. Official Material Symbols SVGs are local, base-aware assets under Apache 2.0; see [`public/icons/README.md`](public/icons/README.md) and its license. Development-only Material Color Utilities generate the static Jade, Lavender and Clay Tonal Spot schemes; visitors do not run a color-generation library. The `css-what` dependency override retains its patched 8.1 release without downgrading Astro.
+Google Sans Flex is self-hosted via Fontsource under the SIL Open Font License. Material Web 2.5.0 is imported selectively, so only the appearance select components ship at runtime. Official Material Symbols SVGs are local, base-aware assets under Apache 2.0; see [`public/icons/README.md`](public/icons/README.md) and its license. Development-only Material Color Utilities generate the static Jade, Lavender and Clay Tonal Spot schemes; visitors do not run a color-generation library. The `css-what` dependency override retains its patched 8.1 release without downgrading Astro.
 
 ## Implementation decisions and review
 
@@ -71,8 +71,8 @@ The primary download destination is derived from configuration, with regression 
 
 The official `antislop-ai` 4.1.2 skills are installed for this project under `.opencode/skills/`, with their OpenCode pointer in `AGENTS.md`. The installer requires a terminal, so installation used the package's own project-target installer functions. No global preference or dependency was added. The owner selected During for this session; future sessions resolve their mode through the installed core skill.
 
-[`DESIGN.md`](DESIGN.md) records the approved immersive MD3 direction and reasons for color, layout, type, geometry and bounded motion. The compact appearance dialog offers Jade (default), Lavender and Clay plus System/Light/Dark. Stored Sage migrates to Jade; valid preferences survive reload and controls still work with blocked storage. Appearance never recolors genuine screenshots or changes the Android app. Music/Video switches screenshots, not playback. There is no tilt or perpetual animation.
+[`DESIGN.md`](DESIGN.md) records the approved immersive MD3 direction and reasons for color, layout, type, geometry and bounded motion. The compact appearance dialog offers Jade (default), Lavender and Clay plus System/Light/Dark. Stored Sage migrates to Jade; valid preferences survive reload and controls still work with blocked storage. Appearance never recolors genuine screenshots or changes the Android app. The hero is a static three-screen composition; the gallery Previous/Next and viewer change the shown screenshot, never playback. There is no tilt or perpetual animation.
 
-The installed `hamen/material-3-skill` is pinned in `skills-lock.json` and supplies the MD3 platform/token/adaptive guidance. This is native Astro/CSS, not Compose, Flutter or a complete Material Web component-library implementation. Material Web is in maintenance mode. Official Material page access had rendering/fetch limitations, documented in the validation report. The earlier extera-inspired composition is historical, not the current target; no reference assets or source components were copied.
+The installed `hamen/material-3-skill` is pinned in `skills-lock.json` and supplies the MD3 platform/token/adaptive guidance. This is native Astro/CSS with Material Web used only for the appearance select, not a full Material Web component-library implementation. Material Web is in maintenance mode. Official Material page access had rendering/fetch limitations, documented in the validation report. The earlier extera-inspired composition is historical, not the current target; no reference assets or source components were copied.
 
 See the current [MD3 validation, full Delivery Gate and click-through evidence](docs/md3-immersive-validation.md). The [extera report](docs/extera-m3e-validation.md) and [earlier redesign report](docs/antislop-redesign-validation.md) describe historical designs. A repository push does not prove a live Vercel rollout.
