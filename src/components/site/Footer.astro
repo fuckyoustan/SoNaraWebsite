@@ -1,0 +1,94 @@
+---
+import type { SiteConfig } from '../../data/site';
+
+interface Props {
+  config: SiteConfig;
+}
+
+const { config } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="eyebrow">Keep the signal yours</p>
+      <p class="site-footer__title">SoNara</p>
+      <p class="site-footer__copy">A private, open-source media experience for Android.</p>
+    </div>
+    <div class="site-footer__links" aria-label="Footer links">
+      <a href={config.repositoryUrl}>GitHub</a>
+      <a href={config.releasesUrl}>Releases</a>
+      <a href="/privacy">Privacy</a>
+      <a href={config.repositoryUrl}>License: {config.license}</a>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>© {new Date().getFullYear()} SoNara contributors</span>
+    <span>Built with care for your attention.</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: var(--space-24) 0 var(--space-8);
+    border-top: 0.0625rem solid var(--color-outline-variant);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .site-footer__title {
+    margin: var(--space-4) 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 650;
+    letter-spacing: -0.05em;
+  }
+
+  .site-footer__copy {
+    max-width: 20rem;
+    margin: 0;
+    color: var(--color-on-surface-muted);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .site-footer__links a {
+    color: var(--color-on-surface-muted);
+    text-decoration: none;
+  }
+
+  .site-footer__links a:hover {
+    color: var(--color-on-surface);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 0.0625rem solid var(--color-outline-variant);
+    color: var(--color-on-surface-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 42rem) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .site-footer__bottom {
+      flex-direction: column;
+    }
+  }
+</style>

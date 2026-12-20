@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "tsx --test tests/site-data.test.ts"
+    "test": "tsx --test tests/site-data.test.ts tests/seo.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

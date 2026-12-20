@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>SoNara</title>
+  <defs>
+    <linearGradient id="bg" x1="8" x2="56" y1="8" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d7baff" />
+      <stop offset="1" stop-color="#8ed8ee" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="20" fill="#0d0d12" />
+  <path fill="url(#bg)" d="M42 18H23c-5 0-9 4-9 9s4 9 9 9h12c2 0 4 2 4 4s-2 4-4 4H14v7h21c6 0 11-5 11-11s-5-11-11-11H23c-1 0-2-1-2-2s1-2 2-2h19v-7Z" />
+</svg>
