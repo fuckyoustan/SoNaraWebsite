@@ -1,6 +1,7 @@
 ---
 import type { SiteConfig, DownloadOption, ChangelogEntry } from '../../data/site';
 import Reveal from '../ui/Reveal.astro';
+import { getDownloadHref } from '../../lib/downloads';
 interface Props { config: SiteConfig; options: DownloadOption[]; release: ChangelogEntry | null }
 const { config, options, release } = Astro.props;
 ---
@@ -16,7 +17,7 @@ const { config, options, release } = Astro.props;
       </div>
       <div class="download-options">
         {options.map((option) => (
-          <a class:list={['download-option', { 'download-option--primary': option.primary }]} href={option.primary && release ? release.href : option.href}>
+          <a class:list={['download-option', { 'download-option--primary': option.primary }]} href={getDownloadHref(config, option)}>
             <div><span class="download-option__meta">{option.primary && release ? release.version : option.meta}</span><h3>{option.label}</h3><p>{option.description}</p></div>
             <span class="download-arrow" aria-hidden="true">↗</span>
           </a>

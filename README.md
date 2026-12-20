@@ -30,6 +30,7 @@ Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutd
 ## Content and releases
 
 - `src/data/site.ts`: product copy, features, screenshots, Android requirements, and fallback download links.
+- `config.primaryDownloadUrl` is the single primary download destination. Primary cards omit `href`; secondary cards provide their own URL. A resolved release replaces that configuration once during page composition.
 - `src/lib/github.ts`: fetches the latest stable **SoNara** release at build time, with a five-second timeout. API failure, rate limits, or no stable release retain the configured links and static development message. No API calls or telemetry run in visitors' browsers.
 - `src/styles/tokens.css`: dark/light Material color roles, spacing, expressive corners, and motion durations.
 - `public/screenshots/`: optimized WebP images from the app repository. Preserve alt text when adding images.
@@ -50,3 +51,17 @@ Screenshots come from `fuckyoustan/SoNara/Assets` at source commit `fb820d2c9788
 SoNara's source repository currently contains upstream **Flow** branding in its README and screenshots. These genuine screenshots are retained rather than relabeled or edited to imply a newer SoNara interface. Flow and its contributors are credited in the [app repository](https://github.com/fuckyoustan/SoNara), whose [GPL-3.0 license](https://github.com/fuckyoustan/SoNara/blob/main/License) governs those assets. The website header uses a text wordmark; its favicon is a typographic site identifier.
 
 Inter and Space Grotesk are self-hosted via Fontsource and distributed under the SIL Open Font License. The `css-what` dependency is overridden to its patched 8.1 release to address the transitive selector parser advisories without downgrading Astro.
+
+## Implementation decisions and review
+
+- Bash was unavailable, so execution progress was recorded manually. Automated task-script bookkeeping was unavailable.
+- Tasks 3–6 share layout, data, and browser checks and were committed together. This makes their history less granular.
+- With no published APK and issues disabled, the site uses the releases index, source, and commit history. A direct APK requires an app release.
+- The upstream Flow logo was replaced by a website text wordmark and typographic favicon. A final SoNara app icon remains to be supplied; genuine screenshot branding is preserved.
+- GitHub Pages is the default URL assumption. Other hosts need `PUBLIC_SITE_URL` and a rebuild; hosting has not been activated.
+- Node 22.24.0 avoids the observed Windows shutdown crash. Reproducing the build requires the documented compatible runtime.
+- The patched `css-what` override avoids a framework downgrade. It needs maintenance until the dependency chain updates.
+
+The independent final review found a duplicated primary fallback destination. It is now derived from configuration, with regression tests for fallback and resolved-release URLs and a browser assertion matching the download card to JSON-LD. Final validation: 10 unit tests, 11 Chromium tests, zero Astro diagnostics, and a successful Node 22.24.0 build.
+
+Deferred minor: the native mobile menu retains the accessible label “Open navigation menu” when expanded. Its native expanded state, keyboard behavior, and closing behavior work; a state-neutral action label would be clearer.

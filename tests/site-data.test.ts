@@ -31,7 +31,6 @@ const completeSite: SiteContent = {
     {
       label: 'Latest release',
       description: 'Get the current Android build.',
-      href: 'https://github.com/fuckyoustan/SoNara/releases/latest',
       primary: true,
     },
   ],

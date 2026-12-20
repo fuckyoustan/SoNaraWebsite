@@ -72,6 +72,7 @@ test('metadata and local assets use the configured project URL', async ({ page }
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
   expect(schema.name).toBe('SoNara');
   expect(schema.downloadUrl).toMatch(/^https:\/\/github.com\/fuckyoustan\/SoNara\/releases/);
+  await expect(page.locator('.download-option--primary')).toHaveAttribute('href', schema.downloadUrl);
 });
 
 test('missing screenshots get a readable fallback', async ({ page }) => {

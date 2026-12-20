@@ -22,13 +22,16 @@ export interface Screenshot {
   label: string;
 }
 
-export interface DownloadOption {
+interface DownloadOptionDetails {
   label: string;
   description: string;
-  href: string;
-  primary?: boolean;
   meta?: string;
 }
+
+export type DownloadOption = DownloadOptionDetails & (
+  | { primary: true; href?: never }
+  | { primary?: false; href: string }
+);
 
 export interface ChangelogEntry {
   version: string;
@@ -141,7 +144,6 @@ export const siteData: SiteContent = {
     {
       label: 'Browse releases',
       description: 'Find published Android builds on GitHub.',
-      href: 'https://github.com/fuckyoustan/SoNara/releases',
       primary: true,
       meta: 'GitHub Releases',
     },
