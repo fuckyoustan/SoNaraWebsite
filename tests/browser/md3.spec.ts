@@ -2,6 +2,58 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { openAppearance, closeAppearance } from './helpers/appearance';
 
+test('failed gallery media stays inside its reserved area at enlarged compact sizes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.route('**/screenshots/home.webp', route => route.abort());
+  await page.goto('./');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const card = page.locator('.gallery-card').first();
+  await card.scrollIntoViewIfNeeded();
+  const fallback = card.locator('.screenshot-fallback');
+  await expect(fallback).toBeVisible();
+  const errorBox = await fallback.boundingBox();
+  const mediaBox = await card.locator('[data-gallery-item]').boundingBox();
+  const captionBox = await card.locator('figcaption').boundingBox();
+  expect(errorBox!.y + errorBox!.height).toBeLessThanOrEqual(mediaBox!.y + mediaBox!.height + 1);
+  expect(errorBox!.y + errorBox!.height).toBeLessThanOrEqual(captionBox!.y + 1);
+  expect(await fallback.evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+});
+
+test('supporting narrative uses tonal separation and keeps keyboard focus visible', async ({ page }) => {
+  await page.goto('./');
+  for (const selector of ['.value-strip', '.privacy-details dl div', '.gallery-controls button', '.gallery-card__image', '.download-option', '.release-card', '.site-footer', '.site-footer__bottom']) {
+    expect(await page.locator(selector).evaluateAll(nodes => nodes.every(node => {
+      const css = getComputedStyle(node);
+      return ['borderTopWidth', 'borderBottomWidth', 'borderLeftWidth', 'borderRightWidth'].every(side => css[side as keyof CSSStyleDeclaration] === '0px');
+    })), selector).toBe(true);
+  }
+  await page.getByRole('button', { name: 'Preview music' }).focus();
+  await page.keyboard.press('Tab');
+  const focused = page.locator(':focus-visible');
+  await expect(focused).toHaveCSS('outline-style', 'solid');
+  expect(await focused.evaluate(node => parseFloat(getComputedStyle(node).outlineWidth))).toBeGreaterThanOrEqual(3);
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
+  await expect(page.locator('.hero__actions a').first()).toHaveAttribute('href', schema.downloadUrl);
+  await expect(page.locator('.download-option--primary')).toHaveAttribute('href', schema.downloadUrl);
+});
+
+test('screenshot dialog stays scrollable with reachable actions on a short enlarged screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.getByRole('link', { name: 'Enlarge Home feed' }).click();
+  const dialog = page.getByRole('dialog', { name: 'App screenshots' });
+  expect(await dialog.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+  await dialog.getByRole('button', { name: 'Next screenshot', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog.locator('[data-viewer-count]')).toHaveText('2 / 6');
+  await dialog.getByRole('button', { name: 'Close', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Enlarge Home feed' })).toBeFocused();
+});
+
 test('immersive hero has two panes on wide screens and one genuine device', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('./');

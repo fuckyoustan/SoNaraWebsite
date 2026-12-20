@@ -24,25 +24,28 @@ const { screenshots } = Astro.props;
   </dialog>
 </section>
 <style>
-  .gallery-section { padding: clamp(4rem, 8vw, 8rem) 0; }
-  .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
-  .gallery-controls { display: flex; gap: .5rem; margin-bottom: 3rem; }
-  button { min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--color-outline); background: transparent; color: var(--color-on-surface); border-radius: 2rem; font-size: .8rem; transition: background 180ms, transform 180ms; }
-  button:hover { background: var(--color-surface-container-high); transform: translateY(-2px); }
-  .gallery { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .5rem; scrollbar-color: var(--color-outline) transparent; padding: .5rem .5rem 1rem; }
+  .gallery-section { padding-block: var(--space-16); }
+  .gallery-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+  .gallery-heading :global(.section-heading) { margin-bottom: var(--space-8); }
+  .gallery-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8); }
+  button { min-width: 3rem; min-height: 3rem; padding: var(--space-3) var(--space-4); border: 0; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: var(--md-sys-shape-corner-full); font: var(--md-sys-typescale-label-large); transition: border-radius var(--duration-medium), transform var(--duration-short); }
+  button:hover:not(:disabled) { border-radius: var(--md-sys-shape-corner-medium); }
+  .gallery { display: flex; gap: var(--space-6); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-2); scrollbar-color: var(--md-sys-color-outline) transparent; padding: var(--space-2) var(--space-2) var(--space-4); }
   .gallery-card { flex: 0 0 clamp(12.5rem, 21vw, 16rem); min-width: 0; margin: 0; scroll-snap-align: start; }
-  .gallery-card__image { display: block; overflow: hidden; border-radius: 1.3rem; border: .3rem solid var(--color-surface-container-high); aspect-ratio: .465; background: var(--color-surface-container); transition: transform 200ms; }
+  .gallery-card__image { display: block; overflow: hidden; border: 0; border-radius: var(--md-sys-shape-corner-large); aspect-ratio: 540 / 1154; background: var(--md-sys-color-surface-container); transition: transform var(--duration-short); }
   .gallery-card__image:hover { transform: translateY(-4px); }
-  figcaption { display: flex; align-items: center; gap: .8rem; padding: 1rem 0; font-size: .85rem; font-weight: 600; }
-  figcaption span { font-size: .7rem; font-weight: 400; color: var(--color-on-surface-muted); }
-  .gallery-provenance { font-size: .7rem; color: var(--color-on-surface-muted); margin: 1rem 0 0; }
-  dialog { width: min(32rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 1rem; border: 1px solid var(--color-outline); border-radius: 1.5rem; background: var(--color-surface); color: var(--color-on-surface); box-shadow: var(--shadow-float); }
-  dialog::backdrop { background: #000b; }
-  .viewer-toolbar, .viewer-navigation { display: flex; gap: 1rem; align-items: center; justify-content: space-between; font-size: .8rem; }
-  .viewer-image { position: relative; display: grid; place-items: center; min-height: 12rem; margin: 1rem 0; }
-  .viewer-image img { height: min(65dvh, 42rem); width: auto; max-width: 100%; object-fit: contain; border-radius: .75rem; }
-  .viewer-image p { position: absolute; inset: 0; display: grid; align-content: center; padding: 1rem; background: var(--color-surface-container); border-radius: .75rem; text-align: center; }
-  @media (max-width: 48rem) { .gallery-heading { display: block; } .gallery-controls { margin: -1rem 0 1rem; } .gallery { gap: 1rem; } }
+  figcaption { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4); font: var(--md-sys-typescale-label-large); }
+  figcaption span { font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant); }
+  .gallery-provenance { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); margin: var(--space-4) 0 0; }
+  dialog[data-screenshot-viewer] { width: min(32rem, calc(100vw - 1rem)); padding: var(--space-4); }
+  dialog::backdrop { background: color-mix(in srgb, var(--md-sys-color-scrim) 45%, transparent); }
+  .viewer-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; font: var(--md-sys-typescale-title-small); }
+  .viewer-toolbar > *, .viewer-navigation > * { min-width: 0; }
+  .viewer-navigation { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; font: var(--md-sys-typescale-label-large); }
+  .viewer-image { position: relative; display: grid; place-items: center; min-width: 0; min-height: 12rem; margin-block: var(--space-4); }
+  .viewer-image img { grid-area: 1 / 1; height: min(60dvh, 36rem); width: auto; max-width: 100%; object-fit: contain; border-radius: var(--md-sys-shape-corner-medium); }
+  .viewer-image p { grid-area: 1 / 1; align-self: stretch; display: grid; align-content: center; min-width: 0; margin: 0; padding: var(--space-4); background: var(--md-sys-color-surface-container); border-radius: var(--md-sys-shape-corner-medium); text-align: center; font: var(--md-sys-typescale-body-medium); }
+  @media (max-width: 37.49rem) { .gallery { gap: var(--space-4); } .viewer-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .viewer-navigation span { grid-column: 1 / -1; grid-row: 1; text-align: center; } .viewer-navigation button { width: 100%; min-width: 0; overflow-wrap: anywhere; } }
 </style>
 <script>
   const track = document.querySelector<HTMLElement>('[data-gallery-track]');

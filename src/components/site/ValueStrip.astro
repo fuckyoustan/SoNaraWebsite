@@ -9,36 +9,33 @@
 
 <style>
   .value-strip {
-    padding: var(--space-5) 0;
-    border-block: 0.0625rem solid var(--color-outline-variant);
-    background: transparent;
+    padding: var(--space-8) 0;
+    background: var(--md-sys-color-surface);
   }
 
   .value-strip__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-5);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
   }
 
   .value-strip__grid div {
     display: grid;
-    gap: 0.15rem;
+    gap: var(--space-2);
   }
 
   .value-strip strong {
-    font-family: var(--font-sans);
-    font-size: .85rem;
-    letter-spacing: -0.02em;
+    font: var(--md-sys-typescale-title-medium);
   }
 
   .value-strip span {
-    color: var(--color-on-surface-muted);
-    font-size: 0.8rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-body-small);
   }
 
   @media (max-width: 48rem) {
     .value-strip__grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       row-gap: var(--space-4);
     }
   }

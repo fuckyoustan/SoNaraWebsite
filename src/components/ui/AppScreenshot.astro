@@ -16,11 +16,12 @@ const available = src.startsWith('/screenshots/') && existsSync(path.join(proces
 </div>
 
 <style>
-  img { display: block; width: 100%; height: auto; }
+  [data-app-screenshot] { display: grid; width: 100%; aspect-ratio: 540 / 1154; }
+  img { display: block; grid-area: 1 / 1; width: 100%; height: auto; }
   [hidden] { display: none !important; }
-  .screenshot-fallback { display: grid; align-content: center; gap: 1rem; min-height: 24rem; aspect-ratio: 0.45; padding: 1rem; text-align: center; background: var(--color-surface-container); color: var(--color-primary); }
-  .screenshot-fallback span { font-family: var(--font-display); font-size: 2rem; }
-  .screenshot-fallback small { color: var(--color-on-surface-muted); }
+  .screenshot-fallback { display: grid; grid-area: 1 / 1; align-content: center; gap: var(--space-3); min-width: 0; min-height: 0; padding: var(--space-4); text-align: center; background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); }
+  .screenshot-fallback span { font: var(--md-sys-typescale-title-large); }
+  .screenshot-fallback small { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
 </style>
 
 <script>

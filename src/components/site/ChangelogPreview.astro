@@ -13,7 +13,7 @@ const { entries, config } = Astro.props;
       <p>Read the latest commits, check published releases, or build SoNara from source.</p>
       <a class="button button--secondary" href={`${config.repositoryUrl}/commits/main/`}>Read recent commits</a>
     </Reveal>
-    <Reveal delay={100} class="release-list">
+    <div class="release-list">
       {entries.length > 0 ? entries.map((entry) => (
         <article class="release-card">
           <div class="release-meta"><span>{entry.version}</span><time datetime={entry.date}>{new Date(entry.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></div>
@@ -28,20 +28,19 @@ const { entries, config } = Astro.props;
           <a href={config.releasesUrl}>Browse releases</a>
         </article>
       )}
-    </Reveal>
+    </div>
   </div>
 </section>
 
 <style>
-  .changelog-section { padding: 2rem 0 var(--space-32); }
-  .changelog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
-  h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.1; font-weight: 550; }
-  p { color: var(--color-on-surface-muted); }
-  .button { margin-top: 1rem; gap: 1.25rem; }
-  .release-card { padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-block: 1px solid var(--color-outline-variant); }
-  .release-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; color: var(--color-on-surface-muted); }
-  h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 550; letter-spacing: -.035em; margin: 1.25rem 0 .75rem; }
-  .release-card p { font-size: .9rem; }
-  .release-card a { display: inline-flex; align-items: center; font-weight: 650; font-size: .85rem; margin-top: .75rem; }
-  @media (max-width: 48rem) { .changelog-grid { grid-template-columns: 1fr; } }
+  .changelog-section { padding-block: var(--space-8) var(--space-16); }
+  .changelog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); align-items: start; }
+  h2 { font: var(--md-sys-typescale-headline-large); margin-block: var(--space-4); }
+  p { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+  .button { margin-top: var(--space-4); }
+  .release-card { padding: var(--space-6); border: 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-low); }
+  .release-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); }
+  h3 { font: var(--md-sys-typescale-title-large); margin-block: var(--space-4) var(--space-3); }
+  .release-card a { display: inline-flex; align-items: center; font: var(--md-sys-typescale-label-large); margin-top: var(--space-3); }
+  @media (max-width: 52.49rem) { .changelog-grid { grid-template-columns: 1fr; gap: var(--space-8); } }
 </style>
