@@ -1,17 +1,18 @@
 ---
-import type { Screenshot, SiteConfig } from '../../data/site';
+import type { HeroScreenshots, SiteConfig } from '../../data/site';
 import AppScreenshot from '../ui/AppScreenshot.astro';
 import MaterialIcon from '../ui/MaterialIcon.astro';
-interface Props { config: SiteConfig; screenshots: [Screenshot, Screenshot, Screenshot] }
+interface Props { config: SiteConfig; screenshots: HeroScreenshots }
 const { config, screenshots: [music, home, video] } = Astro.props;
 ---
 <section id="overview" class="hero" aria-labelledby="hero-title">
   <div class="container hero__layout">
     <div class="hero__intro">
-      <h1 id="hero-title" class="display">SoNara</h1>
-      <p class="hero__tagline">Stay for the music.<br /><em>Watch what you love.</em></p>
+      <div class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h1 id="hero-title" class="hero__logotype">SoNara</h1>
+      <p class="hero__tagline">Stay for the music. <span>Watch what you love.</span></p>
       <p class="hero__description">{config.description}</p>
-      <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--tonal" href={config.repositoryUrl}>View source</a></div>
+      <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--secondary" href={config.repositoryUrl}>View source</a></div>
     </div>
     <div class="hero__stage" data-product-stage>
       <div class="hero-screen hero-screen--music"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={music.src} alt={music.alt} /></div></div>
@@ -21,37 +22,42 @@ const { config, screenshots: [music, home, video] } = Astro.props;
   </div>
 </section>
 <style>
-  .hero { padding-block: var(--space-8) var(--space-12); }
-  .hero__layout { display: grid; gap: var(--space-8); align-items: center; }
-  .hero__intro { min-width: 0; }
-  h1 { font-size: clamp(3.5rem, 7vw, 5.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -.035em; }
-  .hero__tagline { font: var(--md-sys-typescale-headline-large); margin-block: var(--space-6); }
-  em { color: var(--md-sys-color-primary); font-style: normal; }
-  .hero__description { max-width: 30rem; font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+  .hero { position: relative; padding-block: clamp(2.5rem, 7vw, 5.5rem) var(--space-16); }
+  .hero__layout { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
+  .hero__intro { display: grid; justify-items: center; gap: var(--space-4); min-width: 0; max-width: 44rem; }
+  .equalizer { display: flex; align-items: flex-end; gap: .25rem; height: 1.5rem; }
+  .equalizer span { width: .3rem; border-radius: var(--md-sys-shape-corner-full); background: var(--sonara-accent); }
+  .equalizer span:nth-child(1) { height: 35%; }
+  .equalizer span:nth-child(2) { height: 70%; }
+  .equalizer span:nth-child(3) { height: 100%; }
+  .equalizer span:nth-child(4) { height: 55%; }
+  .equalizer span:nth-child(5) { height: 25%; }
+  .hero__logotype { margin: 0; font: 700 clamp(2.25rem, 16vw, 8.5rem)/.95 var(--md-ref-typeface-brand); letter-spacing: -.04em; color: var(--sonara-text); }
+  .hero__tagline { margin: 0; font: var(--md-sys-typescale-headline-medium); font-weight: 600; color: var(--sonara-text); }
+  .hero__tagline span { color: var(--sonara-accent); }
+  .hero__description { margin: 0; max-width: 34rem; font: var(--md-sys-typescale-body-large); color: var(--sonara-text-muted); }
+  .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
   .hero__actions a { max-width: 100%; }
-  .hero__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; column-gap: var(--sonara-hero-stage-gap); width: min(100%, var(--sonara-hero-stage-width)); margin-inline: auto; min-width: 0; overflow: hidden; }
-  .hero-screen { min-width: 0; display: grid; }
-  .hero-screen__art { display: block; width: 100%; overflow: hidden; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); }
-  .hero-screen--music, .hero-screen--video { transform: scale(var(--sonara-hero-stage-side-scale)); }
-  .hero-screen--home { transform: scale(var(--sonara-hero-stage-focus-scale)); z-index: 2; }
-  @media (min-width: 52.5rem) {
-    .hero { padding-top: var(--space-12); }
-    .hero__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-12); }
-  }
+  .hero__stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; column-gap: var(--sonara-hero-stage-gap); width: min(100%, 40rem); margin-top: var(--space-4); margin-inline: auto; min-width: 0; overflow: hidden; padding-block: var(--space-4); }
+  .hero__stage::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 115%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--sonara-accent-wash) 0%, transparent 62%); pointer-events: none; }
+  .hero-screen { display: grid; min-width: 0; }
+  .hero-screen__art { display: block; width: 100%; overflow: hidden; border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container); }
+  .hero-screen--music, .hero-screen--video { opacity: .55; transform: scale(.86); z-index: 0; }
+  .hero-screen--music { transform: translateX(14%) scale(.86); }
+  .hero-screen--video { transform: translateX(-14%) scale(.86); }
+  .hero-screen--home { position: relative; z-index: 2; }
+  .hero-screen--home .hero-screen__art { border-radius: var(--md-sys-shape-corner-large); box-shadow: var(--shadow-float); }
   @media (max-width: 52.49rem) {
-    .hero__stage { display: block; }
+    .hero__stage { display: block; width: min(100%, 24rem); padding-block: var(--space-2); }
     .hero-screen { width: min(64%, 16rem); margin-inline: auto; }
-    .hero-screen--music, .hero-screen--video { position: absolute; top: 50%; width: min(48%, 12rem); margin: 0; transform: translateY(-50%); }
+    .hero-screen--music, .hero-screen--video { position: absolute; top: 50%; width: min(46%, 11rem); margin: 0; transform: translateY(-50%) scale(.86); }
     .hero-screen--music { left: -6%; }
     .hero-screen--video { right: -6%; }
+    .hero-screen--home { position: relative; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__stage.will-reveal .hero-screen__art { opacity: 0; transform: translateY(var(--sonara-reveal-distance)); transition: opacity var(--sonara-reveal-duration) var(--ease-standard) var(--reveal-delay, 0ms), transform var(--sonara-reveal-duration) var(--ease-emphasized) var(--reveal-delay, 0ms); }
-    .hero__stage.is-revealed .hero-screen__art { opacity: 1; transform: translateY(0); }
-    .hero-screen--music .hero-screen__art { --reveal-delay: 40ms; }
-    .hero-screen--video .hero-screen__art { --reveal-delay: 40ms; }
-    .hero-screen--home .hero-screen__art { --reveal-delay: 120ms; }
+    .hero__stage.will-reveal { opacity: 0; transform: translateY(var(--sonara-reveal-distance)); transition: opacity var(--sonara-reveal-duration) var(--ease-standard), transform var(--sonara-reveal-duration) var(--ease-emphasized); }
+    .hero__stage.is-revealed { opacity: 1; transform: translateY(0); }
   }
 </style>
 <script>

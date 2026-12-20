@@ -70,3 +70,48 @@ test('header shows SoNara, four real destinations and no appearance toggle', asy
   await expect(page.locator('[data-appearance-open]')).toHaveCount(0);
   await expect(page.locator('footer.site-footer')).toHaveCount(1);
 });
+
+test('hero stage is static, names SoNara, keeps the fixed tagline once and uses the resolved download', async ({ page }) => {
+  await page.goto('./');
+
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('.hero__logotype')).toHaveText('SoNara');
+
+  const tagline = 'Stay for the music. Watch what you love.';
+  const text = await page.locator('body').innerText();
+  expect(text.split(tagline).length - 1).toBe(1);
+
+  const equalizer = page.locator('.hero .equalizer');
+  await expect(equalizer).toHaveAttribute('aria-hidden', 'true');
+  await expect(equalizer.locator('span')).toHaveCount(5);
+
+  const screens = page.locator('.hero__stage .hero-screen');
+  await expect(screens).toHaveCount(3);
+  await expect(screens.nth(0)).toHaveClass(/hero-screen--music/);
+  await expect(screens.nth(1)).toHaveClass(/hero-screen--home/);
+  await expect(screens.nth(2)).toHaveClass(/hero-screen--video/);
+  await expect(page.locator('.hero-screen--home img')).toHaveAttribute('loading', 'eager');
+  await expect(page.locator('.hero-screen--home img')).toHaveAttribute('fetchpriority', 'high');
+
+  const downloadUrl = await page.evaluate(() => {
+    const script = document.querySelector('script[type="application/ld+json"]');
+    return script ? (JSON.parse(script.textContent ?? '{}').downloadUrl as string) : '';
+  });
+  expect(downloadUrl).not.toBe('');
+  const primaryHref = await page.locator('.hero__actions a').first().getAttribute('href');
+  expect(primaryHref).toBe(downloadUrl);
+  const actions = (await page.locator('.hero__actions a').allInnerTexts()).map(label => label.trim());
+  expect(actions).toEqual(['Download SoNara', 'View source']);
+
+  await expect(page.locator('video, audio')).toHaveCount(0);
+});
+
+test('hero stage keeps the document inside a 320px viewport at 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('./');
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(await overflow()).toBeLessThanOrEqual(1);
+
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  expect(await overflow()).toBeLessThanOrEqual(1);
+});
