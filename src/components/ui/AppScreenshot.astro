@@ -11,7 +11,7 @@ const available = src.startsWith('/screenshots/') && existsSync(path.join(proces
 <div data-app-screenshot>
   {available && <img src={withBase(src)} alt={alt} width="540" height="1154" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />}
   <div class="screenshot-fallback" hidden={available} role="img" aria-label={alt || 'App preview unavailable'}>
-    <span>SoNara</span><small>App preview coming soon</small>
+    <span>SoNara</span><small>App preview unavailable</small>
   </div>
 </div>
 

@@ -21,7 +21,14 @@ const applicationSchema = buildSoftwareApplicationSchema(config);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#0d0d12" />
+    <meta name="theme-color" content="#151516" />
+    <script is:inline>
+      document.documentElement.setAttribute('data-enhanced', '');
+      try {
+        const theme = localStorage.getItem('sonara-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />

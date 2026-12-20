@@ -1,6 +1,6 @@
 # SoNara Website
 
-A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), with Material 3 Expressive colors, self-hosted variable fonts, real app screenshots, and restrained showcase motion.
+A static Astro landing page for [SoNara](https://github.com/fuckyoustan/SoNara), with Material 3 Expressive surfaces, self-hosted variable fonts, and genuine app screenshots. The music/video preview, feature tabs, screenshot viewer, and system/light/dark selector run locally with progressive enhancement.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Browser tests use the configured URL's base path and cover stylesheet delivery, 320/390/768/1440px layouts, feature keyboard controls, mobile navigation, missing screenshots, no JavaScript, reduced motion, and dark/light WCAG checks with axe. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally.
+Browser tests use the configured URL's base path and cover stylesheet delivery, 320/390/768/1440px layouts, enlarged text, touch input, theme persistence and blocked storage, both hero previews, all feature tabs and screenshots, gallery scroll boundaries, modal loading/errors and keyboard focus, mobile navigation, missing screenshots, no JavaScript, reduced motion, and dark/light WCAG checks with axe. Use the same `PUBLIC_SITE_URL` for the build and browser tests. `npm run preview` serves the production output locally. Chromium checks are not a certification of every browser or assistive technology.
 
 Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutdown after building. Use the pinned Node release for reproducible builds; the error is not treated as a successful build.
 
@@ -64,6 +64,12 @@ Inter and Space Grotesk are self-hosted via Fontsource and distributed under the
 - Node 22.24.0 avoids the observed Windows shutdown crash. Reproducing the build requires the documented compatible runtime.
 - The patched `css-what` override avoids a framework downgrade. It needs maintenance until the dependency chain updates.
 
-The independent final review found a duplicated primary fallback destination. It is now derived from configuration, with regression tests for fallback and resolved-release URLs and a browser assertion matching the download card to JSON-LD. Final validation: 10 unit tests, 11 Chromium tests, zero Astro diagnostics, and a successful Node 22.24.0 build.
+The initial independent review found a duplicated primary fallback destination. It is derived from configuration, with regression tests for fallback and resolved-release URLs and a browser assertion matching the download card to JSON-LD. The redesign also updates the mobile menu's accessible action label when it opens or closes.
 
-Deferred minor: the native mobile menu retains the accessible label “Open navigation menu” when expanded. Its native expanded state, keyboard behavior, and closing behavior work; a state-neutral action label would be clearer.
+## Antislop redesign
+
+The official `antislop-ai` 4.1.2 skills are installed for this project under `.opencode/skills/`, with their OpenCode pointer in `AGENTS.md`. The installer requires a terminal, so installation used the package's own project-target installer functions. No global preference or dependency was added. The owner selected During for this session; future sessions resolve their mode through the installed core skill.
+
+[`DESIGN.md`](DESIGN.md) records the editorial M3 direction, graphite/paper surfaces, lavender accent, and reasons for the layout, type, geometry, and motion. The preview switches genuine screenshots; it does not play audio or video. Pointer tilt is a small desktop effect and stops for reduced motion. The theme preference uses only local storage, and the page continues to work if storage is blocked.
+
+See the complete [Delivery Gate and click-through evidence](docs/antislop-redesign-validation.md) for the verification scope and limitations.

@@ -1,11 +1,7 @@
 ---
 import type { SiteConfig } from '../../data/site';
 import { withBase } from '../../lib/paths';
-
-interface Props {
-  config: SiteConfig;
-}
-
+interface Props { config: SiteConfig }
 const { config } = Astro.props;
 const navItems = [
   { label: 'Features', href: '#features' },
@@ -14,199 +10,62 @@ const navItems = [
   { label: 'Changelog', href: '#changelog' },
 ];
 ---
-
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>
-      <span class="brand__name">{config.name}</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
-    </nav>
-
-    <a class="button button--small button--primary site-header__download" href={config.primaryDownloadUrl}>
-      Download
-    </a>
-
-    <details class="mobile-nav">
-      <summary role="button" aria-label="Open navigation menu"><span aria-hidden="true">Menu</span></summary>
-      <nav aria-label="Mobile navigation">
-        {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
-        <a class="button button--primary" href={config.primaryDownloadUrl}>Download SoNara</a>
-      </nav>
-    </details>
+    <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}<span class="brand__sub">for Android</span></a>
+    <nav class="desktop-nav" aria-label="Primary navigation">{navItems.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
+    <div class="header-actions">
+      <label class="appearance js-only"><span>Theme</span><select data-theme-select><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <a class="button button--small button--primary site-header__download" href={config.primaryDownloadUrl}>Download</a>
+      <details class="mobile-nav">
+        <summary role="button" aria-label="Menu: open navigation">Menu <span aria-hidden="true">+</span></summary>
+        <nav aria-label="Mobile navigation">{navItems.map((item) => <a href={item.href}>{item.label}</a>)}<a href={config.primaryDownloadUrl}>Download SoNara</a></nav>
+      </details>
+    </div>
   </div>
 </header>
-
 <style>
-  .site-header {
-    position: sticky;
-    z-index: 20;
-    top: 0;
-    border-bottom: 0.0625rem solid color-mix(in srgb, var(--color-outline-variant) 55%, transparent);
-    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
-    backdrop-filter: blur(1.25rem);
-  }
-
-  .site-header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 4.75rem;
-    gap: var(--space-4);
-  }
-
-  .brand,
-  .desktop-nav,
-  .mobile-nav nav {
-    display: flex;
-    align-items: center;
-  }
-
-  .brand {
-    gap: var(--space-3);
-    color: var(--color-on-surface);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .brand__mark {
-    display: grid;
-    width: 2rem;
-    height: 2rem;
-    place-items: center;
-    border-radius: 0.8rem 0.8rem 0.8rem 0.3rem;
-    background: linear-gradient(140deg, var(--color-primary), var(--color-tertiary));
-    color: var(--color-on-primary);
-    font-family: var(--font-display);
-    font-weight: 800;
-  }
-
-  .brand__name {
-    font-family: var(--font-display);
-    letter-spacing: -0.04em;
-  }
-
-  .desktop-nav {
-    gap: var(--space-6);
-    margin-left: auto;
-    margin-right: var(--space-8);
-  }
-
-  .desktop-nav a,
-  .mobile-nav a {
-    color: var(--color-on-surface-muted);
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: color var(--duration-short) var(--ease-standard);
-  }
-
-  .desktop-nav a:hover,
-  .mobile-nav a:hover {
-    color: var(--color-on-surface);
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: 0.75rem 1.25rem;
-    border: 0.0625rem solid transparent;
-    border-radius: var(--radius-full);
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform var(--duration-short) var(--ease-standard), background var(--duration-short) var(--ease-standard);
-  }
-
-  .button:hover {
-    transform: translateY(-0.125rem);
-  }
-
-  .button--small {
-    min-height: 2.5rem;
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-  }
-
-  .button--primary {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-  }
-
-  .mobile-nav {
-    display: none;
-  }
-
+  .site-header { position: sticky; z-index: 20; top: 0; background: var(--color-surface); border-bottom: 1px solid var(--color-outline-variant); }
+  .site-header__inner, .header-actions, .desktop-nav { display: flex; align-items: center; gap: 1.25rem; }
+  .site-header__inner { min-height: 5rem; justify-content: space-between; flex-wrap: wrap; row-gap: .5rem; }
+  .header-actions { flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font: 650 1.6rem var(--font-display); letter-spacing: -.06em; }
+  .brand__sub { font: 400 .72rem var(--font-sans); letter-spacing: 0; color: var(--color-on-surface-muted); border-left: 1px solid var(--color-outline-variant); padding-left: .75rem; }
+  .desktop-nav { gap: 1.5rem; margin-left: auto; margin-right: 1rem; }
+  nav a { display: flex; align-items: center; text-decoration: none; font-size: .8rem; color: var(--color-on-surface-muted); }
+  nav a:hover { color: var(--color-on-surface); text-decoration: underline; }
+  .appearance select { width: 5.4rem; min-height: 2.75rem; border: 1px solid var(--color-outline); border-radius: .75rem; padding: .4rem; background: var(--color-surface); font-size: .75rem; }
+  .appearance { align-items: center; gap: .4rem; font-size: .7rem; color: var(--color-on-surface-muted); }
+  .mobile-nav { display: none; }
+  summary { min-height: 2.75rem; padding: .55rem .5rem; list-style: none; font-size: .85rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { display: inline-block; font-size: 1.1rem; margin-left: .4rem; transition: transform 180ms; }
+  .mobile-nav[open] summary span { transform: rotate(45deg); }
+  summary:hover { text-decoration: underline; }
+  @media (max-width: 64rem) { .brand__sub { display: none; } .desktop-nav { gap: 1rem; } .header-actions { gap: .5rem; } }
   @media (max-width: 52rem) {
-    .desktop-nav,
-    .site-header__download {
-      display: none;
-    }
-
-    .mobile-nav {
-      position: relative;
-      display: block;
-    }
-
-    .mobile-nav summary {
-      cursor: pointer;
-      list-style: none;
-      color: var(--color-on-surface);
-      font-size: 0.875rem;
-      font-weight: 700;
-      padding: .75rem;
-    }
-
-    .mobile-nav summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .mobile-nav summary::after {
-      margin-left: 0.35rem;
-      content: '↗';
-      color: var(--color-tertiary);
-    }
-
-    .mobile-nav[open] summary::after {
-      content: '↘';
-    }
-
-    .mobile-nav nav {
-      position: absolute;
-      top: calc(100% + 1rem);
-      right: 0;
-      flex-direction: column;
-      align-items: stretch;
-      min-width: 13rem;
-      gap: 0.25rem;
-      padding: 0.75rem;
-      border: 0.0625rem solid var(--color-outline-variant);
-      border-radius: var(--radius-md);
-      background: var(--color-surface-container-high);
-      box-shadow: var(--shadow-float);
-    }
-
-    .mobile-nav nav a {
-      padding: 0.75rem;
-    }
-
-    .mobile-nav nav .button {
-      margin-top: 0.5rem;
-      color: var(--color-on-primary);
-      text-align: center;
-    }
+    .site-header__inner { min-height: 4.25rem; }
+    .desktop-nav, .site-header__download { display: none; }
+    .mobile-nav { display: block; }
+    .mobile-nav nav { position: absolute; top: 100%; left: 0; right: 0; padding: 1rem; border-bottom: 1px solid var(--color-outline); background: var(--color-surface); box-shadow: 0 1rem 1rem #00000015; }
+    .mobile-nav nav a { min-height: 3rem; padding-inline: 1rem; }
   }
 </style>
-
 <script>
+  const select = document.querySelector<HTMLSelectElement>('[data-theme-select]');
+  if (select) {
+    select.value = document.documentElement.dataset.theme || 'system';
+    select.addEventListener('change', () => {
+      const value = select.value;
+      if (value === 'system') delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = value;
+      try { localStorage.setItem('sonara-theme', value); } catch {}
+    });
+  }
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  menu?.addEventListener('toggle', () => menu.querySelector('summary')?.setAttribute('aria-label', menu.open ? 'Menu: close navigation' : 'Menu: open navigation'));
   menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.open) {
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
-    }
+    if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
   });
 </script>

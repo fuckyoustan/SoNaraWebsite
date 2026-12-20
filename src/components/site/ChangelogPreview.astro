@@ -8,24 +8,24 @@ const { entries, config } = Astro.props;
 <section id="changelog" class="changelog-section" aria-labelledby="changelog-title">
   <div class="container changelog-grid">
     <Reveal>
-      <p class="eyebrow">Always moving forward</p>
-      <h2 id="changelog-title">Made in the open.<br />Getting better together.</h2>
-      <p>Follow the project, explore the source, and help shape what comes next.</p>
-      <a class="button button--secondary" href={`${config.repositoryUrl}/commits/main/`}>Follow development <span aria-hidden="true">↗</span></a>
+      <p class="eyebrow">Work in progress, out in the open</p>
+      <h2 id="changelog-title">See what's changing.</h2>
+      <p>Read the latest commits, check published releases, or build SoNara from source.</p>
+      <a class="button button--secondary" href={`${config.repositoryUrl}/commits/main/`}>Read recent commits</a>
     </Reveal>
     <Reveal delay={100} class="release-list">
       {entries.length > 0 ? entries.map((entry) => (
         <article class="release-card">
           <div class="release-meta"><span>{entry.version}</span><time datetime={entry.date}>{new Date(entry.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></div>
-          <h3>Fresh from the project.</h3><p>{entry.summary}</p>
-          <a href={entry.href}>Read the release notes <span aria-hidden="true">↗</span></a>
+          <h3>Latest release</h3><p>{entry.summary}</p>
+          <a href={entry.href}>Read the release notes</a>
         </article>
       )) : (
         <article class="release-card">
           <span class="release-meta">Follow development</span>
-          <h3>The next chapter is taking shape.</h3>
+          <h3>Looking for a build?</h3>
           <p>Check GitHub for published builds and release notes. Explore the source and follow the latest changes while you wait.</p>
-          <a href={config.releasesUrl}>Browse releases <span aria-hidden="true">↗</span></a>
+          <a href={config.releasesUrl}>Browse releases</a>
         </article>
       )}
     </Reveal>
@@ -38,10 +38,10 @@ const { entries, config } = Astro.props;
   h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.1; font-weight: 550; }
   p { color: var(--color-on-surface-muted); }
   .button { margin-top: 1rem; gap: 1.25rem; }
-  .release-card { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-lg); background: var(--color-surface-container-low); }
-  .release-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: .7rem; color: var(--color-tertiary); text-transform: uppercase; letter-spacing: .04em; }
+  .release-card { padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-block: 1px solid var(--color-outline-variant); }
+  .release-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; color: var(--color-on-surface-muted); }
   h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 550; letter-spacing: -.035em; margin: 1.25rem 0 .75rem; }
   .release-card p { font-size: .9rem; }
-  .release-card a { display: inline-flex; gap: 1rem; color: var(--color-primary); text-decoration: none; font-weight: 650; font-size: .85rem; margin-top: .75rem; }
+  .release-card a { display: inline-flex; align-items: center; font-weight: 650; font-size: .85rem; margin-top: .75rem; }
   @media (max-width: 48rem) { .changelog-grid { grid-template-columns: 1fr; } }
 </style>

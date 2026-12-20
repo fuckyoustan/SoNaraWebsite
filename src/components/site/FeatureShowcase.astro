@@ -2,248 +2,68 @@
 import type { Feature } from '../../data/site';
 import Reveal from '../ui/Reveal.astro';
 import AppScreenshot from '../ui/AppScreenshot.astro';
-
-interface Props {
-  features: Feature[];
-}
-
+interface Props { features: Feature[] }
 const { features } = Astro.props;
+const labels: Record<string, string> = { video: 'Video', music: 'Music', recommendations: 'Your taste', library: 'Library', privacy: 'Privacy', appearance: 'Appearance' };
 ---
-
 <section id="features" class="feature-section" aria-labelledby="features-title">
   <div class="container">
     <Reveal class="section-heading">
-      <p class="eyebrow">A better kind of familiar</p>
-      <h2 id="features-title">Everything you want to play. Nothing you need to give away.</h2>
-      <p>SoNara brings video, music, discovery, and your library into a single focused Android experience.</p>
+      <p class="eyebrow">The app, up close</p>
+      <h2 id="features-title">From one more video<br />to one more song.</h2>
+      <p>Keep your music, videos, and saved favorites in the same place.</p>
     </Reveal>
-
     <div class="feature-showcase" data-feature-showcase>
-      <div class="feature-tabs" role="tablist" aria-label="SoNara features">
-        {features.map((feature, index) => (
-          <button
-            type="button"
-            role="tab"
-            id={`feature-tab-${feature.id}`}
-            tabindex={index === 0 ? 0 : -1}
-            aria-selected={index === 0 ? 'true' : 'false'}
-            aria-controls={`feature-panel-${feature.id}`}
-            data-feature-tab={feature.id}
-          >
-            <span class="feature-tabs__index">0{index + 1}</span>
-            <span>{feature.eyebrow}</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-        ))}
+      <div class="feature-tabs js-only" role="tablist" aria-label="SoNara features">
+        {features.map((feature, index) => <button type="button" role="tab" id={`feature-tab-${feature.id}`} tabindex={index === 0 ? 0 : -1} aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`feature-panel-${feature.id}`} data-feature-tab={feature.id}>{labels[feature.id] || feature.eyebrow}</button>)}
       </div>
-
       <div class="feature-panels">
         {features.map((feature, index) => (
           <article id={`feature-panel-${feature.id}`} class:list={['feature-panel', { 'is-active': index === 0 }]} role="tabpanel" aria-labelledby={`feature-tab-${feature.id}`} tabindex="0" data-feature-panel={feature.id}>
-            <div class="feature-panel__copy">
-              <p class="eyebrow">{feature.eyebrow}</p>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-              <a href="#download">See how to get started <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="feature-panel__art">
-              <div class="feature-panel__glow" aria-hidden="true"></div>
-              <div class="device device--feature">
-                <div class="device__screen"><AppScreenshot src={feature.screenshot} alt="" /></div>
-              </div>
-            </div>
+            <div class="feature-panel__copy"><p class="eyebrow">{feature.eyebrow}</p><h3>{feature.title}</h3><p>{feature.description}</p><a href="#download">Get SoNara for Android</a></div>
+            <div class="feature-panel__art"><div class="device device--feature"><div class="device__screen"><AppScreenshot src={feature.screenshot} alt={`${labels[feature.id] || feature.eyebrow} in the Android app`} /></div></div></div>
           </article>
         ))}
       </div>
     </div>
   </div>
 </section>
-
 <style>
-  .feature-section {
-    padding: var(--space-32) 0;
-  }
-
-  .feature-showcase {
-    display: grid;
-    grid-template-columns: minmax(13rem, 0.34fr) minmax(0, 1fr);
-    gap: var(--space-8);
-    padding: var(--space-3);
-    border: 0.0625rem solid var(--color-outline-variant);
-    border-radius: var(--radius-xl);
-    background: var(--color-surface-container-low);
-  }
-
-  .feature-tabs {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-3);
-  }
-
-  .feature-tabs button {
-    display: grid;
-    grid-template-columns: 2rem 1fr auto;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 3.75rem;
-    padding: 0.75rem 0.9rem;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--color-on-surface-muted);
-    cursor: pointer;
-    font-weight: 650;
-    text-align: left;
-    transition: background var(--duration-short) var(--ease-standard), color var(--duration-short) var(--ease-standard);
-  }
-
-  .feature-tabs button:hover,
-  .feature-tabs button[aria-selected='true'] {
-    background: var(--color-surface-container-high);
-    color: var(--color-on-surface);
-  }
-
-  .feature-tabs__index {
-    color: var(--color-tertiary);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-  }
-
-  .feature-panels {
-    min-width: 0;
-  }
-
-  .feature-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.72fr);
-    align-items: center;
-    min-height: 31rem;
-    padding: clamp(var(--space-6), 6vw, var(--space-12));
-    border-radius: calc(var(--radius-xl) - 0.3rem);
-    background: linear-gradient(135deg, var(--color-surface-container), color-mix(in srgb, var(--color-primary-container) 22%, var(--color-surface-container)));
-  }
-
-  .feature-showcase[data-enhanced] .feature-panel:not(.is-active) {
-    display: none;
-  }
-
-  .feature-panel__copy {
-    max-width: 28rem;
-  }
-
-  .feature-panel h3 {
-    margin: var(--space-4) 0 var(--space-4);
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 620;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
-  }
-
-  .feature-panel__copy > p:not(.eyebrow) {
-    color: var(--color-on-surface-muted);
-    font-size: 1.05rem;
-  }
-
-  .feature-panel__copy a {
-    display: inline-flex;
-    gap: 0.4rem;
-    margin-top: var(--space-5);
-    color: var(--color-primary);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .feature-panel__art {
-    position: relative;
-    display: grid;
-    min-height: 22rem;
-    place-items: center;
-  }
-
-  .feature-panel__glow {
-    position: absolute;
-    width: 18rem;
-    aspect-ratio: 1;
-    border-radius: 44% 56% 48% 52%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--color-tertiary) 40%, transparent), transparent 68%);
-  }
-
-  .device--feature {
-    z-index: 1;
-    width: min(12rem, 76%);
-    border-width: 0.5rem;
-    border-radius: 2rem;
-    transform: rotate(8deg);
-  }
-
-  .device--feature .device__screen {
-    border-radius: 1.5rem;
-  }
-
-  @media (max-width: 52rem) {
-    .feature-showcase {
-      grid-template-columns: 1fr;
-    }
-
-    .feature-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-  }
-
-  @media (max-width: 40rem) {
-    .feature-section {
-      padding: var(--space-24) 0;
-    }
-
-    .feature-tabs {
-      grid-template-columns: 1fr;
-    }
-
-
-    .feature-panel {
-      grid-template-columns: 1fr;
-    }
-
-    .feature-panel__art {
-      min-height: 17rem;
-      margin-top: var(--space-4);
-    }
-  }
+  .feature-section { padding: clamp(5rem, 10vw, 9rem) 0; }
+  .feature-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .feature-tabs button { min-height: 3rem; border: 1px solid var(--color-outline); border-radius: 2rem; padding: .6rem 1.5rem; color: var(--color-on-surface-muted); background: transparent; font-size: .85rem; transition: background 180ms, transform 180ms; }
+  .feature-tabs button:hover { transform: translateY(-2px); color: var(--color-on-surface); }
+  .feature-tabs button[aria-selected='true'] { background: var(--color-on-surface); border-color: var(--color-on-surface); color: var(--color-surface); font-weight: 650; }
+  .feature-panel { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3rem; padding: clamp(2rem, 6vw, 5rem); border-radius: 2rem; background: var(--color-surface-container-low); margin-bottom: 1rem; }
+  .feature-showcase[data-enhanced] .feature-panel:not(.is-active) { display: none; }
+  .feature-panel__copy { max-width: 31rem; }
+  h3 { font: 500 clamp(2.25rem, 4.7vw, 4.5rem)/1.04 var(--font-display); letter-spacing: -.065em; margin: 1rem 0 1.5rem; }
+  .feature-panel__copy > p:not(.eyebrow) { color: var(--color-on-surface-muted); font-size: 1rem; }
+  .feature-panel__copy a { display: inline-flex; align-items: center; font-size: .85rem; margin-top: 1rem; }
+  .feature-panel__art { display: grid; place-items: center; min-width: 0; }
+  .device--feature { width: min(14rem, 80%); border-width: .4rem; transform: rotate(3deg); }
+  @media (prefers-reduced-motion: no-preference) { .feature-showcase[data-enhanced] .feature-panel.is-active { animation: panel-in 240ms ease-out; } @keyframes panel-in { from { opacity: .6; transform: translateY(.4rem); } to { opacity: 1; transform: none; } } }
+  @media (max-width: 48rem) { .feature-panel { gap: 2rem; padding: 2rem; } .feature-tabs button { flex: 1 0 28%; padding-inline: .8rem; } }
+  @media (max-width: 34rem) { .feature-panel { grid-template-columns: 1fr; padding: 2rem 1.5rem; } .feature-panel__art { padding-top: .5rem; } .device--feature { width: 11rem; } }
 </style>
-
 <script>
   const showcase = document.querySelector('[data-feature-showcase]');
-
   if (showcase) {
     showcase.setAttribute('data-enhanced', 'true');
-    const tabs = [...showcase.querySelectorAll('[data-feature-tab]')];
-    const panels = [...showcase.querySelectorAll('[data-feature-panel]')];
-
+    const tabs = [...showcase.querySelectorAll<HTMLButtonElement>('[data-feature-tab]')];
+    const panels = [...showcase.querySelectorAll<HTMLElement>('[data-feature-panel]')];
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const id = tab.getAttribute('data-feature-tab');
-        if (!id) return;
-
-        tabs.forEach((item) => {
-          item.setAttribute('aria-selected', item === tab ? 'true' : 'false');
-          item.setAttribute('tabindex', item === tab ? '0' : '-1');
-        });
-        panels.forEach((panel) => panel.classList.toggle('is-active', panel.getAttribute('data-feature-panel') === id));
+        tabs.forEach((item) => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
+        panels.forEach((panel) => panel.classList.toggle('is-active', panel.dataset.featurePanel === tab.dataset.featureTab));
       });
       tab.addEventListener('keydown', (event) => {
-        const key = (event as KeyboardEvent).key;
         const current = tabs.indexOf(tab);
-        const next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1
-          : key === 'ArrowRight' || key === 'ArrowDown' ? (current + 1) % tabs.length
-          : key === 'ArrowLeft' || key === 'ArrowUp' ? (current - 1 + tabs.length) % tabs.length : -1;
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+          : event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (current + 1) % tabs.length
+          : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (current - 1 + tabs.length) % tabs.length : -1;
         if (next < 0) return;
-        event.preventDefault();
-        (tabs[next] as HTMLButtonElement).focus();
-        (tabs[next] as HTMLButtonElement).click();
+        event.preventDefault(); tabs[next].focus(); tabs[next].click();
       });
     });
   }

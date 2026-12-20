@@ -2,41 +2,117 @@
 import type { Screenshot } from '../../data/site';
 import Reveal from '../ui/Reveal.astro';
 import AppScreenshot from '../ui/AppScreenshot.astro';
+import { withBase } from '../../lib/paths';
 interface Props { screenshots: Screenshot[] }
 const { screenshots } = Astro.props;
 ---
-
 <section id="screenshots" class="gallery-section" aria-labelledby="gallery-title">
   <div class="container">
     <Reveal class="gallery-heading">
-      <div class="section-heading">
-        <p class="eyebrow">Made to feel like yours</p>
-        <h2 id="gallery-title">A little less noise.<br />A lot more you.</h2>
-        <p>Expressive Material design. Familiar gestures. Space for the things you love.</p>
-      </div>
-      <span class="gallery-hint">Swipe or scroll to explore <span aria-hidden="true">↗</span></span>
+      <div class="section-heading"><p class="eyebrow">Inside SoNara</p><h2 id="gallery-title">Looks like a good<br />place to press play.</h2><p>Take a closer look at the real Android app.</p></div>
+      <div class="gallery-controls js-only"><button type="button" aria-label="Previous screenshots" data-gallery-prev>Previous</button><button type="button" aria-label="Next screenshots" data-gallery-next>Next</button></div>
     </Reveal>
-    <div class="gallery" tabindex="0" aria-label="SoNara app screenshots, scroll horizontally for more">
-      {screenshots.map((screenshot, index) => (
-        <figure class="gallery-card">
-          <div class="gallery-card__image"><AppScreenshot src={screenshot.src} alt={screenshot.alt} /></div>
-          <figcaption><span class="gallery-number">0{index + 1}</span><span>{screenshot.label}</span><span aria-hidden="true">↗</span></figcaption>
-        </figure>
-      ))}
+    <div class="gallery" data-gallery-track tabindex="0" aria-label="SoNara app screenshots, scroll horizontally for more">
+      {screenshots.map((screenshot, index) => <figure class="gallery-card"><a class="gallery-card__image" href={withBase(screenshot.src)} aria-label={`Enlarge ${screenshot.label}`} data-gallery-item data-label={screenshot.label} data-alt={screenshot.alt}><AppScreenshot src={screenshot.src} alt={screenshot.alt} /></a><figcaption><span>{String(index + 1).padStart(2, '0')}</span>{screenshot.label}</figcaption></figure>)}
     </div>
+    <p class="gallery-provenance">Screenshots from the SoNara repository. Some screens retain the upstream Flow name.</p>
   </div>
+  <dialog aria-label="App screenshots" data-screenshot-viewer>
+    <div class="viewer-toolbar"><span data-viewer-label>App screenshot</span><button type="button" data-viewer-close>Close</button></div>
+    <div class="viewer-image"><img data-viewer-image src={withBase(screenshots[0].src)} alt={screenshots[0].alt} width="540" height="1154" /><p data-viewer-status role="status" hidden></p></div>
+    <div class="viewer-navigation"><button type="button" aria-label="Previous screenshot" data-viewer-prev>Previous</button><span data-viewer-count aria-live="polite">1 / {screenshots.length}</span><button type="button" aria-label="Next screenshot" data-viewer-next>Next</button></div>
+  </dialog>
 </section>
-
 <style>
-  .gallery-section { padding: var(--space-32) 0; }
-  .gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
-  .gallery-hint { color: var(--color-on-surface-muted); font-size: .8rem; white-space: nowrap; margin-bottom: 3rem; }
-  .gallery-hint span { color: var(--color-tertiary); margin-left: .75rem; }
-  .gallery { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--color-outline) transparent; padding: .5rem .5rem 1.5rem; }
-  .gallery-card { flex: 0 0 15.5rem; margin: 0; scroll-snap-align: start; }
-  .gallery-card__image { overflow: hidden; border-radius: 1.75rem; border: .5rem solid var(--color-surface-container-high); box-shadow: var(--shadow-card); background: var(--color-surface-container); aspect-ratio: .46; }
-  figcaption { display: flex; gap: .75rem; align-items: center; padding: 1.25rem .5rem; font-size: .9rem; font-weight: 600; }
-  figcaption > :last-child { margin-left: auto; color: var(--color-primary); }
-  .gallery-number { font-family: var(--font-mono); color: var(--color-on-surface-muted); font-size: .7rem; }
-  @media (max-width: 48rem) { .gallery-section { padding: var(--space-24) 0; } .gallery-heading { display: block; } .gallery-hint { display: block; margin: -1rem 0 1.5rem; } .gallery-card { flex-basis: 14rem; } }
+  .gallery-section { padding: clamp(4rem, 8vw, 8rem) 0; }
+  .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .gallery-controls { display: flex; gap: .5rem; margin-bottom: 3rem; }
+  button { min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--color-outline); background: transparent; color: var(--color-on-surface); border-radius: 2rem; font-size: .8rem; transition: background 180ms, transform 180ms; }
+  button:hover { background: var(--color-surface-container-high); transform: translateY(-2px); }
+  .gallery { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .5rem; scrollbar-color: var(--color-outline) transparent; padding: .5rem .5rem 1rem; }
+  .gallery-card { flex: 0 0 clamp(12.5rem, 21vw, 16rem); min-width: 0; margin: 0; scroll-snap-align: start; }
+  .gallery-card__image { display: block; overflow: hidden; border-radius: 1.3rem; border: .3rem solid var(--color-surface-container-high); aspect-ratio: .465; background: var(--color-surface-container); transition: transform 200ms; }
+  .gallery-card__image:hover { transform: translateY(-4px); }
+  figcaption { display: flex; align-items: center; gap: .8rem; padding: 1rem 0; font-size: .85rem; font-weight: 600; }
+  figcaption span { font-size: .7rem; font-weight: 400; color: var(--color-on-surface-muted); }
+  .gallery-provenance { font-size: .7rem; color: var(--color-on-surface-muted); margin: 1rem 0 0; }
+  dialog { width: min(32rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 1rem; border: 1px solid var(--color-outline); border-radius: 1.5rem; background: var(--color-surface); color: var(--color-on-surface); box-shadow: var(--shadow-float); }
+  dialog::backdrop { background: #000b; }
+  .viewer-toolbar, .viewer-navigation { display: flex; gap: 1rem; align-items: center; justify-content: space-between; font-size: .8rem; }
+  .viewer-image { position: relative; display: grid; place-items: center; min-height: 12rem; margin: 1rem 0; }
+  .viewer-image img { height: min(65dvh, 42rem); width: auto; max-width: 100%; object-fit: contain; border-radius: .75rem; }
+  .viewer-image p { position: absolute; inset: 0; display: grid; align-content: center; padding: 1rem; background: var(--color-surface-container); border-radius: .75rem; text-align: center; }
+  @media (max-width: 48rem) { .gallery-heading { display: block; } .gallery-controls { margin: -1rem 0 1rem; } .gallery { gap: 1rem; } }
 </style>
+<script>
+  const track = document.querySelector<HTMLElement>('[data-gallery-track]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const scroll = (direction: number) => {
+    if (!track) return;
+    const card = track.querySelector('figure');
+    const step = (card?.getBoundingClientRect().width || track.clientWidth) + parseFloat(getComputedStyle(track).gap);
+    track.scrollBy({ left: step * direction, behavior: motion.matches ? 'instant' : 'smooth' });
+  };
+  const previous = document.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-gallery-next]');
+  previous?.addEventListener('click', () => scroll(-1));
+  next?.addEventListener('click', () => scroll(1));
+  const updateControls = () => {
+    if (!track) return;
+    if (previous) previous.disabled = track.scrollLeft <= 1;
+    if (next) next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+  };
+  track?.addEventListener('scroll', updateControls, { passive: true });
+  if (track && typeof ResizeObserver !== 'undefined') new ResizeObserver(updateControls).observe(track);
+  window.addEventListener('resize', updateControls);
+  updateControls();
+  const dialog = document.querySelector<HTMLDialogElement>('[data-screenshot-viewer]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]')];
+  let image = dialog?.querySelector<HTMLImageElement>('[data-viewer-image]');
+  const status = dialog?.querySelector<HTMLElement>('[data-viewer-status]');
+  let index = 0;
+  let opener: HTMLElement | null = null;
+  const show = (next: number) => {
+    if (!dialog || !image || !links.length) return;
+    index = (next + links.length) % links.length;
+    const link = links[index];
+    const nextImage = image.cloneNode(false) as HTMLImageElement;
+    nextImage.removeAttribute('src');
+    const updateImageState = () => {
+      if (image !== nextImage || !status) return;
+      if (!nextImage.complete) return;
+      const failed = nextImage.naturalWidth === 0;
+      nextImage.hidden = failed;
+      status.hidden = !failed;
+      if (failed) status.textContent = 'This screenshot could not load. Try another screenshot or close this view.';
+    };
+    nextImage.addEventListener('load', updateImageState);
+    nextImage.addEventListener('error', updateImageState);
+    image.replaceWith(nextImage);
+    image = nextImage;
+    if (status) { status.hidden = false; status.textContent = 'Loading screenshot...'; }
+    image.hidden = false;
+    image.alt = link.dataset.alt || link.dataset.label || 'App screenshot';
+    image.src = link.href;
+    const label = dialog.querySelector('[data-viewer-label]');
+    const count = dialog.querySelector('[data-viewer-count]');
+    if (label) label.textContent = link.dataset.label || 'App screenshot';
+    if (count) count.textContent = `${index + 1} / ${links.length}`;
+    updateImageState();
+  };
+  links.forEach((link, position) => link.addEventListener('click', (event) => {
+    if (!dialog?.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); opener = link; show(position); dialog.showModal();
+  }));
+  dialog?.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('[data-viewer-prev]')?.addEventListener('click', () => show(index - 1));
+  dialog?.querySelector('[data-viewer-next]')?.addEventListener('click', () => show(index + 1));
+  dialog?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); show(index + (event.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  dialog?.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  dialog?.addEventListener('click', (event) => {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+  });
+</script>

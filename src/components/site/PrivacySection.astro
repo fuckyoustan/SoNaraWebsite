@@ -1,165 +1,29 @@
 <section id="privacy" class="privacy-section" aria-labelledby="privacy-title">
-  <div class="container privacy-section__grid">
-    <div class="privacy-section__copy">
-      <p class="eyebrow">Private by default</p>
-      <h2 id="privacy-title">The algorithm lives with you.</h2>
-      <p>SoNara's recommendation engine learns from what you watch, skip, like, search for, and finish. The profile stays on your device, where you can inspect, export, or delete it.</p>
-      <div class="privacy-points">
-        <div><span aria-hidden="true">01</span><strong>No account required</strong></div>
-        <div><span aria-hidden="true">02</span><strong>No ads, analytics, or tracking</strong></div>
-        <div><span aria-hidden="true">03</span><strong>Export or delete your data anytime</strong></div>
-      </div>
-    </div>
-    <div class="privacy-visual" aria-label="Local recommendation flow diagram">
-      <div class="privacy-node privacy-node--input"><span aria-hidden="true">◌</span><strong>Your signals</strong><small>Watch · skip · search</small></div>
-      <div class="privacy-line" aria-hidden="true"><span>→</span><span>→</span><span>→</span></div>
-      <div class="privacy-node privacy-node--engine"><span aria-hidden="true">✦</span><strong>FlowNeuro</strong><small>Runs on your device</small></div>
-      <div class="privacy-line privacy-line--down" aria-hidden="true"><span>↘</span></div>
-      <div class="privacy-node privacy-node--output"><span aria-hidden="true">⌁</span><strong>Your feed</strong><small>More signal, less noise</small></div>
+  <div class="container privacy-layout">
+    <div class="privacy-copy"><p class="eyebrow">Your taste is personal</p><h2 id="privacy-title">So is your<br />listening history.</h2><p>FlowNeuro learns from what you watch, skip, like, and search for. The recommendation profile stays on your device.</p><a href="https://github.com/fuckyoustan/SoNara#readme">Read about on-device recommendations</a></div>
+    <div class="privacy-details">
+      <p class="privacy-heading">On your phone.<br />Under your control.</p>
+      <dl>
+        <div><dt>Start without signing in</dt><dd>No Google account required to use SoNara.</dd></div>
+        <div><dt>Your profile stays local</dt><dd>Your viewing and listening signals shape your feed on your device.</dd></div>
+        <div><dt>Keep the final say</dt><dd>Inspect, export, or delete your recommendation data.</dd></div>
+      </dl>
+      <span class="privacy-note">Open source, so you can read how it works.</span>
     </div>
   </div>
 </section>
-
 <style>
-  .privacy-section {
-    padding: var(--space-32) 0;
-    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-tertiary-container) 9%, transparent), transparent);
-  }
-
-  .privacy-section__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(20rem, 1.15fr);
-    align-items: center;
-    gap: clamp(var(--space-12), 9vw, var(--space-24));
-  }
-
-  .privacy-section h2 {
-    max-width: 32rem;
-    margin: var(--space-4) 0 var(--space-5);
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 5rem);
-    font-weight: 620;
-    letter-spacing: -0.07em;
-    line-height: 0.95;
-  }
-
-  .privacy-section__copy > p:not(.eyebrow) {
-    max-width: 34rem;
-    color: var(--color-on-surface-muted);
-    font-size: 1.1rem;
-  }
-
-  .privacy-points {
-    display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-8);
-  }
-
-  .privacy-points div {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .privacy-points span {
-    color: var(--color-tertiary);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
-
-  .privacy-visual {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    grid-template-rows: auto 3rem auto;
-    align-items: center;
-    gap: var(--space-3);
-    padding: clamp(var(--space-6), 6vw, var(--space-12));
-    border: 0.0625rem solid var(--color-outline-variant);
-    border-radius: var(--radius-xl) 5rem var(--radius-xl) 5rem;
-    background: var(--color-surface-container-low);
-    box-shadow: var(--shadow-card);
-  }
-
-  .privacy-node {
-    display: grid;
-    justify-items: center;
-    gap: 0.25rem;
-    padding: var(--space-5);
-    border: 0.0625rem solid var(--color-outline-variant);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface-container);
-    text-align: center;
-  }
-
-  .privacy-node > span {
-    display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-bottom: var(--space-2);
-    place-items: center;
-    border-radius: 0.9rem;
-    background: var(--color-primary-container);
-    color: var(--color-on-primary-container);
-    font-size: 1.25rem;
-  }
-
-  .privacy-node--engine {
-    border-color: color-mix(in srgb, var(--color-tertiary) 48%, var(--color-outline-variant));
-    background: color-mix(in srgb, var(--color-tertiary-container) 22%, var(--color-surface-container));
-  }
-
-  .privacy-node--engine > span {
-    background: var(--color-tertiary-container);
-    color: var(--color-on-tertiary-container);
-  }
-
-  .privacy-node small {
-    color: var(--color-on-surface-muted);
-    font-size: 0.72rem;
-  }
-
-  .privacy-line {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--color-tertiary);
-    font-size: 1.1rem;
-  }
-
-  .privacy-line--down {
-    grid-column: 3;
-    grid-row: 2;
-    justify-content: center;
-  }
-
-  .privacy-node--output {
-    grid-column: 3;
-    grid-row: 3;
-  }
-
-  @media (max-width: 54rem) {
-    .privacy-section__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 36rem) {
-    .privacy-visual {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto 2.5rem auto 2.5rem auto;
-      border-radius: var(--radius-xl);
-    }
-
-    .privacy-line {
-      justify-content: center;
-      transform: rotate(90deg);
-    }
-
-    .privacy-line--down,
-    .privacy-node--output {
-      grid-column: auto;
-      grid-row: auto;
-    }
-  }
+  .privacy-section { padding: 1rem 0 5rem; }
+  .privacy-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+  h2 { font: 500 clamp(2.75rem, 5.5vw, 5.25rem)/1.03 var(--font-display); letter-spacing: -.07em; margin: 1rem 0 1.5rem; }
+  .privacy-copy > p:not(.eyebrow) { color: var(--color-on-surface-muted); max-width: 30rem; }
+  .privacy-copy a { display: inline-flex; align-items: center; margin-top: 1rem; font-size: .85rem; }
+  .privacy-details { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 3rem .75rem 3rem 3rem; background: var(--color-surface-container-low); }
+  .privacy-heading { font: 500 clamp(1.8rem, 3vw, 2.6rem)/1.12 var(--font-display); letter-spacing: -.045em; margin: 0 0 2rem; }
+  dl { margin: 0; }
+  dl div { border-top: 1px solid var(--color-outline-variant); padding: 1.1rem 0; }
+  dt { font-weight: 600; font-size: .9rem; }
+  dd { margin: .35rem 0 0; color: var(--color-on-surface-muted); font-size: .8rem; }
+  .privacy-note { display: block; margin-top: 1rem; font-size: .7rem; color: var(--color-on-surface-muted); }
+  @media (max-width: 48rem) { .privacy-layout { grid-template-columns: 1fr; gap: 2rem; } .privacy-section { padding-bottom: 2rem; } }
 </style>

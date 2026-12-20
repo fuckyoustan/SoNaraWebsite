@@ -148,7 +148,7 @@ export const siteData: SiteContent = {
       meta: 'GitHub Releases',
     },
     {
-      label: 'Explore the source',
+      label: 'Read the source',
       description: 'Follow development or build SoNara yourself.',
       href: 'https://github.com/fuckyoustan/SoNara',
       meta: 'Open development',

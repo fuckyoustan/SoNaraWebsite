@@ -24,13 +24,13 @@ if (validationErrors.length > 0) {
 ---
 
 <BaseLayout
-  title="SoNara — Your feed. Your taste. Your device."
+  title="SoNara - Less noise. More your thing."
   description={siteData.config.description || ''}
   config={config}
 >
   <Header config={config} />
   <main id="main-content">
-    <Hero config={config} screenshot={siteData.screenshots[0]} />
+    <Hero config={config} />
     <ValueStrip />
     <FeatureShowcase features={siteData.features} />
     <PrivacySection />

@@ -38,7 +38,7 @@ test('features support arrow keys and mobile navigation closes after selection',
   await expect(page.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await page.getByRole('button', { name: 'Menu: open navigation' }).click();
   await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Privacy' }).click();
   await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open');
 });
@@ -87,10 +87,10 @@ test('metadata and local assets use the configured project URL', async ({ page }
 });
 
 test('missing screenshots get a readable fallback', async ({ page }) => {
-  await page.route('**/screenshots/home.webp', (route) => route.abort());
+  await page.route('**/screenshots/music-player.webp', (route) => route.abort());
   await page.goto('./');
-  await expect(page.locator('.hero .screenshot-fallback')).toBeVisible();
-  await expect(page.locator('.hero img')).toBeHidden();
+  await expect(page.locator('.hero [data-preview-panel="music"] .screenshot-fallback')).toBeVisible();
+  await expect(page.locator('.hero [data-preview-panel="music"] img')).toBeHidden();
 });
 
 for (const colorScheme of ['dark', 'light'] as const) {
