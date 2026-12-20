@@ -229,3 +229,27 @@ test('privacy interlude and download close stay honest and resolved', async ({ p
   expect(privacy.length).toBeGreaterThan(80);
   expect(privacy).not.toMatch(/certified|military-grade|bank-level|unhackable|end-to-end encrypted/i);
 });
+
+test('copy stays concrete and free of hype or leftover appearance wording', async ({ page }) => {
+  await page.goto('./');
+  const bodyText = await page.locator('body').innerText();
+  for (const phrase of ['seamless', 'revolutionary', 'AI-powered', 'next-generation']) {
+    expect(bodyText.toLowerCase()).not.toContain(phrase.toLowerCase());
+  }
+  expect(bodyText).not.toContain('\u2014');
+  await expect(page.locator('#what-is li')).toHaveCount(3);
+  await expect(page.locator('#features .tracklist__row')).toHaveCount(6);
+  const panels = page.locator('#features [data-feature-panel]');
+  await expect(panels).toHaveCount(6);
+  const copy = await panels.evaluateAll((nodes) => nodes.map((node) => ({
+    title: node.querySelector('h3')?.textContent?.trim() || '',
+    body: node.querySelector('.tracklist__copy > p:not(.eyebrow)')?.textContent?.trim() || '',
+  })));
+  for (const item of copy) {
+    expect(item.title.length).toBeGreaterThan(4);
+    expect(item.body.length).toBeGreaterThan(20);
+  }
+  expect(bodyText).not.toMatch(/appearance/i);
+  const alts = await page.locator('img').evaluateAll((images) => images.map((image) => image.alt));
+  for (const alt of alts) expect(alt).not.toMatch(/appearance/i);
+});

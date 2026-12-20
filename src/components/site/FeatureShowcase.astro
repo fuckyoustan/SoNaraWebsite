@@ -3,7 +3,7 @@ import type { Feature } from '../../data/site';
 import AppScreenshot from '../ui/AppScreenshot.astro';
 interface Props { features: Feature[] }
 const { features } = Astro.props;
-const labels: Record<string, string> = { video: 'Video', music: 'Music', recommendations: 'Your taste', library: 'Library', privacy: 'Privacy', appearance: 'Appearance' };
+const labels: Record<string, string> = { video: 'Video', music: 'Music', recommendations: 'Your taste', library: 'Library', privacy: 'Privacy', themes: 'Themes' };
 ---
 <section id="features" class="feature-section" aria-labelledby="features-title">
   <div class="container">

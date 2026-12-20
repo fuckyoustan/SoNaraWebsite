@@ -101,7 +101,7 @@ export const siteData: SiteContent = {
       screenshot: '/screenshots/video-player.webp',
     },
     {
-      id: 'appearance',
+      id: 'themes',
       eyebrow: 'Express yourself',
       title: 'Set the mood. Make it yours.',
       description: 'Choose from eleven themes, including OLED black, Ocean Blue, and Purple Nebula. Built with Jetpack Compose and Material 3 to feel right at home on Android.',
