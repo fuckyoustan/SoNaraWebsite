@@ -7,7 +7,7 @@ interface Props { config: SiteConfig }
 const { config } = Astro.props;
 ---
 <header class="site-header">
-  <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}<span>for Android</span></a>
+  <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}</a>
   <nav class="navigation-rail" data-nav-rail aria-label="Primary navigation">
     {navItems.map((item, i) => <a href={item.href} data-section-link aria-current={i === 0 ? 'location' : undefined}><span class="nav-indicator"><MaterialIcon name={item.icon} /></span>{item.label}</a>)}
   </nav>
@@ -23,8 +23,7 @@ const { config } = Astro.props;
 </dialog>
 <style>
   .site-header { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--md-sys-color-surface); }
-  .brand { display: inline-flex; flex-direction: column; justify-content: center; text-decoration: none; font: var(--md-sys-typescale-title-large); font-weight: 650; }
-  .brand span { font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant); }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; font: var(--md-sys-typescale-title-large); font-weight: 650; }
   .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
   .navigation-rail { display: none; }
   .menu-trigger { font: var(--md-sys-typescale-label-large); }

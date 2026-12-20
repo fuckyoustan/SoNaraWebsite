@@ -14,7 +14,7 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
         {features.map((feature, index) => <button type="button" role="tab" id={`feature-tab-${feature.id}`} tabindex={index === 0 ? 0 : -1} aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`feature-panel-${feature.id}`} data-feature-tab={feature.id}><span>{labels[feature.id] || feature.eyebrow}</span><MaterialIcon name="check" /></button>)}
       </div>
       <div class="feature-panels" data-feature-panels>
-        {features.map(feature => <article id={`feature-panel-${feature.id}`} class="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${feature.id}`} tabindex="0" data-feature-panel={feature.id}><div class="feature-panel__copy"><p class="eyebrow">{feature.eyebrow}</p><h3>{feature.title}</h3><p>{feature.description}</p><a href="#download">Get SoNara for Android</a></div><div class="feature-panel__art"><div class="device device--feature"><div class="device__screen"><AppScreenshot src={feature.screenshot} alt={`${labels[feature.id] || feature.eyebrow} in the Android app`} /></div></div></div></article>)}
+        {features.map(feature => <article id={`feature-panel-${feature.id}`} class="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${feature.id}`} tabindex="0" data-feature-panel={feature.id}><div class="feature-panel__copy"><p class="eyebrow">{feature.eyebrow}</p><h3>{feature.title}</h3><p>{feature.description}</p><a href="#download">Get SoNara</a></div><div class="feature-panel__art"><div class="device device--feature"><div class="device__screen"><AppScreenshot src={feature.screenshot} alt={`${labels[feature.id] || feature.eyebrow} in the Android app`} /></div></div></div></article>)}
       </div>
     </div>
   </div>

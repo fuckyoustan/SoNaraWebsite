@@ -5,21 +5,20 @@ const accents = ['Jade', 'Lavender', 'Clay'];
 <dialog class="appearance-panel" aria-label="Website appearance" data-appearance-dialog>
   <div class="appearance-panel__heading"><h2>Make it yours</h2><button class="icon-button" type="button" data-appearance-close aria-label="Close appearance" autofocus><MaterialIcon name="close" /></button></div>
   <p>Choose the website colors that feel right for you.</p>
-  <label class="theme-field"><span>Theme</span><select data-theme-select><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <div class="theme-field"><md-filled-select data-theme-select label="Theme"><md-select-option value="system"><div slot="headline">System</div></md-select-option><md-select-option value="light"><div slot="headline">Light</div></md-select-option><md-select-option value="dark"><div slot="headline">Dark</div></md-select-option></md-filled-select></div>
   <p class="appearance-panel__label" id="accent-label">Color palette</p>
   <div class="accent-choices" role="group" aria-labelledby="accent-label">
     {accents.map((accent, i) => <button type="button" data-accent-choice={accent.toLowerCase()} aria-label={`${accent} website accent`} aria-pressed={i === 0 ? 'true' : 'false'}><span class:list={['accent-swatch', `accent-swatch--${accent.toLowerCase()}`]} aria-hidden="true"><MaterialIcon name="check" /></span>{accent}</button>)}
   </div>
   <p data-accent-status role="status">Jade selected</p>
-  <p class="appearance-panel__note">Website colors only. App screenshots stay unchanged.</p>
 </dialog>
 <style>
   .appearance-panel { width: 30rem; }
   .appearance-panel__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
   h2 { margin: var(--space-2) 0; font: var(--md-sys-typescale-headline-small); }
   p { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
-  .theme-field { display: grid; gap: var(--space-2); margin-block: var(--space-6); font: var(--md-sys-typescale-label-large); }
-  select { width: 100%; min-height: 3.5rem; border: 0; border-radius: var(--md-sys-shape-corner-small); padding: var(--space-4); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+  .theme-field { display: grid; gap: var(--space-2); margin-block: var(--space-6); }
+  md-filled-select[data-theme-select] { width: 100%; --md-filled-select-text-field-container-color: var(--sonara-select-container-color); --md-filled-select-text-field-container-shape: var(--md-sys-shape-corner-small); --md-filled-select-text-field-input-text-font: var(--md-sys-typescale-body-large); --md-filled-select-text-field-label-text-font: var(--md-sys-typescale-body-large); --md-filled-select-menu-container-color: var(--sonara-select-list-color); --md-filled-select-menu-container-shape: var(--md-sys-shape-corner-small); }
   .appearance-panel__label { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); }
   .accent-choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .accent-choices button { display: flex; flex: 1 1 6rem; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3); min-width: 3rem; min-height: 3rem; border: 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); transition: border-radius var(--duration-medium), background var(--duration-short); }
@@ -32,13 +31,12 @@ const accents = ['Jade', 'Lavender', 'Clay'];
   .accent-swatch--clay { background: var(--palette-clay); }
   .accent-swatch :global(.material-icon) { visibility: hidden; }
   [aria-pressed='true'] .accent-swatch :global(.material-icon) { visibility: visible; }
-  .appearance-panel__note { font: var(--md-sys-typescale-body-small); }
 </style>
 <script>
   const root = document.documentElement;
   const dialog = document.querySelector<HTMLDialogElement>('[data-appearance-dialog]')!;
   const choices = [...dialog.querySelectorAll<HTMLButtonElement>('[data-accent-choice]')];
-  const select = dialog.querySelector<HTMLSelectElement>('[data-theme-select]')!;
+  const select = dialog.querySelector<HTMLElement & { value: string }>('[data-theme-select]')!;
   let opener: HTMLElement | null = null;
   const persist = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch {} };
   const updateAccent = (accent: string) => {

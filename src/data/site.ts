@@ -57,7 +57,7 @@ export const siteData: SiteContent = {
     license: 'GPL-3.0',
     androidRequirement: 'Android 8.0+',
     description:
-      'A privacy-respecting YouTube and YouTube Music client for Android with recommendations that stay on your device.',
+      'A privacy-respecting YouTube and YouTube Music client with recommendations that stay on your device.',
   },
   features: [
     {
