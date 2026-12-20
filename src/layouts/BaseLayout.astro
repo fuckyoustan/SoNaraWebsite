@@ -3,7 +3,6 @@ import type { SiteConfig } from '../data/site';
 import { buildSoftwareApplicationSchema } from '../lib/seo';
 import '../styles/global.css';
 import { withBase } from '../lib/paths';
-import AppearanceBootstrap from '../components/ui/AppearanceBootstrap.astro';
 
 interface Props {
   title: string;
@@ -22,12 +21,7 @@ const applicationSchema = buildSoftwareApplicationSchema(config);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#f4fbf8" />
-    <script>
-      import '@material/web/select/filled-select.js';
-      import '@material/web/select/select-option.js';
-    </script>
-    <AppearanceBootstrap />
+    <meta name="theme-color" content="#101114" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
