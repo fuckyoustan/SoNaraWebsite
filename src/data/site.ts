@@ -173,3 +173,17 @@ export function validateSiteData(site: SiteContent): string[] {
 
   return errors;
 }
+
+export type HeroScreenshots = [Screenshot, Screenshot, Screenshot];
+
+const heroLabels = ['Music', 'Home', 'Video'] as const;
+
+export function selectHeroScreenshots(screenshots: Screenshot[]): HeroScreenshots {
+  const picks = heroLabels.map(required => screenshots.find(({ label }) => {
+    const key = required.toLowerCase();
+    return label.toLowerCase() === key || label.toLowerCase().startsWith(key);
+  }));
+  const missing = heroLabels.filter((_, i) => !picks[i]);
+  if (missing.length > 0) throw new Error(`Hero is missing a required screenshot label: ${missing.join(', ')}.`);
+  return [picks[0]!, picks[1]!, picks[2]!];
+}

@@ -1,5 +1,5 @@
 ---
-import { siteData, validateSiteData } from '../data/site';
+import { siteData, validateSiteData, selectHeroScreenshots } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
@@ -31,7 +31,7 @@ if (validationErrors.length > 0) {
 >
   <Header config={config} />
   <main id="main-content">
-    <Hero config={config} />
+    <Hero config={config} screenshots={selectHeroScreenshots(siteData.screenshots)} />
     <ValueStrip />
     <FeatureShowcase features={siteData.features} />
     <PrivacySection config={config} />

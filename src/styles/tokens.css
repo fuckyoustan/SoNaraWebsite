@@ -98,6 +98,7 @@
   --ease-emphasized: cubic-bezier(.05, .7, .1, 1);
   --duration-short: 150ms; --duration-medium: 300ms; --duration-long: 500ms;
   --sonara-hero-stage-gap: clamp(.35rem, 1.5vw, 1.5rem);
+  --sonara-hero-stage-width: 44rem;
   --sonara-hero-stage-side-scale: .82;
   --sonara-hero-stage-focus-scale: 1;
   --sonara-carousel-gap: var(--space-4);

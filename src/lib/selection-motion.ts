@@ -34,3 +34,20 @@ export function switchPanel(panels: HTMLElement[], next: HTMLElement, direction:
   moving.add(next);
   void enter.finished.then(() => { if (animations.get(next) === enter) { animations.delete(next); moving.delete(next); } }).catch(() => {});
 }
+
+export function revealOnce(target: HTMLElement): void {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finish = () => {
+    target.classList.add('is-revealed');
+    target.classList.remove('will-reveal');
+  };
+  if (motion.matches || !('IntersectionObserver' in window)) { finish(); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    target.classList.add('will-reveal');
+    requestAnimationFrame(() => { target.getBoundingClientRect(); target.classList.add('is-revealed'); });
+    observer.disconnect();
+  }, { threshold: 0.15 });
+  observer.observe(target);
+  motion.addEventListener('change', () => { if (motion.matches) { observer.disconnect(); finish(); } }, { once: true });
+}

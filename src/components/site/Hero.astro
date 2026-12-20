@@ -1,9 +1,9 @@
 ---
-import type { SiteConfig } from '../../data/site';
+import type { Screenshot, SiteConfig } from '../../data/site';
 import AppScreenshot from '../ui/AppScreenshot.astro';
 import MaterialIcon from '../ui/MaterialIcon.astro';
-interface Props { config: SiteConfig }
-const { config } = Astro.props;
+interface Props { config: SiteConfig; screenshots: [Screenshot, Screenshot, Screenshot] }
+const { config, screenshots: [music, home, video] } = Astro.props;
 ---
 <section id="overview" class="hero" aria-labelledby="hero-title">
   <div class="container hero__layout">
@@ -13,16 +13,10 @@ const { config } = Astro.props;
       <p class="hero__description">{config.description}</p>
       <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--tonal" href={config.repositoryUrl}>View source</a></div>
     </div>
-    <div class="hero__visual" data-product-stage>
-      <div class="preview-controls js-only" role="group" aria-label="App preview">
-        <button type="button" aria-label="Preview music" aria-pressed="true" data-preview="music"><MaterialIcon name="check" />Music</button><button type="button" aria-label="Preview video" aria-pressed="false" data-preview="video"><MaterialIcon name="check" />Video</button>
-      </div>
-      <div class="hero__preview-copy"><p class="preview-title" data-preview-title>Make room for music.</p><p data-preview-description>Background playback, synced lyrics, and a queue that goes with you.</p></div>
-      <div class="device device--hero">
-        <div class="device__screen" data-preview-panel="music"><AppScreenshot src="/screenshots/music-player.webp" alt="SoNara music player with album artwork, lyrics, and playback controls" eager /></div>
-        <div class="device__screen" data-preview-panel="video" hidden><AppScreenshot src="/screenshots/video-player.webp" alt="SoNara video player and video details" /></div>
-      </div>
-      <p class="preview-caption">Real screens from the Android app.<br />Select Music or Video to change the preview.</p>
+    <div class="hero__stage" data-product-stage>
+      <div class="hero-screen hero-screen--music"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={music.src} alt={music.alt} /></div></div>
+      <div class="hero-screen hero-screen--home"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={home.src} alt={home.alt} eager /></div></div>
+      <div class="hero-screen hero-screen--video"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={video.src} alt={video.alt} /></div></div>
     </div>
   </div>
 </section>
@@ -36,35 +30,32 @@ const { config } = Astro.props;
   .hero__description { max-width: 30rem; font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
   .hero__actions a { max-width: 100%; }
-  .hero__visual { position: relative; display: grid; justify-items: center; gap: var(--space-6); min-width: 0; padding: var(--space-6); border-radius: var(--md-sys-shape-corner-extra-extra-large); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
-  .preview-controls { flex-wrap: wrap; justify-content: center; gap: var(--space-1); padding: var(--space-1); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container); }
-  .preview-controls button { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 3rem; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--md-sys-shape-corner-full); background: transparent; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); transition: background var(--duration-short), border-radius var(--duration-medium); }
-  .preview-controls button :global(.material-icon) { width: 0; opacity: 0; transition: width var(--duration-medium), opacity var(--duration-short); }
-  .preview-controls button[aria-pressed='true'] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-radius: var(--md-sys-shape-corner-medium); }
-  .preview-controls button[aria-pressed='true'] :global(.material-icon) { width: 1.25rem; opacity: 1; }
-  .preview-controls button:hover { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-  .hero__preview-copy { text-align: center; min-height: 7rem; }
-  .preview-title { font: var(--md-sys-typescale-title-large); margin: 0 0 var(--space-2); }
-  [data-preview-description] { max-width: 22rem; margin: 0; font: var(--md-sys-typescale-body-medium); }
-  .device--hero { display: grid; width: min(100%, 15rem); aspect-ratio: 540 / 1154; }
-  .device--hero > .device__screen { grid-area: 1 / 1; }
-  .preview-caption { margin: 0; text-align: center; font: var(--md-sys-typescale-body-small); }
-  @media (min-width: 52.5rem) { .hero__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); } .hero { padding-top: var(--space-12); } }
-  @media (min-width: 37.5rem) and (max-width: 52.49rem) { .hero__intro { max-width: 36rem; } .hero__visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .preview-controls { grid-column: 1; } .hero__preview-copy { grid-column: 1; align-self: start; } .device--hero { grid-column: 2; grid-row: 1 / 4; } .preview-caption { grid-column: 1; } }
-  @media (prefers-reduced-motion: no-preference) { .hero__intro { animation: hero-enter 500ms var(--ease-emphasized); } .hero__visual { animation: hero-enter 650ms var(--ease-emphasized); } @keyframes hero-enter { from { opacity: .4; transform: translateY(1rem); } to { opacity: 1; transform: none; } } }
+  .hero__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; column-gap: var(--sonara-hero-stage-gap); width: min(100%, var(--sonara-hero-stage-width)); margin-inline: auto; min-width: 0; overflow: hidden; }
+  .hero-screen { min-width: 0; display: grid; }
+  .hero-screen__art { display: block; width: 100%; overflow: hidden; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); }
+  .hero-screen--music, .hero-screen--video { transform: scale(var(--sonara-hero-stage-side-scale)); }
+  .hero-screen--home { transform: scale(var(--sonara-hero-stage-focus-scale)); z-index: 2; }
+  @media (min-width: 52.5rem) {
+    .hero { padding-top: var(--space-12); }
+    .hero__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-12); }
+  }
+  @media (max-width: 52.49rem) {
+    .hero__stage { display: block; }
+    .hero-screen { width: min(64%, 16rem); margin-inline: auto; }
+    .hero-screen--music, .hero-screen--video { position: absolute; top: 50%; width: min(48%, 12rem); margin: 0; transform: translateY(-50%); }
+    .hero-screen--music { left: -6%; }
+    .hero-screen--video { right: -6%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__stage.will-reveal .hero-screen__art { opacity: 0; transform: translateY(var(--sonara-reveal-distance)); transition: opacity var(--sonara-reveal-duration) var(--ease-standard) var(--reveal-delay, 0ms), transform var(--sonara-reveal-duration) var(--ease-emphasized) var(--reveal-delay, 0ms); }
+    .hero__stage.is-revealed .hero-screen__art { opacity: 1; transform: translateY(0); }
+    .hero-screen--music .hero-screen__art { --reveal-delay: 40ms; }
+    .hero-screen--video .hero-screen__art { --reveal-delay: 40ms; }
+    .hero-screen--home .hero-screen__art { --reveal-delay: 120ms; }
+  }
 </style>
 <script>
-  import { switchPanel } from '../../lib/selection-motion';
-  const stage = document.querySelector<HTMLElement>('[data-product-stage]')!;
-  const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-preview]')];
-  const panels = [...stage.querySelectorAll<HTMLElement>('[data-preview-panel]')];
-  const copy = { music: ['Make room for music.', 'Background playback, synced lyrics, and a queue that goes with you.'], video: ['Watch your way.', 'Video playback, chapters, picture-in-picture, and familiar gestures.'] };
-  switchPanel(panels, panels[0]);
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const mode = button.dataset.preview === 'video' ? 'video' : 'music';
-    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    switchPanel(panels, panels.find(panel => panel.dataset.previewPanel === mode)!, mode === 'video' ? 1 : -1);
-    stage.querySelector('[data-preview-title]')!.textContent = copy[mode][0];
-    stage.querySelector('[data-preview-description]')!.textContent = copy[mode][1];
-  }));
+  import { revealOnce } from '../../lib/selection-motion';
+  const stage = document.querySelector<HTMLElement>('[data-product-stage]');
+  if (stage) revealOnce(stage);
 </script>
