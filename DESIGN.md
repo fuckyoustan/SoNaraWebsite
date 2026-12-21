@@ -1,6 +1,6 @@
 # SoNara website direction
 
-Status: approved by the owner on 2026-12-20 and amended on 2026-12-21. The twelve-section integration addendum at the end supersedes the page structure and motion details below while preserving the approved SoNara palette, typography, voice, and truthfulness constraints.
+Status: approved by the owner on 2026-12-20 and amended on 2026-12-21. The twelve-section integration addendum supersedes the earlier page structure and motion details. The latest palette addendum supersedes the earlier amber palette while keeping the approved typography, voice, and truthfulness constraints.
 
 The tagline is fixed by the owner and must appear verbatim: "Stay for the music. Watch what you love."
 
@@ -31,7 +31,7 @@ Design Read: a hi-fi music stage landing for Android users curious about a priva
 
 ### Palette
 
-One ink family plus one warm accent. No second accent, no gradient stack.
+One ink family plus crimson for primary actions and coral for readable emphasis. No gradient stack.
 
 | Role | Value | Use |
 | --- | --- | --- |
@@ -41,13 +41,14 @@ One ink family plus one warm accent. No second accent, no gradient stack.
 | Line | `#2B2F36` | Hairline separators |
 | Text | `#F4F1EA` | Primary copy |
 | Text muted | `#B7B2A7` | Secondary copy |
-| Accent | `#F2B64C` | Stage light, focus, primary action |
-| Accent ink | `#1A1205` | Text on accent |
-| Accent wash | `rgba(242, 182, 76, .12)` | Selection and focus fill |
+| Primary | `#C8323C` | Primary action and focus indicator |
+| Coral accent | `#FF8A80` | Inline emphasis, labels, and hover text |
+| Primary ink | `#F4F1EA` | Text on crimson |
+| Accent wash | `rgba(200, 50, 60, .14)` | Selection and panel tint |
 
-Contrast targets: text on ink 0 at least 12:1, muted at least 6:1, accent at least 9:1, accent ink on accent at least 8:1. Final values are contrast-checked during the build task.
+Contrast targets: text on ink 0 at least 12:1, muted at least 6:1, coral on the darkest surface at least 7:1, and primary ink on crimson at least 4.5:1. Crimson is reserved for fills and non-text indicators because it does not meet normal-text contrast on dark surfaces.
 
-Reason: near-black cool ink reads as a dark room; a single amber stage light carries identity and every emphasis, so hierarchy never needs a second color.
+Reason: near-black cool ink keeps the audio-stage identity, crimson marks primary actions, and coral carries smaller emphasis with stronger contrast against dark surfaces.
 
 ### Typography
 
@@ -194,7 +195,7 @@ Everything approved on 2026-12-20: fixed tagline once, one dark theme, Sora, Mat
 
 ## 2026-12-21: Twelve-section SoNara landing page
 
-Approved by the owner on 2026-12-21. This integration replaces the previous eight-section page composition and its hero particle loop. It keeps the ink-and-amber palette, Sora, fixed tagline, real product facts, reduced-motion support, and root/subpath hosting.
+Approved by the owner on 2026-12-21. This integration replaces the previous eight-section page composition and its hero particle loop. It keeps the ink surfaces, crimson/coral palette, Sora, fixed tagline, real product facts, reduced-motion support, and root/subpath hosting.
 
 ### Page structure
 
@@ -211,3 +212,16 @@ Framer Motion's DOM API owns the imported page's section entrances, semantic sta
 ### Source and visual validation
 
 Only each archive's `src/section/` files were copied into `src/sections/section-01` through `section-12`. The original capture and preview images were not present in the supplied ZIPs or workspace, so an exact comparison against those captures was not possible. Existing genuine SoNara screenshots are used in the page; no screenshot comparison is claimed.
+
+---
+
+## 2026-12-21: Crimson and coral palette
+
+Requested by the owner on 2026-12-21. This palette supersedes the amber values above. The page keeps its dark ink surfaces and Sora typography.
+
+- Crimson `#C8323C` is the main color for primary fills and non-text focus indicators.
+- Coral `#FF8A80` is used for smaller colored text and secondary emphasis, where its contrast against dark surfaces is stronger.
+- Primary text on crimson is `#F4F1EA`. Coral is not placed over crimson fills.
+- Crimson measures 3.58:1 against the page base and 3.09:1 against the raised ink surface, so it is reserved for large text or non-text indicators on dark surfaces. Primary text on crimson measures 4.68:1, and coral on the darkest ink surface measures 8.27:1.
+
+Reason: crimson gives primary actions a clear brand color, while coral keeps secondary text and emphasis readable on dark surfaces.

@@ -50,7 +50,7 @@ Integrate all twelve supplied 21st.dev/Fathom section sources into SoNara's land
 
 ## Visual rationale
 
-Preserving the supplied composition gives the imported sections their reference identity. SoNara's ink-and-amber palette, Sora typography, honest product copy, and actual app screenshots make them belong to the existing landing page. Brief Framer Motion entrances give the long page a consistent reading rhythm while respecting the approved MOTION 2 setting.
+Preserving the supplied composition gives the imported sections their reference identity. SoNara's ink surfaces, crimson/coral palette, Sora typography, honest product copy, and actual app screenshots make them belong to the existing landing page. Brief Framer Motion entrances give the long page a consistent reading rhythm while respecting the approved MOTION 2 setting.
 
 ## Left to implementation
 
@@ -66,3 +66,7 @@ Preserving the supplied composition gives the imported sections their reference 
 - Fathom-specific content and remote artwork were replaced with grounded SoNara data, real local screenshots, and repository/release/license links. No unsupported product claims or substitute imagery were added.
 - Framer Motion owns the integrated page's entrances, stagger, interaction feedback, feature transitions, and carousel movement. Reduced-motion preference skips or settles movement immediately. GSAP and Lenis were removed.
 - The provided ZIPs contained the section sources but no matching capture or preview images. Therefore, source-capture pixel comparison could not be performed; this limitation is recorded rather than approximated.
+
+## Palette update
+
+The owner requested crimson `#C8323C` as the primary color and coral `#FF8A80` as the supporting accent. Crimson is used for primary fills and non-text indicators; coral is used for small text and emphasis because it has higher contrast on the dark surfaces. Primary text on crimson remains `#F4F1EA` and measures 4.68:1.

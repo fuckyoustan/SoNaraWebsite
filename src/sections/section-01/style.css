@@ -64,7 +64,7 @@
     margin-left: var(--space-2);
     padding-inline: var(--space-5);
     color: var(--sonara-accent-ink);
-    background: var(--sonara-accent);
+    background: var(--sonara-accent-strong);
   }
 
   .menu-trigger {

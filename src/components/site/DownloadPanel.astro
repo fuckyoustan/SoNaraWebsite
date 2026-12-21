@@ -41,7 +41,7 @@ const secondary = options.filter(option => !option.primary && option.href !== co
 <style>
   .download-section { padding-block: var(--space-8) var(--space-20); }
   .download-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--space-12); padding: clamp(1.5rem, 5vw, 4rem); border: 1px solid var(--sonara-panel-border); border-radius: var(--sonara-panel-radius); background: var(--sonara-ink-1); color: var(--sonara-text); }
-  .download-panel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 90% at 12% 10%, rgba(242, 182, 76, .16) 0%, transparent 62%), radial-gradient(60% 80% at 92% 92%, rgba(232, 133, 58, .10) 0%, transparent 68%); pointer-events: none; }
+  .download-panel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 90% at 12% 10%, var(--sonara-accent-wash) 0%, transparent 62%), radial-gradient(60% 80% at 92% 92%, var(--sonara-accent-soft-wash) 0%, transparent 68%); pointer-events: none; }
   .download-copy, .download-options { position: relative; z-index: 1; min-width: 0; }
   .eyebrow { margin: 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-large); }
   h2 { font: var(--md-sys-typescale-display-medium); margin-block: var(--space-4) var(--space-5); }

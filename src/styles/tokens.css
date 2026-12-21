@@ -1,5 +1,5 @@
-/* Hi-fi stage direction: one dark ink family, one warm stage-light accent.
-   See DESIGN.md. No theme switch, no accent palette. */
+/* Hi-fi stage direction: one dark ink family, one crimson primary and coral accent.
+   See DESIGN.md. The single dark theme uses both fixed brand colors. */
 :root {
   color-scheme: dark;
   --sonara-ink-0: #101114;
@@ -8,19 +8,21 @@
   --sonara-line: #2B2F36;
   --sonara-text: #F4F1EA;
   --sonara-text-muted: #B7B2A7;
-  --sonara-accent: #F2B64C;
-  --sonara-accent-ink: #1A1205;
-  --sonara-accent-wash: rgba(242, 182, 76, .12);
+  --sonara-accent-strong: #C8323C;
+  --sonara-accent: #FF8A80;
+  --sonara-accent-ink: var(--sonara-text);
+  --sonara-accent-wash: rgba(200, 50, 60, .14);
+  --sonara-accent-soft-wash: rgba(255, 138, 128, .08);
 
-  --md-sys-color-primary: var(--sonara-accent);
+  --md-sys-color-primary: var(--sonara-accent-strong);
   --md-sys-color-on-primary: var(--sonara-accent-ink);
-  --md-sys-color-primary-container: #3A2E16;
-  --md-sys-color-on-primary-container: #F7D9A0;
+  --md-sys-color-primary-container: #3A1A1E;
+  --md-sys-color-on-primary-container: var(--sonara-accent);
   --md-sys-color-secondary: var(--sonara-text-muted);
   --md-sys-color-on-secondary: var(--sonara-ink-0);
   --md-sys-color-secondary-container: var(--sonara-ink-2);
   --md-sys-color-on-secondary-container: var(--sonara-text);
-  --md-sys-color-tertiary: #CFC8B8;
+  --md-sys-color-tertiary: var(--sonara-accent);
   --md-sys-color-on-tertiary: var(--sonara-ink-0);
   --md-sys-color-tertiary-container: var(--sonara-ink-1);
   --md-sys-color-on-tertiary-container: var(--sonara-text);
@@ -102,8 +104,8 @@
   --sonara-panel-border: var(--sonara-line);
   --sonara-panel-bg: var(--md-sys-color-surface-dim);
   --sonara-particle-rest: #F4F1EA;
-  --sonara-particle-warm: #F2B64C;
-  --sonara-particle-hot: #E8853A;
+  --sonara-particle-warm: #FF8A80;
+  --sonara-particle-hot: #C8323C;
 
   /* Compatibility names used by the existing native components. */
   --color-surface: var(--md-sys-color-surface);

@@ -67,7 +67,7 @@
     text-decoration: none;
   }
 
-  .primary-link { color: var(--sonara-accent-ink); background: var(--sonara-accent); }
+  .primary-link { color: var(--sonara-accent-ink); background: var(--sonara-accent-strong); }
   .source-link { color: var(--sonara-text); border: 1px solid var(--sonara-line); background: var(--sonara-ink-1); }
   .hero-note { margin: var(--space-4) 0 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-small); }
 
