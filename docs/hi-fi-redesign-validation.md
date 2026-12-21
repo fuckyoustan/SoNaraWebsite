@@ -125,3 +125,5 @@ Mode used during implementation: during, selected as a session override. Dials: 
 ## Review notes
 
 The final whole-branch review checked the branch diff against `DESIGN.md` and the task constraints. Its Critical and Important findings, documented above, were fixed once with failing-first regressions and repeated root/subpath suites. No second review was dispatched. Deferred minors are: unused legacy theme icon SVGs still copied into `dist/`; README wording that slightly overstates font-file delivery and understates unit-test scope; typography drift (body line-height and hero display clamp/letter-spacing) that partly falls under an open DESIGN tuning item; and test gaps for removed tilt and for the focus ring's amber color. These are recorded for follow-up, not claimed as resolved.
+
+Historical note, 2026-12-21: this report describes the design approved on 2026-12-20. The page layout, top navigation, full-bleed gallery shelf and particle hero were later changed under the 2026-12-21 extension in `DESIGN.md`. Current verification lives in `docs/bit-chord-layout-particles-validation.md`. The evidence above is left as recorded.

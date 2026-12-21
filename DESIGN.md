@@ -169,7 +169,18 @@ Layout patterns are adapted from the BitChord landing page (1200px shell, rounde
 - The effect runs only while the hero is on screen and the tab is visible (IntersectionObserver plus visibilitychange). It stops when either is false. Particle budget and device pixel ratio are capped on small screens.
 - Under `prefers-reduced-motion: reduce`, the code draws a single static frame and never loops or reacts to pointer. Without JavaScript, the hero shows a plain static backdrop and stays fully usable.
 - Motion is bounded: ambient particle drift is gentle, pauses entirely offscreen, and never autoplays anything audio or video.
+- A quiet `Pause motion` control sits below the hero panel, right-aligned inside the shell. It stops or resumes the ambient drift on request, satisfying the pause requirement for motion that runs longer than five seconds. It is hidden when JavaScript is unavailable, when motion is already reduced by preference, and if 2D canvas is unavailable. Its 44px target and changing label (`Pause motion` / `Play motion`) make its state clear.
 
 ### What stays
 
 Everything approved on 2026-12-20: fixed tagline once, one dark theme, Sora, Material Symbols local icons, real release and source links, honest copy with no invented claims or numbers, keyboard reachability, amber focus, 44px touch targets, no horizontal overflow at 320/390/600/840/1200/1600px including 200% root text, reduced motion support, no-JavaScript fallback, and root and subpath hosting through `PUBLIC_SITE_URL`.
+
+### Implementation notes (2026-12-21)
+
+- The particle wordmark is sized to about 76% of the panel width and sits behind the top edge of the stage, which keeps it clear of the intro copy and CTA labels on desktop and mobile. Its center tracks the measured stage position, so it reflows when the panel resizes.
+- Particle count follows the panel area: clamped between 700 and 3600, with device pixel ratio capped at 2. Pointer and touch push uses a 140 to 240px radius and up to 64px of displacement, then eases back.
+- The hero canvas writes its lifecycle state to `data-particle-state` for tests: `loading`, `running`, `paused`, `static`, or `unsupported` when 2D canvas is unavailable. After a resize or orientation change that rebuilds the particles, the state returns to `running`, `paused`, or `static` according to visibility, user pause, and motion preference.
+- At 200% root text the header wraps onto a second row instead of breaking labels across lines, and the hero logotype uses a viewport-aware minimum so `SoNara` stays on one line at 320px without horizontal overflow. This was verified in the root and subpath browser suites.
+- The brand mark supplied by the owner on 2026-12-21 appears beside the wordmark in the header and footer and in the browser icons. It is decorative (`alt=""`) because the adjacent text names the product.
+- The privacy detail column sits directly inside its panel with no inner card or second border. The panel is the only framed surface in that section.
+- Validation and the full Antislop Delivery Gate are recorded in `docs/bit-chord-layout-particles-validation.md`.
