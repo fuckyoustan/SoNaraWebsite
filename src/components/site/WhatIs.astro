@@ -23,20 +23,25 @@
 
 <style>
   .what-is {
-    padding-block: var(--space-16);
+    padding-block: var(--space-20);
     border-top: 1px solid var(--sonara-line);
     background: var(--sonara-ink-0);
   }
 
   .what-is__layout {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-10);
+  }
+
+  .what-is__intro {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
   }
 
   .what-is__intro h2 {
-    max-width: 18ch;
     margin: var(--space-3) 0 0;
-    font: var(--md-sys-typescale-headline-large);
+    font: var(--md-sys-typescale-display-small);
     color: var(--sonara-text);
   }
 
@@ -50,34 +55,40 @@
 
   .what-is__lines li {
     display: grid;
-    grid-template-columns: minmax(5.5rem, .25fr) minmax(0, 1fr);
-    gap: var(--space-4);
-    padding-block: var(--space-5);
+    align-content: start;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
     border-bottom: 1px solid var(--sonara-line);
   }
 
   .what-is__lines strong {
-    font: var(--md-sys-typescale-label-large);
+    font: var(--md-sys-typescale-title-medium);
     color: var(--sonara-accent);
   }
 
   .what-is__lines span {
     font: var(--md-sys-typescale-body-large);
-    color: var(--sonara-text);
+    color: var(--sonara-text-muted);
   }
 
-  @media (min-width: 60rem) {
-    .what-is__layout {
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: var(--space-16);
-      align-items: start;
+  @media (min-width: 48rem) {
+    .what-is__lines {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
 
-  @media (max-width: 30rem) {
     .what-is__lines li {
-      grid-template-columns: 1fr;
-      gap: var(--space-2);
+      padding: var(--space-6) var(--space-5);
+      border-bottom: 0;
+      border-left: 1px solid var(--sonara-line);
+    }
+
+    .what-is__lines li:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .what-is__lines li:last-child {
+      padding-right: 0;
     }
   }
 </style>

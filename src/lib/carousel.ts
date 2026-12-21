@@ -11,19 +11,29 @@ export interface CarouselOptions {
 export function initializeCarousel({ track, items, previous = null, next = null, indicator = null }: CarouselOptions): () => void {
   if (items.length === 0) return () => {};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const paddingLeft = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const snapPositions = () => {
+    const trackLeft = track.getBoundingClientRect().left;
+    const pad = paddingLeft();
+    const max = maxScroll();
+    return items.map((item) => clamp(Math.round(track.scrollLeft + item.getBoundingClientRect().left - trackLeft - pad), 0, max));
+  };
   const centerIndex = () => {
-    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+    const positions = snapPositions();
+    const left = track.scrollLeft;
     let index = 0;
     let distance = Infinity;
-    items.forEach((item, i) => {
-      const rect = item.getBoundingClientRect();
-      const d = Math.abs(rect.left + rect.width / 2 - center);
-      if (d < distance) { distance = d; index = i; }
+    positions.forEach((position, i) => {
+      const d = Math.abs(position - left);
+      if (d <= distance) { distance = d; index = i; }
     });
     return index;
   };
   const scrollTo = (index: number) => {
-    items[clamp(index, 0, items.length - 1)].scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    const item = items[clamp(index, 0, items.length - 1)];
+    const offset = track.scrollLeft + item.getBoundingClientRect().left - track.getBoundingClientRect().left - paddingLeft();
+    track.scrollTo({ left: clamp(Math.round(offset), 0, maxScroll()), behavior: motion.matches ? 'auto' : 'smooth' });
   };
   let frame = 0;
   const update = () => {

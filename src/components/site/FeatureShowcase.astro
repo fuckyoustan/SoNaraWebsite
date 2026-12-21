@@ -7,7 +7,7 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
 ---
 <section id="features" class="feature-section" aria-labelledby="features-title">
   <div class="container">
-    <div class="section-heading">
+    <div class="section-heading section-heading--center">
       <p class="eyebrow">Built for everyday listening</p>
       <h2 id="features-title">Six tracks on one stage.</h2>
       <p>Pick a row to see the screen behind it.</p>
@@ -79,6 +79,10 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
     display: grid;
     gap: var(--space-8);
     align-items: start;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--sonara-panel-border);
+    border-radius: var(--sonara-panel-radius);
+    background: var(--sonara-ink-1);
   }
 
   .tracklist__rows {
@@ -193,16 +197,12 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
   @media (min-width: 60rem) {
     .tracklist {
       grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-      gap: var(--space-12);
+      gap: var(--space-10);
     }
 
     .tracklist__panel {
       grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
       gap: var(--space-8);
-      padding: var(--space-8);
-      border: 1px solid var(--sonara-line);
-      border-radius: var(--md-sys-shape-corner-medium);
-      background: var(--sonara-ink-1);
     }
   }
 </style>

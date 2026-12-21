@@ -10,18 +10,15 @@ const { config } = Astro.props;
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div>
-      <p class="site-footer__brand"><img src={withBase('/logo.png')} alt="" width="370" height="512" /><span class="site-footer__title">SoNara</span></p>
-      <p class="site-footer__copy">A private, open-source media experience.</p>
-    </div>
-    <div class="site-footer__links" aria-label="Footer links">
+  <div class="container site-footer__top">
+    <p class="site-footer__brand"><img src={withBase('/logo.png')} alt="" width="370" height="512" /><span class="site-footer__title">SoNara</span></p>
+    <nav class="site-footer__links" aria-label="Footer links">
       <a href={config.repositoryUrl}>GitHub</a>
       <a href={config.releasesUrl}>Releases</a>
       <a href="#privacy">Privacy</a>
       <a href={`${config.repositoryUrl}/blob/main/License`}>License: {config.license}</a>
       <a href={`${config.repositoryUrl}#readme`}>Documentation</a>
-    </div>
+    </nav>
   </div>
   <div class="container site-footer__bottom">
     <span>© {new Date().getFullYear()} SoNara contributors</span>
@@ -31,23 +28,25 @@ const { config } = Astro.props;
 
 <style>
   .site-footer {
-    padding: var(--space-12) 0 var(--space-8);
-    background: var(--sonara-ink-1);
+    padding: var(--space-8) 0 var(--space-6);
+    background: var(--sonara-ink-0);
     border-top: 1px solid var(--sonara-line);
   }
 
-  .site-footer__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: var(--space-8);
-    padding-bottom: var(--space-8);
+  .site-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    padding-bottom: var(--space-6);
   }
 
   .site-footer__brand {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    margin: 0 0 var(--space-2);
+    margin: 0;
   }
 
   .site-footer__brand img {
@@ -60,17 +59,10 @@ const { config } = Astro.props;
     font: var(--md-sys-typescale-title-large);
   }
 
-  .site-footer__copy {
-    max-width: 20rem;
-    margin: 0;
-    color: var(--md-sys-color-on-surface-variant);
-    font: var(--md-sys-typescale-body-medium);
-  }
-
   .site-footer__links {
     display: flex;
     flex-wrap: wrap;
-    align-content: start;
+    align-items: center;
     gap: var(--space-2) var(--space-6);
   }
 
@@ -98,13 +90,13 @@ const { config } = Astro.props;
   }
 
   @media (max-width: 42rem) {
-    .site-footer__grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
+    .site-footer__top {
+      justify-content: flex-start;
     }
 
     .site-footer__bottom {
       flex-direction: column;
+      gap: var(--space-2);
     }
   }
 </style>

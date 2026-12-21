@@ -25,6 +25,7 @@ img { display: block; max-width: 100%; }
 .eyebrow { margin: 0; color: var(--color-on-surface-muted); font-size: .8rem; font-weight: 600; letter-spacing: .01em; }
 .display { margin: 0; font: var(--md-sys-typescale-display-large); }
 .section-heading { max-width: var(--reading-width); margin-bottom: 3rem; }
+.section-heading--center { margin-inline: auto; text-align: center; }
 .section-heading h2 { margin: var(--space-4) 0; font: var(--md-sys-typescale-display-small); }
 .section-heading p, .lede { color: var(--color-on-surface-muted); font-size: clamp(1rem, 1.5vw, 1.15rem); }
 section[id] { scroll-margin-top: 5rem; }

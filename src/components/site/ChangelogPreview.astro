@@ -33,17 +33,18 @@ const { entries, config } = Astro.props;
 </section>
 
 <style>
-  .changelog-section { padding-block: var(--space-4) var(--space-20); }
-  .changelog-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .changelog-section { padding-block: var(--space-8) var(--space-20); }
+  .changelog-grid { display: grid; gap: var(--space-10); }
+  .changelog-intro { max-width: 40rem; margin-inline: auto; text-align: center; }
   .eyebrow { margin: 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-large); }
   h2 { font: var(--md-sys-typescale-display-small); margin-block: var(--space-4); }
-  .changelog-intro > p:not(.eyebrow) { color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); max-width: 28rem; }
+  .changelog-intro > p:not(.eyebrow) { color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); max-width: 28rem; margin-inline: auto; }
   .button { margin-top: var(--space-4); }
-  .release-card { padding: var(--space-6); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-medium); background: var(--sonara-ink-1); }
+  .release-list { width: 100%; max-width: 48rem; margin-inline: auto; border-top: 1px solid var(--sonara-line); }
+  .release-card { padding: var(--space-6) 0; border-bottom: 1px solid var(--sonara-line); }
   .release-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); font: var(--md-sys-typescale-label-medium); color: var(--sonara-text-muted); }
   h3 { font: var(--md-sys-typescale-title-large); margin-block: var(--space-4) var(--space-3); }
   .release-card p { color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-medium); }
   .release-card a { display: inline-flex; align-items: center; min-height: 3rem; color: var(--sonara-text); font: var(--md-sys-typescale-label-large); margin-top: var(--space-2); }
   .release-card a:hover { color: var(--sonara-accent); }
-  @media (max-width: 52.49rem) { .changelog-grid { grid-template-columns: 1fr; gap: var(--space-8); } }
 </style>

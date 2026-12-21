@@ -9,12 +9,16 @@ const { screenshots } = Astro.props;
 <section id="screenshots" class="gallery-section" aria-labelledby="gallery-title">
   <div class="container">
     <Reveal class="gallery-heading">
-      <div class="section-heading"><p class="eyebrow">Inside SoNara</p><h2 id="gallery-title">Looks like a good<br />place to press play.</h2></div>
+      <div class="section-heading section-heading--center"><p class="eyebrow">Inside SoNara</p><h2 id="gallery-title">Looks like a good<br />place to press play.</h2></div>
       <div class="gallery-controls js-only"><button type="button" aria-label="Previous screenshots" data-gallery-prev>Previous</button><span class="gallery-position" data-gallery-indicator aria-live="polite">1 / {screenshots.length}</span><button type="button" aria-label="Next screenshots" data-gallery-next>Next</button></div>
     </Reveal>
+  </div>
+  <div class="gallery-shelf">
     <div class="gallery" data-gallery-track tabindex="0" aria-label="SoNara app screenshots, scroll horizontally for more" aria-roledescription="carousel">
       {screenshots.map((screenshot, index) => <figure class="gallery-card" data-gallery-index={index}><a class="gallery-card__image" href={withBase(screenshot.src)} aria-label={`Enlarge ${screenshot.label}`} data-gallery-item data-label={screenshot.label} data-alt={screenshot.alt}><AppScreenshot src={screenshot.src} alt={screenshot.alt} /></a><figcaption><span>{String(index + 1).padStart(2, '0')}</span>{screenshot.label}</figcaption></figure>)}
     </div>
+  </div>
+  <div class="container">
     <p class="gallery-provenance">Screenshots from the SoNara repository. Some screens retain the upstream Flow name.</p>
   </div>
   <dialog aria-label="App screenshots" data-screenshot-viewer>
@@ -25,15 +29,16 @@ const { screenshots } = Astro.props;
 </section>
 <style>
   .gallery-section { padding-block: var(--space-16); }
-  .gallery-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
-  .gallery-heading :global(.section-heading) { margin-bottom: var(--space-8); }
-  .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-8); }
+  .gallery-heading { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; }
+  .gallery-heading :global(.section-heading) { margin-bottom: var(--space-2); }
+  .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-8); }
   .gallery-position { min-width: 3.5rem; text-align: center; font: var(--md-sys-typescale-label-large); color: var(--sonara-text-muted); }
   button { min-width: 3rem; min-height: 3rem; padding: var(--space-3) var(--space-4); border: 1px solid var(--sonara-line); background: var(--sonara-ink-2); color: var(--sonara-text); border-radius: var(--md-sys-shape-corner-small); font: var(--md-sys-typescale-label-large); transition: border-color var(--duration-short), color var(--duration-short), background var(--duration-short), transform var(--duration-short); }
   button:hover:not(:disabled) { border-color: var(--sonara-accent); color: var(--sonara-accent); }
   button:active:not(:disabled) { border-color: var(--sonara-accent); color: var(--sonara-accent); }
-  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: var(--sonara-carousel-item-width); gap: var(--sonara-carousel-gap); padding-inline: max(1rem, calc((100% - var(--sonara-carousel-item-width)) / 2)); padding-block: var(--space-2) var(--space-4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-color: var(--sonara-line) transparent; touch-action: pan-y; }
-  .gallery-card { margin: 0; scroll-snap-align: center; }
+  .gallery-shelf { --gallery-gutter: 1rem; position: relative; width: 100%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--gallery-gutter), #000 calc(100% - var(--gallery-gutter)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--gallery-gutter), #000 calc(100% - var(--gallery-gutter)), transparent 100%); }
+  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: var(--sonara-carousel-item-width); gap: var(--sonara-carousel-gap); padding-inline: var(--gallery-gutter); scroll-padding-inline: var(--gallery-gutter); padding-block: var(--space-2) var(--space-4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-color: var(--sonara-line) transparent; touch-action: pan-y; }
+  .gallery-card { margin: 0; scroll-snap-align: start; }
   .gallery img { user-select: none; -webkit-user-drag: none; }
   .gallery-card__image { display: block; overflow: hidden; border: 1px solid var(--sonara-line); border-radius: 14px; aspect-ratio: 540 / 1154; background: var(--sonara-ink-2); transition: transform var(--duration-short), border-color var(--duration-short); }
   .gallery-card__image:hover { transform: translateY(-4px); border-color: var(--sonara-accent); }
@@ -49,6 +54,7 @@ const { screenshots } = Astro.props;
   .viewer-image { position: relative; display: grid; place-items: center; min-width: 0; min-height: 12rem; margin-block: var(--space-4); }
   .viewer-image img { grid-area: 1 / 1; height: min(60dvh, 36rem); width: auto; max-width: 100%; object-fit: contain; border-radius: var(--md-sys-shape-corner-medium); }
   .viewer-image p { grid-area: 1 / 1; align-self: stretch; display: grid; align-content: center; min-width: 0; margin: 0; padding: var(--space-4); background: var(--sonara-ink-0); color: var(--sonara-accent); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-medium); text-align: center; font: var(--md-sys-typescale-body-medium); }
+  @media (min-width: 37.5rem) { .gallery-shelf { --gallery-gutter: max(1.5rem, calc((100% - var(--content-width)) / 2)); } }
   @media (max-width: 37.49rem) { .gallery { gap: var(--space-4); } .viewer-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .viewer-navigation span { grid-column: 1 / -1; grid-row: 1; text-align: center; } .viewer-navigation button { width: 100%; min-width: 0; overflow-wrap: anywhere; } }
 </style>
 <script>

@@ -251,13 +251,13 @@ test('privacy interlude and download close stay honest and resolved', async ({ p
   });
   expect(stageEffects.heroLight).toContain('gradient');
   expect(stageEffects.heroLift).not.toBe('none');
-  expect(stageEffects.downloadLight).toBe('none');
+  expect(stageEffects.downloadLight).toContain('gradient');
   expect(stageEffects.tracklistLift).toBe('none');
   expect(stageEffects.downloadGlow).toBe('none');
   expect(stageEffects.viewerLift).not.toBe('none');
   expect(stageEffects.heroControlRadius).toBe('8px');
   expect(stageEffects.primaryRadius).toBe('9999px');
-  expect(stageEffects.panelRadius).toBe('14px');
+  expect(stageEffects.panelRadius).toBe('24px');
   const note = page.locator('#download .download-note');
   await expect(note).toHaveCount(1);
   const hasRelease = (await page.locator('#changelog .release-card', { hasText: 'Latest release' }).count()) > 0;
@@ -430,4 +430,73 @@ test('particle layer does not block interactive elements', async ({ page }) => {
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 60);
   await page.mouse.wheel(0, 400);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+});
+
+test('sections use the centered editorial rhythm without copied reference content', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  const viewport = page.viewportSize()!;
+  for (const selector of ['#what-is h2', '#features h2', '#screenshots h2', '#changelog h2']) {
+    const heading = page.locator(selector);
+    await expect(heading).toHaveCSS('text-align', 'center');
+    const box = (await heading.boundingBox())!;
+    expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(24);
+  }
+  const tracklist = page.locator('.tracklist');
+  await expect(tracklist).toHaveCSS('border-radius', '24px');
+  await expect(tracklist).toHaveCSS('border-top-width', '1px');
+  await expect(tracklist).toHaveCSS('border-top-color', 'rgb(43, 47, 54)');
+  const privacy = page.locator('.privacy-layout');
+  await expect(privacy).toHaveCSS('border-radius', '24px');
+  await expect(privacy).toHaveCSS('border-top-width', '1px');
+  const panel = page.locator('#download .download-panel');
+  await expect(panel).toHaveCSS('border-radius', '24px');
+  const wash = await panel.evaluate((node) => getComputedStyle(node, '::before').backgroundImage);
+  expect(wash).toContain('gradient');
+  await expect(page.locator('#download .equalizer span')).toHaveCount(5);
+  const text = await page.locator('body').innerText();
+  expect(text).not.toMatch(/\b(Integrations|Replay|Apple Music|TV)\b/);
+});
+
+test('gallery shelf bleeds to viewport edges while cards align to the shell', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  const viewport = page.viewportSize()!;
+  const shelf = page.locator('.gallery-shelf');
+  const shelfBox = (await shelf.boundingBox())!;
+  expect(shelfBox.x).toBeLessThanOrEqual(1);
+  expect(shelfBox.width).toBeGreaterThanOrEqual(viewport.width - 1);
+  const mask = await shelf.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return `${style.maskImage} ${(style as CSSStyleDeclaration & { webkitMaskImage?: string }).webkitMaskImage ?? ''}`;
+  });
+  expect(mask).toContain('gradient');
+  const container = (await page.locator('#screenshots .container').first().boundingBox())!;
+  const firstCard = (await page.locator('.gallery-card').first().boundingBox())!;
+  expect(Math.abs(firstCard.x - container.x)).toBeLessThanOrEqual(2);
+  const track = page.locator('[data-gallery-track]');
+  const metrics = await track.evaluate((node) => ({ scrollWidth: node.scrollWidth, clientWidth: node.clientWidth, scrollLeft: node.scrollLeft }));
+  expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
+  await page.locator('[data-gallery-next]').click();
+  await expect.poll(() => track.evaluate((node) => node.scrollLeft)).toBeGreaterThan(metrics.scrollLeft + 10);
+});
+
+test('compact footer keeps every real destination', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  const footer = page.locator('footer.site-footer');
+  const top = footer.locator('.site-footer__top');
+  await expect(top).toHaveCSS('display', 'flex');
+  await expect(top).toHaveCSS('flex-wrap', 'wrap');
+  await expect(footer.locator('.site-footer__brand')).toContainText('SoNara');
+  const links = footer.locator('.site-footer__links a');
+  await expect(links).toHaveCount(5);
+  const hrefs = await links.evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).getAttribute('href') ?? ''));
+  for (const href of hrefs) expect(href).toMatch(/^(https:\/\/|#)/);
+  const brandBox = (await footer.locator('.site-footer__brand').boundingBox())!;
+  const linksBox = (await footer.locator('.site-footer__links').boundingBox())!;
+  expect(Math.abs((brandBox.y + brandBox.height / 2) - (linksBox.y + linksBox.height / 2))).toBeLessThanOrEqual(16);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  await expect(links).toHaveCount(5);
 });
