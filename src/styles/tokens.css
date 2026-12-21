@@ -96,7 +96,14 @@
   --sonara-focus-ring-offset: 3px;
   --sonara-reveal-distance: 1.5rem;
   --sonara-reveal-duration: 500ms;
-  --content-width: 65rem; --reading-width: 38rem;
+  --content-width: 75rem; --reading-width: 38rem;
+
+  --sonara-panel-radius: var(--md-sys-shape-corner-extra-large);
+  --sonara-panel-border: var(--sonara-line);
+  --sonara-panel-bg: var(--md-sys-color-surface-dim);
+  --sonara-particle-rest: #F4F1EA;
+  --sonara-particle-warm: #F2B64C;
+  --sonara-particle-hot: #E8853A;
 
   /* Compatibility names used by the existing native components. */
   --color-surface: var(--md-sys-color-surface);

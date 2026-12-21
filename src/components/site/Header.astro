@@ -7,26 +7,31 @@ interface Props { config: SiteConfig }
 const { config } = Astro.props;
 ---
 <header class="site-header">
-  <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}>{config.name}</a>
-  <nav class="navigation-rail" data-nav-rail aria-label="Primary navigation">
-    {navItems.map((item, i) => <a href={item.href} data-section-link aria-current={i === 0 ? 'location' : undefined}><span class="nav-indicator"><MaterialIcon name={item.icon} /></span>{item.label}</a>)}
-  </nav>
-  <div class="header-actions">
-    <button class="menu-trigger icon-button js-only" type="button" data-mobile-menu-open aria-label="Menu: open navigation" aria-haspopup="dialog"><MaterialIcon name="menu" /><span>Menu</span></button>
+  <div class="container site-header__inner">
+    <a class="brand" href={withBase('/')} aria-label={`${config.name} home`}><img class="brand__mark" src={withBase('/logo.png')} alt="" width="370" height="512" /><span>{config.name}</span></a>
+    <nav class="site-nav" data-section-nav aria-label="Primary navigation">
+      {navItems.map((item, i) => <a href={item.href} data-section-link aria-current={i === 0 ? 'location' : undefined}>{item.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <button class="menu-trigger icon-button js-only" type="button" data-mobile-menu-open aria-label="Menu: open navigation" aria-haspopup="dialog"><MaterialIcon name="menu" /><span>Menu</span></button>
+    </div>
   </div>
-  <noscript><nav class="fallback-navigation" aria-label="Section navigation">{navItems.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
+  <noscript><nav class="fallback-navigation" aria-label="Section navigation">{navItems.map(item => <a href={item.href} data-section-link>{item.label}</a>)}</nav></noscript>
 </header>
 <dialog class="navigation-sheet" aria-label="Site navigation" data-navigation-dialog>
   <div class="navigation-sheet__heading"><h2>Where to?</h2><button class="icon-button" type="button" data-navigation-close aria-label="Close navigation" autofocus><MaterialIcon name="close" /></button></div>
   <nav aria-label="Mobile navigation">{navItems.map((item, i) => <a href={item.href} data-section-link aria-current={i === 0 ? 'location' : undefined}><MaterialIcon name={item.icon} /><span>{item.label}</span></a>)}</nav>
 </dialog>
 <style>
-  .site-header { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--sonara-ink-0) 88%, transparent); border-bottom: 1px solid var(--sonara-line); }
-  .brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--sonara-text); font: 700 1.25rem/1.5 var(--md-ref-typeface-brand); }
-  .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
-  .navigation-rail { display: none; }
-  .navigation-rail a { color: var(--sonara-text-muted); }
-  .navigation-rail a:hover, .navigation-rail a[aria-current] { color: var(--sonara-accent); }
+  .site-header { position: relative; z-index: 20; padding-block: var(--space-3); background: transparent; border-bottom: 1px solid var(--sonara-line); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--sonara-text); font: 700 1.25rem/1.5 var(--md-ref-typeface-brand); }
+  .brand__mark { height: 2.5rem; width: auto; }
+  .site-nav { display: flex; align-items: center; gap: var(--space-1); }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: var(--space-2) var(--space-3); border-radius: var(--md-sys-shape-corner-small); color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-large); text-decoration: none; }
+  .site-nav a:hover { color: var(--sonara-text); background: var(--md-sys-color-surface-container-highest); }
+  .site-nav a[aria-current] { color: var(--sonara-accent); font-weight: 700; }
+  .site-nav a[aria-current]::after { content: ''; display: block; margin-top: 2px; height: 2px; border-radius: var(--md-sys-shape-corner-full); background: var(--sonara-accent); }
   .menu-trigger { min-height: 2.75rem; font: var(--md-sys-typescale-label-large); }
   .navigation-sheet { width: 24rem; }
   .navigation-sheet__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
@@ -35,22 +40,13 @@ const { config } = Astro.props;
   .navigation-sheet a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--md-sys-shape-corner-small); font: var(--md-sys-typescale-label-large); text-decoration: none; color: var(--sonara-text-muted); }
   .navigation-sheet a:hover { background: var(--md-sys-color-surface-container-highest); color: var(--sonara-accent); }
   .navigation-sheet a[aria-current] { background: var(--sonara-accent-wash); color: var(--sonara-accent); font-weight: 700; }
-  .fallback-navigation { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .fallback-navigation a { display: inline-flex; align-items: center; }
-  @media (min-width: 75rem) and (min-height: 40rem) {
-    .site-header { position: fixed; inset: 0 auto 0 0; width: 6.5rem; padding: var(--space-6) var(--space-2); flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: var(--space-8); background: var(--sonara-ink-1); border-bottom: 0; border-right: 1px solid var(--sonara-line); overflow-y: auto; scroll-padding-block: var(--space-2); }
-    .brand { text-align: center; font: 700 1.05rem/1.4 var(--md-ref-typeface-brand); }
-    .navigation-rail { display: flex; flex-direction: column; width: 100%; gap: var(--space-3); }
-    .navigation-rail a { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding-block: var(--space-2); text-decoration: none; font: var(--md-sys-typescale-label-medium); }
-    .nav-indicator { display: grid; place-items: center; width: 3.5rem; height: 2rem; border-radius: var(--md-sys-shape-corner-small); transition: background var(--duration-short); }
-    .navigation-rail a:hover .nav-indicator { background: var(--md-sys-color-surface-container-highest); }
-    .navigation-rail a[aria-current] { font-weight: 700; }
-    .navigation-rail a[aria-current] .nav-indicator { background: var(--sonara-accent-wash); color: var(--sonara-accent); border-radius: var(--md-sys-shape-corner-small); }
-    .header-actions { margin-top: auto; justify-content: center; }
-    .header-actions .menu-trigger { display: none !important; }
-    .fallback-navigation { display: none; }
+  .fallback-navigation { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--sonara-line); }
+  .header-actions { display: flex; align-items: center; }
+  .site-nav { display: none; }
+  @media (min-width: 60rem) {
+    .site-nav { display: flex; }
+    .header-actions { display: none; }
   }
-  @media (max-height: 32rem) { .site-header { position: relative; } }
 </style>
 <script>
   import { navItems } from '../../data/navigation';

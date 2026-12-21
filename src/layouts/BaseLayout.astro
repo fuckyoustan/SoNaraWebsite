@@ -41,6 +41,12 @@ const applicationSchema = buildSoftwareApplicationSchema(config);
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-progress" aria-hidden="true"><span data-page-progress></span></div>
     <slot />
+    <script>
+      import { initScrollProgress } from '../lib/scroll-progress';
+      const fill = document.querySelector<HTMLElement>('[data-page-progress]');
+      if (fill) initScrollProgress(fill);
+    </script>
   </body>
 </html>

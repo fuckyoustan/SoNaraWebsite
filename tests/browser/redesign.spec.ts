@@ -58,11 +58,12 @@ test('stage foundation uses dark ink, Sora and accessible contrast', async ({ pa
 });
 
 test('header shows SoNara, four real destinations and no appearance toggle', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
   const brand = (await page.locator('.site-header .brand').innerText()).trim();
   expect(brand).toBe('SoNara');
 
-  const nav = page.locator('.navigation-rail a');
+  const nav = page.locator('.site-nav a');
   await expect(nav).toHaveCount(4);
   const labels = (await nav.allInnerTexts()).map(label => label.trim());
   expect(labels).toEqual(['Overview', 'Features', 'Screenshots', 'Download']);
@@ -293,4 +294,51 @@ test('copy stays concrete and free of hype or leftover appearance wording', asyn
   expect(bodyText).not.toMatch(/appearance/i);
   const alts = await page.locator('img').evaluateAll((images) => images.map((image) => (image as HTMLImageElement).alt));
   for (const alt of alts) expect(alt).not.toMatch(/appearance/i);
+});
+
+test('header is a centered top navigation within the 1200px shell', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  const position = await page.locator('.site-header').evaluate((node) => getComputedStyle(node).position);
+  expect(['static', 'relative']).toContain(position);
+  const shell = await page.locator('.site-header__inner').boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(shell!.width).toBeLessThanOrEqual(1200);
+  expect(Math.abs((shell!.x + shell!.width / 2) - viewport.width / 2)).toBeLessThanOrEqual(24);
+  const nav = page.locator('.site-nav a');
+  await expect(nav).toHaveCount(4);
+  const labels = (await nav.allInnerTexts()).map(label => label.trim());
+  expect(labels).toEqual(['Overview', 'Features', 'Screenshots', 'Download']);
+  await expect(page.locator('.navigation-rail')).toHaveCount(0);
+
+  const mark = page.locator('.site-header .brand img');
+  await expect(mark).toHaveCount(1);
+  await expect(mark).toHaveAttribute('src', /logo\.png$/);
+  await expect(mark).toHaveAttribute('alt', '');
+  await expect(mark).toHaveAttribute('width', '370');
+  await expect(page.locator('.site-footer img')).toHaveCount(1);
+});
+
+test('scroll progress hairline tracks page position', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.page-progress')).toHaveCount(1);
+  await expect(page.locator('.page-progress')).toHaveCSS('position', 'fixed');
+  await expect(page.locator('.page-progress')).toHaveCSS('height', '2px');
+  await expect(page.locator('.page-progress [data-page-progress]')).toHaveCSS('background-color', 'rgb(242, 182, 76)');
+  const initial = await page.locator('.page-progress [data-page-progress]').evaluate((node) => getComputedStyle(node).transform);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.locator('.page-progress [data-page-progress]').evaluate((node) => getComputedStyle(node).transform)).not.toBe(initial);
+});
+
+test('mobile header still opens the native navigation sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await expect(page.locator('[data-mobile-menu-open]')).toBeVisible();
+  await expect(page.locator('.site-nav')).toBeHidden();
+  await page.locator('[data-mobile-menu-open]').click();
+  const dialog = page.getByRole('dialog', { name: 'Site navigation' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('[data-mobile-menu-open]')).toBeFocused();
 });

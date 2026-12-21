@@ -136,3 +136,40 @@ Theme handling:
 - Whether the two depth screens behind the hero are cropped by the stage or faded; both must avoid document overflow.
 - The precise equalizer bar heights and spacing.
 - Final copy for the three "What is SoNara" statements and the download honesty line, written during the copy task against real product facts.
+
+---
+
+## 2026-12-21: BitChord layout rhythm and particle hero
+
+Approved by the owner on 2026-12-21. This section extends the hi-fi stage direction above with a new page rhythm and an interactive hero backdrop. The identity, palette, typography, honest copy rules, and the six genuine screenshots above are unchanged.
+
+Design Read remains: a hi-fi music stage landing for Android users curious about a private YouTube and YouTube Music client. Dark audio-culture editorial. Dial now ENERGY 3 / RHYTHM 3 / MOTION 2, because the centered panel rhythm, full-bleed shelf, and living particle wordmark raise RHYTHM and add a bounded ambient motion.
+
+### Layout rhythm
+
+- One centered column capped at 1200px (`--content-width: 75rem`). All sections live inside this shell; nothing sits in the former left rail.
+- Header becomes a transparent, non-sticky top bar inside the shell: wordmark left, four destinations right on wide screens, one menu on narrow screens. The left rail is removed.
+- A 2px scroll progress hairline sits fixed at the very top of the viewport, filled in amber as the reader moves down. It is decorative (aria-hidden) and updates on scroll without perpetual animation.
+- Hero becomes a large dark panel (24px radius, hairline border, overflow hidden) inside the shell. The intro sits near the top; the three-screen stage sits low so its bottom touches the panel edge.
+- What is SoNara: a short centered heading, then the three statements in a hairlined row, no separate cards.
+- Features remain the six-row tracklist, now wrapped as one large dark panel with a centered heading.
+- Screenshots become a full-bleed shelf whose track bleeds to the viewport edges while its first card stays aligned to the 1200px shell, with a soft mask fading the shelf near the edges. Native carousel, indicators, and viewer stay.
+- Privacy becomes one quiet editorial panel with a centered heading and two-column detail on desktop.
+- Download becomes the closing CTA panel: large dark panel, static radial amber wash, five equalizer bars, one primary action, honest release and source links.
+- Changelog becomes a simple hairlined release list in the centered column.
+- Footer becomes one wrapping row: wordmark, real links, fine print.
+
+Layout patterns are adapted from the BitChord landing page (1200px shell, rounded hero panel, centered headings, full-bleed shelves, closing CTA panel). Only rhythm and geometry are borrowed; no section, data, asset, or text from that reference, and none from Leonida, is copied.
+
+### Hero particle wordmark
+
+- A 2D canvas behind the hero content draws the wordmark `SoNara` from the loaded Sora font. No canvas library, no new dependencies, no new image assets.
+- Particles sit at rest as warm cream (`--sonara-particle-rest`). On pointer or touch approach they are pushed away and shift through the amber family (`--sonara-particle-warm` toward `--sonara-particle-hot`), then drift back.
+- The canvas is decorative: `aria-hidden="true"` and `pointer-events: none`. It never blocks clicks, text selection, or touch scrolling, and never calls `preventDefault` on touch.
+- The effect runs only while the hero is on screen and the tab is visible (IntersectionObserver plus visibilitychange). It stops when either is false. Particle budget and device pixel ratio are capped on small screens.
+- Under `prefers-reduced-motion: reduce`, the code draws a single static frame and never loops or reacts to pointer. Without JavaScript, the hero shows a plain static backdrop and stays fully usable.
+- Motion is bounded: ambient particle drift is gentle, pauses entirely offscreen, and never autoplays anything audio or video.
+
+### What stays
+
+Everything approved on 2026-12-20: fixed tagline once, one dark theme, Sora, Material Symbols local icons, real release and source links, honest copy with no invented claims or numbers, keyboard reachability, amber focus, 44px touch targets, no horizontal overflow at 320/390/600/840/1200/1600px including 200% root text, reduced motion support, no-JavaScript fallback, and root and subpath hosting through `PUBLIC_SITE_URL`.

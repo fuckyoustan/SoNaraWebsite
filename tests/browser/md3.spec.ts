@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('enlarged desktop rail keeps every action reachable by keyboard', async ({ page }) => {
+test('enlarged desktop header keeps every action reachable by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
@@ -82,9 +82,9 @@ test('hero stage stays centered with Home in the middle and adapts compact navig
   expect(Math.abs(home!.x + home!.width / 2 - (stage!.x + stage!.width / 2))).toBeLessThanOrEqual(2);
   expect(home!.width).toBeGreaterThan(music!.width);
   expect(home!.width).toBeGreaterThan(video!.width);
-  await expect(page.locator('[data-nav-rail]')).toBeVisible();
+  await expect(page.locator('.site-nav')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('[data-nav-rail]')).toBeHidden();
+  await expect(page.locator('.site-nav')).toBeHidden();
   await expect(page.locator('[data-mobile-menu-open]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
@@ -131,14 +131,14 @@ test('rapid selections keep the final real panel and a stable hero footprint', a
   await expect(page.locator('[data-tilt]')).toHaveCount(0);
 });
 
-test('rail follows native scrolling without moving focus', async ({ page }) => {
+test('top navigation follows native scrolling without moving focus', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
-  const link = page.locator('[data-nav-rail]').getByRole('link', { name: 'Overview', exact: true });
+  const link = page.locator('.site-nav').getByRole('link', { name: 'Overview', exact: true });
   await link.focus();
   await page.locator('#screenshots').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-nav-rail]').getByRole('link', { name: 'Screenshots', exact: true })).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('.site-nav').getByRole('link', { name: 'Screenshots', exact: true })).toHaveAttribute('aria-current', 'location');
   await expect(link).toBeFocused();
   expect(new URL(page.url()).hash).toBe('');
 });
