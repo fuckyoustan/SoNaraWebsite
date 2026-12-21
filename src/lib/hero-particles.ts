@@ -252,8 +252,9 @@ export function initHeroParticles(panel: HTMLElement, toggle?: HTMLButtonElement
   };
 
   const start = () => {
-    if (raf || !particles.length || !shouldRun()) return;
+    if (!particles.length || !shouldRun()) return;
     setState('running');
+    if (raf) return;
     raf = requestAnimationFrame(tick);
   };
 

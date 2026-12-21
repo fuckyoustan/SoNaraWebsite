@@ -520,3 +520,44 @@ test('compact footer keeps every real destination', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   await expect(links).toHaveCount(5);
 });
+
+test('hero particle state returns to running after resize', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  const canvas = page.locator('.hero__panel canvas');
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 10000 });
+  const before = await canvas.evaluate((node) => (node as HTMLCanvasElement).width);
+  await page.setViewportSize({ width: 1200, height: 860 });
+  await expect.poll(() => canvas.evaluate((node) => (node as HTMLCanvasElement).width), { timeout: 5000 }).not.toBe(before);
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 5000 });
+});
+
+test('enlarged text keeps the header intact and the hero title on one line', async ({ page }) => {
+  const lineCount = (selector: string) => page.locator(selector).evaluate((node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getClientRects().length;
+  });
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('./');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await expect.poll(() => lineCount('.brand span')).toBe(1);
+  await expect.poll(() => lineCount('.menu-trigger span:not(.material-icon)')).toBe(1);
+  await expect.poll(() => lineCount('#hero-title')).toBe(1);
+  const compactHeader = (await page.locator('.site-header').boundingBox())!;
+  expect(compactHeader.height).toBeLessThanOrEqual(340);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+
+  await page.setViewportSize({ width: 960, height: 900 });
+  for (const link of await page.locator('.site-nav a').all()) {
+    const rangeLines = await link.evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getClientRects().length;
+    });
+    expect(rangeLines).toBe(1);
+  }
+  const wideHeader = (await page.locator('.site-header').boundingBox())!;
+  expect(wideHeader.height).toBeLessThanOrEqual(300);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
