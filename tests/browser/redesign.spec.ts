@@ -342,3 +342,92 @@ test('mobile header still opens the native navigation sheet', async ({ page }) =
   await expect(dialog).toBeHidden();
   await expect(page.locator('[data-mobile-menu-open]')).toBeFocused();
 });
+
+test('hero is a rounded particle stage with three real screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  const panel = page.locator('.hero__panel');
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toHaveCSS('border-radius', '24px');
+  await expect(panel).toHaveCSS('border-top-width', '1px');
+  await expect(panel).toHaveCSS('border-top-color', 'rgb(43, 47, 54)');
+  await expect(panel).toHaveCSS('overflow', 'hidden');
+
+  const canvas = page.locator('.hero__panel canvas');
+  await expect(canvas).toHaveCount(1);
+  await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+  await expect(canvas).toHaveCSS('pointer-events', 'none');
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 10000 });
+  const painted = await canvas.evaluate((node) => new Promise<number>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const element = node as HTMLCanvasElement;
+      const data = element.getContext('2d')!.getImageData(0, 0, element.width, element.height).data;
+      let alpha = 0;
+      for (let i = 3; i < data.length; i += 4 * 97) alpha += data[i];
+      resolve(alpha);
+    }));
+  }));
+  expect(painted).toBeGreaterThan(0);
+
+  const classes = await page.locator('.hero .hero-screen').evaluateAll((nodes) => nodes.map((node) => node.className));
+  expect(classes).toEqual(['hero-screen hero-screen--music', 'hero-screen hero-screen--home', 'hero-screen hero-screen--video']);
+  await expect(page.locator('.hero-screen--home img')).toHaveAttribute('loading', 'eager');
+  await expect(page.locator('.hero-screen--home img')).toHaveAttribute('fetchpriority', 'high');
+
+  const text = await page.locator('body').innerText();
+  expect(text.split('Stay for the music. Watch what you love.').length - 1).toBe(1);
+  const actions = page.locator('.hero__actions a');
+  expect((await actions.allInnerTexts()).map((label) => label.trim())).toEqual(['Download SoNara', 'View source']);
+});
+
+test('hero particles pause offscreen and stay static for reduced motion', async ({ page }) => {
+  await page.goto('./');
+  const canvas = page.locator('.hero__panel canvas');
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 10000 });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(canvas).toHaveAttribute('data-particle-state', 'paused', { timeout: 5000 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 5000 });
+});
+
+test('hero particles stay still under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  const canvas = page.locator('.hero__panel canvas');
+  await expect(canvas).toHaveAttribute('data-particle-state', 'static', { timeout: 10000 });
+  const checksum = () => canvas.evaluate((node) => {
+    const element = node as HTMLCanvasElement;
+    const data = element.getContext('2d')!.getImageData(0, 0, element.width, element.height).data;
+    let alpha = 0;
+    let hash = 0;
+    for (let i = 3; i < data.length; i += 4 * 53) {
+      alpha += data[i];
+      hash = (hash * 31 + data[i]) | 0;
+    }
+    return { alpha, hash };
+  });
+  const first = await checksum();
+  expect(first.alpha).toBeGreaterThan(0);
+  await page.waitForTimeout(400);
+  const second = await checksum();
+  expect(second.hash).toBe(first.hash);
+});
+
+test('particle layer does not block interactive elements', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  await expect(page.locator('.hero__panel canvas')).toHaveAttribute('data-particle-state', 'running', { timeout: 10000 });
+  const download = page.locator('.hero__actions a').first();
+  const box = (await download.boundingBox())!;
+  const hit = await page.evaluate(({ x, y }) => {
+    const element = document.elementFromPoint(x, y);
+    return element?.closest('a')?.textContent?.trim() ?? element?.tagName ?? '';
+  }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+  expect(hit).toContain('Download SoNara');
+  await expect(page.locator('.hero__panel canvas')).toHaveCSS('touch-action', 'auto');
+  await expect(page.locator('.hero__panel')).toHaveCSS('touch-action', 'auto');
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 60);
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+});
