@@ -11,21 +11,21 @@ const { config, screenshots: [music, home, video] } = Astro.props;
       <canvas class="hero-particles" data-hero-particles aria-hidden="true"></canvas>
       <div class="hero__layout">
         <div class="hero__intro">
-          <div class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+           <div class="equalizer" aria-hidden="true" data-motion-reveal><span></span><span></span><span></span><span></span><span></span></div>
           <h1 id="hero-title" class="hero__logotype">SoNara</h1>
           <p class="hero__tagline">Stay for the music. <span>Watch what you love.</span></p>
           <p class="hero__description">{config.description}</p>
-          <div class="hero__actions"><a class="button button--primary" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--secondary" href={config.repositoryUrl}>View source</a></div>
+           <div class="hero__actions"><a class="button button--primary" data-motion-hover="control" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--secondary" data-motion-hover="control" href={config.repositoryUrl}>View source</a></div>
         </div>
-        <div class="hero__stage" data-product-stage>
-          <div class="hero-screen hero-screen--music"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={music.src} alt={music.alt} /></div></div>
-          <div class="hero-screen hero-screen--home"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={home.src} alt={home.alt} eager /></div></div>
-          <div class="hero-screen hero-screen--video"><div class="hero-screen__art" data-hero-reveal><AppScreenshot src={video.src} alt={video.alt} /></div></div>
+         <div class="hero__stage" data-product-stage data-motion-stagger>
+           <div class="hero-screen hero-screen--music"><div class="hero-screen__art" data-motion-item><AppScreenshot src={music.src} alt={music.alt} /></div></div>
+           <div class="hero-screen hero-screen--home"><div class="hero-screen__art" data-motion-item><AppScreenshot src={home.src} alt={home.alt} eager /></div></div>
+           <div class="hero-screen hero-screen--video"><div class="hero-screen__art" data-motion-item><AppScreenshot src={video.src} alt={video.alt} /></div></div>
         </div>
       </div>
     </div>
     <div class="hero__utilities">
-      <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button>
+       <button class="motion-toggle" type="button" data-motion-toggle data-motion-hover="control" hidden>Pause motion</button>
     </div>
   </div>
 </section>
@@ -72,18 +72,9 @@ const { config, screenshots: [music, home, video] } = Astro.props;
   @media (prefers-reduced-motion: reduce) {
     .motion-toggle { display: none; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__stage.will-reveal, .hero__intro .equalizer.will-reveal { opacity: 0; transform: translateY(var(--sonara-reveal-distance)); transition: opacity var(--sonara-reveal-duration) var(--ease-standard), transform var(--sonara-reveal-duration) var(--ease-emphasized); }
-    .hero__stage.is-revealed, .hero__intro .equalizer.is-revealed { opacity: 1; transform: translateY(0); }
-  }
 </style>
 <script>
-  import { revealOnce } from '../../lib/selection-motion';
   import { initHeroParticles } from '../../lib/hero-particles';
-  const stage = document.querySelector<HTMLElement>('[data-product-stage]');
-  if (stage) revealOnce(stage);
-  const equalizer = document.querySelector<HTMLElement>('.hero__intro .equalizer');
-  if (equalizer) revealOnce(equalizer);
   const panel = document.querySelector<HTMLElement>('[data-hero-panel]');
   const motionToggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
   if (panel) initHeroParticles(panel, motionToggle);

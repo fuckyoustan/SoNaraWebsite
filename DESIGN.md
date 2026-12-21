@@ -96,13 +96,18 @@ Reason: it names the product category without faking playback.
 
 ## Motion
 
-- One short hero reveal on first view: stage and equalizer bars, once, then still.
-- Feature tracklist selection uses a bounded cross-fade and small vertical shift. Cancellable, final state wins.
-- Carousel uses native smooth scrolling and snap. No autoplay.
-- Viewer uses the existing native dialog behavior.
-- Reduced motion removes the reveal and the cross-fade and makes selection immediate.
+Framer Motion's DOM API (`framer-motion/dom`, no React) owns every interface transition. CSS keeps only resting and hover appearance.
 
-Reason: motion marks arrival and selection, then stops. It never competes with reading or pretends to play media.
+- Meaningful section content fades in once as it enters view, using `inView` triggers and a 500ms emphasized fade with a 14px rise. Related items such as the three product statements, feature rows, gallery cards, download options and release cards use a 60ms stagger capped at 350ms.
+- Real interactive controls carry subtle Framer Motion hover and press feedback: small displacement or scale with the existing static color states. Touch keeps native tap behavior; disabled controls stay still.
+- Feature tracklist selection uses a bounded Framer Motion cross-fade and small vertical shift. Cancellable, final state wins.
+- Same-page anchor navigation is tweened with Framer Motion over 300ms, honoring each section's scroll margin. The native skip link stays immediate.
+- Carousel movement tweens `scrollLeft` with Framer Motion and native snap. No autoplay.
+- Viewer keeps the existing native dialog behavior and adds a Framer Motion enter and exit; Escape, backdrop close and focus restoration are unchanged.
+- Framer Motion drives the hero particle frame clock with one linear repeating control. Canvas 2D still samples, paints and scatters the particles.
+- Reduced motion removes the reveal, stagger, hover movement, cross-fade, dialog tween and carousel tween, makes selection and scrolling immediate, and freezes the particle canvas to a still frame.
+
+Reason: motion marks arrival, sequence and selection, then stops. It never competes with reading or pretends to play media.
 
 ## Constraints
 

@@ -1,3 +1,5 @@
+import { animate } from 'framer-motion/dom';
+
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
 export interface CarouselOptions {
@@ -30,11 +32,30 @@ export function initializeCarousel({ track, items, previous = null, next = null,
     });
     return index;
   };
+  let tween: ReturnType<typeof animate> | null = null;
+  const stopTween = () => {
+    tween?.stop();
+    tween = null;
+  };
+  const settleTween = (left: number) => {
+    const settle = animate(track, { scrollLeft: [track.scrollLeft, left] }, { duration: 0 });
+    tween = settle;
+    void settle.then(() => { if (tween === settle) tween = null; });
+  };
   const scrollTo = (index: number) => {
     const item = items[clamp(index, 0, items.length - 1)];
     const offset = track.scrollLeft + item.getBoundingClientRect().left - track.getBoundingClientRect().left - paddingLeft();
-    track.scrollTo({ left: clamp(Math.round(offset), 0, maxScroll()), behavior: motion.matches ? 'auto' : 'smooth' });
+    const left = clamp(Math.round(offset), 0, maxScroll());
+    stopTween();
+    if (motion.matches) { track.scrollLeft = left; return; }
+    const glide = animate(track, { scrollLeft: [track.scrollLeft, left] }, { duration: 0.3, ease: [0.2, 0, 0, 1] });
+    tween = glide;
+    void glide.then(() => { if (tween === glide) tween = null; });
   };
+  const onMotionPreferenceChange = () => {
+    if (motion.matches && tween) settleTween(track.scrollLeft);
+  };
+  motion.addEventListener('change', onMotionPreferenceChange);
   let frame = 0;
   const update = () => {
     const index = centerIndex();
@@ -59,6 +80,7 @@ export function initializeCarousel({ track, items, previous = null, next = null,
   let pointerId = 0;
   const onPointerDown = (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    stopTween();
     dragging = true;
     moved = false;
     startX = event.clientX;
@@ -103,6 +125,8 @@ export function initializeCarousel({ track, items, previous = null, next = null,
   update();
   return () => {
     if (frame) cancelAnimationFrame(frame);
+    stopTween();
+    motion.removeEventListener('change', onMotionPreferenceChange);
     track.removeEventListener('scroll', onScroll);
     removeEventListener('resize', onResize);
     track.removeEventListener('keydown', onKeydown);

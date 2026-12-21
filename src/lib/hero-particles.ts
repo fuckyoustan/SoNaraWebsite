@@ -1,8 +1,11 @@
 /**
  * Particle wordmark behind the hero stage. Canvas 2D only: sample the text
  * once, then drift cream points that scatter and warm up near a pointer.
- * Motion is paused offscreen or in a hidden tab and frozen for reduced motion.
+ * The frame clock is a Framer Motion animation; motion is paused offscreen or
+ * in a hidden tab and frozen for reduced motion.
  */
+
+import { animate } from 'framer-motion/dom';
 
 export function particleBudget(width: number, height: number): number {
   return Math.round(Math.min(3600, Math.max(700, (width * height) / 300)));
@@ -150,7 +153,7 @@ export function initHeroParticles(panel: HTMLElement, toggle?: HTMLButtonElement
   let cssWidth = 1;
   let cssHeight = 1;
   let radius = 160;
-  let raf = 0;
+  let clock: ReturnType<typeof animate> | null = null;
   let visible = true;
   let userPaused = false;
   let lastBuiltWidth = 0;
@@ -246,21 +249,23 @@ export function initHeroParticles(panel: HTMLElement, toggle?: HTMLButtonElement
 
   const shouldRun = () => visible && !document.hidden && !reducedMotion && !userPaused;
 
-  const tick = (time: number) => {
-    paint(time, false);
-    raf = requestAnimationFrame(tick);
-  };
-
   const start = () => {
     if (!particles.length || !shouldRun()) return;
     setState('running');
-    if (raf) return;
-    raf = requestAnimationFrame(tick);
+    if (clock) return;
+    const tick = animate({ frame: [0, 1] }, {
+      duration: 1,
+      repeat: Infinity,
+      ease: 'linear',
+      onUpdate: () => paint(performance.now(), false),
+    });
+    clock = tick;
+    void tick.then(() => { if (clock === tick) clock = null; });
   };
 
   const stop = () => {
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
+    clock?.stop();
+    clock = null;
   };
 
   const sync = () => {

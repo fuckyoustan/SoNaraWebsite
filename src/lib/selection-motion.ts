@@ -1,15 +1,20 @@
-const animations = new WeakMap<HTMLElement, Animation>();
+import { animate } from 'framer-motion/dom';
+
+const animations = new WeakMap<HTMLElement, ReturnType<typeof animate>>();
 const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 const moving = new Set<HTMLElement>();
+const standardEase = [0.2, 0, 0, 1] as const;
+const emphasizedEase = [0.05, 0.7, 0.1, 1] as const;
+
 motion?.addEventListener('change', () => {
   if (!motion.matches) return;
-  moving.forEach(panel => { animations.get(panel)?.finish(); if (panel.inert) panel.hidden = true; });
+  moving.forEach(panel => { animations.get(panel)?.complete(); if (panel.inert) panel.hidden = true; });
 });
 
 export function switchPanel(panels: HTMLElement[], next: HTMLElement, direction: 1 | -1 = 1): void {
   const previous = panels.find(panel => !panel.hidden && !panel.inert);
   panels.forEach(panel => {
-    animations.get(panel)?.cancel();
+    animations.get(panel)?.stop();
     animations.delete(panel);
     moving.delete(panel);
     panel.hidden = panel !== next;
@@ -20,34 +25,17 @@ export function switchPanel(panels: HTMLElement[], next: HTMLElement, direction:
   });
   if (!previous || previous === next || motion?.matches) return;
   previous.hidden = false;
-  const exit = previous.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: `translateY(${-direction * 8}px)` }], { duration: 200, easing: 'cubic-bezier(.2, 0, 0, 1)' });
+  const exit = animate(previous, { opacity: [1, 0], y: [0, -direction * 8] }, { duration: 0.2, ease: standardEase });
   animations.set(previous, exit);
   moving.add(previous);
-  void exit.finished.then(() => {
+  void exit.then(() => {
     if (animations.get(previous) !== exit) return;
     previous.hidden = true;
     animations.delete(previous);
     moving.delete(previous);
-  }).catch(() => {});
-  const enter = next.animate([{ opacity: 0, transform: `translateY(${direction * 8}px)` }, { opacity: 1, transform: 'translateY(0)' }], { duration: 200, easing: 'cubic-bezier(.05, .7, .1, 1)' });
+  });
+  const enter = animate(next, { opacity: [0, 1], y: [direction * 8, 0] }, { duration: 0.2, ease: emphasizedEase });
   animations.set(next, enter);
   moving.add(next);
-  void enter.finished.then(() => { if (animations.get(next) === enter) { animations.delete(next); moving.delete(next); } }).catch(() => {});
-}
-
-export function revealOnce(target: HTMLElement): void {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const finish = () => {
-    target.classList.add('is-revealed');
-    target.classList.remove('will-reveal');
-  };
-  if (motion.matches || !('IntersectionObserver' in window)) { finish(); return; }
-  const observer = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    target.classList.add('will-reveal');
-    requestAnimationFrame(() => { target.getBoundingClientRect(); target.classList.add('is-revealed'); });
-    observer.disconnect();
-  }, { threshold: 0.15 });
-  observer.observe(target);
-  motion.addEventListener('change', () => { if (motion.matches) { observer.disconnect(); finish(); } }, { once: true });
+  void enter.then(() => { if (animations.get(next) === enter) { animations.delete(next); moving.delete(next); } });
 }

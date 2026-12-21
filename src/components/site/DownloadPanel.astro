@@ -15,18 +15,18 @@ const secondary = options.filter(option => !option.primary && option.href !== co
         <h2 id="download-title">Press play.<br /><em>Keep your privacy.</em></h2>
         <p class="download-lede">Make yourself at home. SoNara is free, open source, and built around your Android.</p>
         <div class="download-actions">
-          <a class="button button--primary download-primary" href={config.primaryDownloadUrl}>Browse releases</a>
-          <a class="download-source" href={config.repositoryUrl}>Read the source</a>
+         <a class="button button--primary download-primary" data-motion-hover="control" href={config.primaryDownloadUrl}>Browse releases</a>
+         <a class="download-source" data-motion-hover="control" href={config.repositoryUrl}>Read the source</a>
           <div class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         </div>
         <p class="download-note">{release ? 'Release files are listed on GitHub Releases. Android may ask you to allow installation from your browser.' : 'No published release yet. Release files appear on the GitHub releases page; no APK is bundled here.'}</p>
         <div class="download-meta"><span>{config.androidRequirement}</span><span>{config.license}</span><span>No account required</span></div>
       </div>
       {secondary.length > 0 && (
-        <div class="download-options">
+        <div class="download-options" data-motion-stagger>
           <p class="download-options__label">More ways to start</p>
           {secondary.map((option) => (
-            <a class="download-option" href={getDownloadHref(config, option)}>
+            <a class="download-option" data-motion-item data-motion-hover="row" href={getDownloadHref(config, option)}>
               <span class="download-option__meta">{option.meta}</span>
               <span class="download-option__title">{option.label}</span>
               <span class="download-option__desc">{option.description}</span>
@@ -63,8 +63,8 @@ const secondary = options.filter(option => !option.primary && option.href !== co
   .download-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-6); color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-small); }
   .download-options { display: grid; gap: var(--space-3); align-content: center; }
   .download-options__label { margin: 0 0 var(--space-1); color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-medium); }
-  .download-option { display: grid; gap: var(--space-1); padding: var(--space-5); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-medium); background: var(--sonara-ink-2); color: var(--sonara-text); text-decoration: none; transition: transform var(--duration-short) var(--ease-standard), border-color var(--duration-short); }
-  .download-option:hover { border-color: var(--sonara-accent); transform: translateY(-2px); }
+  .download-option { display: grid; gap: var(--space-1); padding: var(--space-5); border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-medium); background: var(--sonara-ink-2); color: var(--sonara-text); text-decoration: none; }
+  .download-option:hover { border-color: var(--sonara-accent); }
   .download-option__meta { color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-medium); }
   .download-option__title { font: var(--md-sys-typescale-title-medium); }
   .download-option__desc { color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-small); }

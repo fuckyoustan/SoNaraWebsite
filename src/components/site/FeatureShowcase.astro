@@ -13,7 +13,7 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
       <p>Pick a row to see the screen behind it.</p>
     </div>
     <div class="tracklist" data-feature-showcase>
-      <div class="tracklist__rows" role="tablist" aria-label="SoNara features">
+      <div class="tracklist__rows" role="tablist" aria-label="SoNara features" data-motion-stagger>
         {features.map((feature, index) => (
           <button
             type="button"
@@ -24,6 +24,8 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
             aria-selected={index === 0 ? 'true' : 'false'}
             aria-controls={`feature-panel-${feature.id}`}
             data-feature-tab={feature.id}
+            data-motion-item
+            data-motion-hover="control"
           >
             <span class="tracklist__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <span class="tracklist__title">{feature.title}</span>
@@ -44,7 +46,7 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
               <p class="eyebrow">{feature.eyebrow}</p>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
-              <a href="#download">Get SoNara</a>
+               <a href="#download" data-motion-hover="control">Get SoNara</a>
             </div>
             <div class="tracklist__art">
               <div class="tracklist__device">
@@ -105,7 +107,6 @@ const labels: Record<string, string> = { video: 'Video', music: 'Music', recomme
     background: transparent;
     color: var(--sonara-text-muted);
     text-align: left;
-    transition: background-color var(--duration-short) var(--ease-standard), color var(--duration-short) var(--ease-standard), border-color var(--duration-short) var(--ease-standard);
   }
 
   .tracklist__row:hover {

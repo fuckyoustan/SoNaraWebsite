@@ -13,19 +13,19 @@ const { entries, config } = Astro.props;
       <p>Read the latest commits, check published releases, or build SoNara from source.</p>
       <a class="button button--secondary" href={`${config.repositoryUrl}/commits/main/`}>Read recent commits</a>
     </Reveal>
-    <div class="release-list">
+    <div class="release-list" data-motion-stagger>
       {entries.length > 0 ? entries.map((entry) => (
-        <article class="release-card">
+        <article class="release-card" data-motion-item>
           <div class="release-meta"><span>{entry.version}</span><time datetime={entry.date}>{new Date(entry.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></div>
           <h3>Latest release</h3><p>{entry.summary}</p>
-          <a href={entry.href}>Read the release notes</a>
+          <a href={entry.href} data-motion-hover="control">Read the release notes</a>
         </article>
       )) : (
-        <article class="release-card">
+        <article class="release-card" data-motion-item>
           <span class="release-meta">Follow development</span>
           <h3>Looking for a build?</h3>
           <p>Check GitHub for published builds and release notes. Explore the source and follow the latest changes while you wait.</p>
-          <a href={config.releasesUrl}>Browse releases</a>
+          <a href={config.releasesUrl} data-motion-hover="control">Browse releases</a>
         </article>
       )}
     </div>
