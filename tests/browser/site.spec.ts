@@ -51,6 +51,7 @@ test('content and download remain visible without JavaScript', async ({ browser,
   await expect(page.getByRole('link', { name: 'Download SoNara' }).last()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'A private Android client for YouTube and YouTube Music.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /place to press play/ })).toBeVisible();
+  await expect(page.locator('[data-motion-toggle]')).toBeHidden();
   await context.close();
 });
 
@@ -59,6 +60,7 @@ test('reduced motion leaves reveals readable and removes animation', async ({ pa
   await page.goto('./');
   expect(await page.locator('[data-reveal]').evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).opacity === '1'))).toBe(true);
   expect(await page.locator('[data-product-stage]').evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
+  await expect(page.locator('[data-motion-toggle]')).toBeHidden();
 });
 
 test('metadata and local assets use the configured project URL', async ({ page }) => {

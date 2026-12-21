@@ -124,17 +124,22 @@ function sampleWordmark(width: number, height: number, stageTop: number, budget:
   return picks;
 }
 
-export function initHeroParticles(panel: HTMLElement): () => void {
+export function initHeroParticles(panel: HTMLElement, toggle?: HTMLButtonElement | null): () => void {
   const canvas = panel.querySelector<HTMLCanvasElement>('[data-hero-particles]');
   if (!canvas) return () => {};
   const setState = (state: string) => {
     canvas.dataset.particleState = state;
   };
+  const hideToggle = () => {
+    if (toggle) toggle.hidden = true;
+  };
   const context = canvas.getContext('2d');
   if (!context) {
     setState('unsupported');
+    hideToggle();
     return () => {};
   }
+  if (toggle) toggle.hidden = false;
 
   const palette = buildPalette();
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -147,9 +152,14 @@ export function initHeroParticles(panel: HTMLElement): () => void {
   let radius = 160;
   let raf = 0;
   let visible = true;
+  let userPaused = false;
   let lastBuiltWidth = 0;
   let lastBuiltHeight = 0;
   const pointer = { active: false, x: 0, y: 0 };
+  const syncToggle = () => {
+    if (!toggle) return;
+    toggle.textContent = userPaused ? 'Play motion' : 'Pause motion';
+  };
 
   const measure = () => {
     const rect = panel.getBoundingClientRect();
@@ -234,7 +244,7 @@ export function initHeroParticles(panel: HTMLElement): () => void {
     paint(0, true);
   };
 
-  const shouldRun = () => visible && !document.hidden && !reducedMotion;
+  const shouldRun = () => visible && !document.hidden && !reducedMotion && !userPaused;
 
   const tick = (time: number) => {
     paint(time, false);
@@ -254,6 +264,7 @@ export function initHeroParticles(panel: HTMLElement): () => void {
 
   const sync = () => {
     if (!particles.length) return;
+    syncToggle();
     if (reducedMotion) {
       stop();
       drawStill();
@@ -286,6 +297,7 @@ export function initHeroParticles(panel: HTMLElement): () => void {
     buildParticles();
     if (!particles.length) {
       setState('unsupported');
+      hideToggle();
       return;
     }
     sync();
@@ -319,6 +331,20 @@ export function initHeroParticles(panel: HTMLElement): () => void {
   panel.addEventListener('pointerup', onPointerEnd, { passive: true });
   panel.addEventListener('pointercancel', onPointerEnd, { passive: true });
   panel.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+  const onToggle = () => {
+    if (reducedMotion) return;
+    userPaused = !userPaused;
+    pointer.active = false;
+    if (userPaused) {
+      stop();
+      setState('paused');
+      syncToggle();
+    } else {
+      sync();
+    }
+  };
+  toggle?.addEventListener('click', onToggle);
 
   const intersection = new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
@@ -361,5 +387,6 @@ export function initHeroParticles(panel: HTMLElement): () => void {
     panel.removeEventListener('pointerup', onPointerEnd);
     panel.removeEventListener('pointercancel', onPointerEnd);
     panel.removeEventListener('pointerleave', onPointerLeave);
+    toggle?.removeEventListener('click', onToggle);
   };
 }

@@ -411,6 +411,26 @@ test('hero particles stay still under reduced motion', async ({ page }) => {
   await page.waitForTimeout(400);
   const second = await checksum();
   expect(second.hash).toBe(first.hash);
+  await expect(page.locator('[data-motion-toggle]')).toBeHidden();
+});
+
+test('visitors can pause and resume the hero particle motion', async ({ page }) => {
+  await page.goto('./');
+  const canvas = page.locator('.hero__panel canvas');
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 10000 });
+  const pause = page.getByRole('button', { name: 'Pause motion' });
+  await expect(pause).toBeVisible();
+  await pause.click();
+  await expect(canvas).toHaveAttribute('data-particle-state', 'paused');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  await expect(canvas).toHaveAttribute('data-particle-state', 'paused');
+  const play = page.getByRole('button', { name: 'Play motion' });
+  await play.click();
+  await expect(canvas).toHaveAttribute('data-particle-state', 'running', { timeout: 5000 });
+  await expect(page.getByRole('button', { name: 'Pause motion' })).toBeVisible();
 });
 
 test('particle layer does not block interactive elements', async ({ page }) => {
