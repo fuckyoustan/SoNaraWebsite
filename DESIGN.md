@@ -1,6 +1,6 @@
 # SoNara website direction
 
-Status: approved by the owner on 2026-12-20. This document replaces the earlier immersive MD3 direction. Scope: a from-scratch redesign of the public landing page.
+Status: approved by the owner on 2026-12-20 and amended on 2026-12-21. The twelve-section integration addendum at the end supersedes the page structure and motion details below while preserving the approved SoNara palette, typography, voice, and truthfulness constraints.
 
 The tagline is fixed by the owner and must appear verbatim: "Stay for the music. Watch what you love."
 
@@ -189,3 +189,25 @@ Everything approved on 2026-12-20: fixed tagline once, one dark theme, Sora, Mat
 - The brand mark supplied by the owner on 2026-12-21 appears beside the wordmark in the header and footer and in the browser icons. It is decorative (`alt=""`) because the adjacent text names the product.
 - The privacy detail column sits directly inside its panel with no inner card or second border. The panel is the only framed surface in that section.
 - Validation and the full Antislop Delivery Gate are recorded in `docs/bit-chord-layout-particles-validation.md`.
+
+---
+
+## 2026-12-21: Twelve-section SoNara landing page
+
+Approved by the owner on 2026-12-21. This integration replaces the previous eight-section page composition and its hero particle loop. It keeps the ink-and-amber palette, Sora, fixed tagline, real product facts, reduced-motion support, and root/subpath hosting.
+
+### Page structure
+
+The twelve supplied section folders render in order as one page: responsive navigation; SoNara hero; feature carousel; privacy story; release/source paths; feature detail tabs; on-device privacy principles; video/music/library story; feature map; screenshot gallery; download close; footer. Section anchors target the single hero, feature, privacy, screenshot, and download destinations. Each section uses its own `.section-NN-root` wrapper and scoped stylesheet.
+
+The imported compositions are adapted to SoNara copy, existing app screenshots, and actual repository/release/license links. Fathom branding, claims, customer logos, ratings, remote artwork, team claims, and unsupported metrics are removed. No substitute assets or product claims are invented.
+
+### Rendering and motion
+
+Astro statically renders the page and React hydrates section interactions. The first two sections hydrate on load; the rest hydrate near the viewport. Their content and first useful state exist in server-rendered HTML. JavaScript-only controls stay hidden until enhancement is available, leaving navigation, copy, links, and native horizontal scrolling usable without JavaScript.
+
+Framer Motion's DOM API owns the imported page's section entrances, semantic stagger, hover/press feedback, feature selection, and carousel movement. CSS provides resting layout and color states. `prefers-reduced-motion: reduce` skips or immediately settles those movements. No GSAP or Lenis dependency remains.
+
+### Source and visual validation
+
+Only each archive's `src/section/` files were copied into `src/sections/section-01` through `section-12`. The original capture and preview images were not present in the supplied ZIPs or workspace, so an exact comparison against those captures was not possible. Existing genuine SoNara screenshots are used in the page; no screenshot comparison is claimed.

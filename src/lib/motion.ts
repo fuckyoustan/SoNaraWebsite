@@ -26,6 +26,18 @@ export function initMotion(root: ParentNode = document): () => void {
   const listeners: Array<() => void> = [];
   let disposed = false;
 
+  const afterHydration = (element: HTMLElement, setup: () => void) => {
+    if (disposed) return;
+    const island = element.closest('astro-island[ssr]');
+    if (!island) {
+      setup();
+      return;
+    }
+    const onHydrate = () => { if (!disposed) setup(); };
+    island.addEventListener('astro:hydrate', onHydrate, { once: true });
+    listeners.push(() => island.removeEventListener('astro:hydrate', onHydrate));
+  };
+
   const run = (element: HTMLElement, values: Parameters<typeof animate>[1], options: Parameters<typeof animate>[2] = {}) => {
     if (disposed || media.matches) return;
     const control = animate(element, values, options);
@@ -44,62 +56,66 @@ export function initMotion(root: ParentNode = document): () => void {
   root.querySelectorAll<HTMLElement>('[data-motion-stagger]').forEach((group) => {
     const items = [...group.querySelectorAll<HTMLElement>('[data-motion-item]')];
     if (!items.length) return;
-    observers.push(inView(group, () => {
-      items.forEach((item, index) => reveal(item, Math.min(index * 0.06, 0.35)));
-    }, { amount: 0.08 }));
+    afterHydration(group, () => {
+      observers.push(inView(group, () => {
+        items.forEach((item, index) => reveal(item, Math.min(index * 0.06, 0.35)));
+      }, { amount: 0.08 }));
+    });
   });
 
   root.querySelectorAll<HTMLElement>('[data-motion-hover]').forEach((element) => {
     const kind = element.dataset.motionHover as HoverKind | undefined;
     if (kind !== 'control' && kind !== 'row' && kind !== 'image') return;
 
-    let hovered = false;
-    let focused = false;
-    let pressed = false;
-    let current: MotionControl | null = null;
-    const update = () => {
-      current?.stop();
-      current = null;
-      if (media.matches || element.matches(':disabled')) return;
-      const state: HoverState = pressed ? 'press' : hovered || focused ? 'hover' : 'rest';
-      current = animate(element, hoverValues(kind, state), {
-        duration: state === 'press' ? 0.12 : 0.18,
-        ease: standardEase,
-      });
-      controls.add(current);
-      const active = current;
-      void active.then(() => controls.delete(active), () => controls.delete(active));
-    };
-    const onPointerEnter = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      hovered = true;
-      update();
-    };
-    const onPointerLeave = () => { hovered = false; pressed = false; update(); };
-    const onFocus = () => { focused = true; update(); };
-    const onBlur = () => { focused = false; pressed = false; update(); };
-    const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0 || element.matches(':disabled')) return;
-      pressed = true;
-      update();
-    };
-    const onPointerEnd = () => { if (pressed) { pressed = false; update(); } };
+    afterHydration(element, () => {
+      let hovered = false;
+      let focused = false;
+      let pressed = false;
+      let current: MotionControl | null = null;
+      const update = () => {
+        current?.stop();
+        current = null;
+        if (media.matches || element.matches(':disabled')) return;
+        const state: HoverState = pressed ? 'press' : hovered || focused ? 'hover' : 'rest';
+        current = animate(element, hoverValues(kind, state), {
+          duration: state === 'press' ? 0.12 : 0.18,
+          ease: standardEase,
+        });
+        controls.add(current);
+        const active = current;
+        void active.then(() => controls.delete(active), () => controls.delete(active));
+      };
+      const onPointerEnter = (event: PointerEvent) => {
+        if (event.pointerType === 'touch') return;
+        hovered = true;
+        update();
+      };
+      const onPointerLeave = () => { hovered = false; pressed = false; update(); };
+      const onFocus = () => { focused = true; update(); };
+      const onBlur = () => { focused = false; pressed = false; update(); };
+      const onPointerDown = (event: PointerEvent) => {
+        if (event.button !== 0 || element.matches(':disabled')) return;
+        pressed = true;
+        update();
+      };
+      const onPointerEnd = () => { if (pressed) { pressed = false; update(); } };
 
-    element.addEventListener('pointerenter', onPointerEnter);
-    element.addEventListener('pointerleave', onPointerLeave);
-    element.addEventListener('focus', onFocus);
-    element.addEventListener('blur', onBlur);
-    element.addEventListener('pointerdown', onPointerDown);
-    element.addEventListener('pointerup', onPointerEnd);
-    element.addEventListener('pointercancel', onPointerEnd);
-    listeners.push(() => {
-      element.removeEventListener('pointerenter', onPointerEnter);
-      element.removeEventListener('pointerleave', onPointerLeave);
-      element.removeEventListener('focus', onFocus);
-      element.removeEventListener('blur', onBlur);
-      element.removeEventListener('pointerdown', onPointerDown);
-      element.removeEventListener('pointerup', onPointerEnd);
-      element.removeEventListener('pointercancel', onPointerEnd);
+      element.addEventListener('pointerenter', onPointerEnter);
+      element.addEventListener('pointerleave', onPointerLeave);
+      element.addEventListener('focus', onFocus);
+      element.addEventListener('blur', onBlur);
+      element.addEventListener('pointerdown', onPointerDown);
+      element.addEventListener('pointerup', onPointerEnd);
+      element.addEventListener('pointercancel', onPointerEnd);
+      listeners.push(() => {
+        element.removeEventListener('pointerenter', onPointerEnter);
+        element.removeEventListener('pointerleave', onPointerLeave);
+        element.removeEventListener('focus', onFocus);
+        element.removeEventListener('blur', onBlur);
+        element.removeEventListener('pointerdown', onPointerDown);
+        element.removeEventListener('pointerup', onPointerEnd);
+        element.removeEventListener('pointercancel', onPointerEnd);
+      });
     });
   });
 

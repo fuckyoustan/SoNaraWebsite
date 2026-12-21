@@ -1,0 +1,64 @@
+@scope (.section-10-root) {
+  .screen-gallery {
+    padding: clamp(4rem, 8vw, 7rem) max(1rem, calc((100vw - 76rem) / 2));
+    overflow: hidden;
+    background: var(--sonara-ink-0);
+    color: var(--sonara-text);
+  }
+
+  .screen-gallery-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 0 auto 2rem;
+    max-width: 76rem;
+  }
+
+  .screen-gallery-heading h2 {
+    margin: .6rem 0;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -.045em;
+  }
+
+  .screen-gallery-heading p:not(.eyebrow) { color: var(--sonara-text-muted); }
+
+  .screen-gallery-controls { display: flex; align-items: center; gap: .7rem; white-space: nowrap; }
+  .screen-gallery-controls button {
+    min-height: 2.75rem;
+    padding: .55rem .85rem;
+    border: 1px solid var(--sonara-line);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--sonara-ink-2);
+    color: var(--sonara-text);
+    font: inherit;
+  }
+  .screen-gallery-controls button:disabled { opacity: .45; cursor: not-allowed; }
+  .screen-gallery-controls span { min-width: 3.5rem; color: var(--sonara-text-muted); text-align: center; font-variant-numeric: tabular-nums; }
+
+  .screen-gallery-track {
+    display: flex;
+    gap: 1.25rem;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: .75rem .15rem 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--sonara-line) var(--sonara-ink-1);
+    touch-action: pan-y;
+  }
+
+  .screen-card { flex: 0 0 clamp(14rem, 24vw, 20rem); min-width: 0; margin: 0; scroll-snap-align: start; }
+  .screen-card-image { display: block; overflow: hidden; border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-large); background: var(--sonara-ink-1); transform-origin: center; }
+  .screen-card-image img { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1154; object-fit: contain; }
+  .screen-card figcaption { display: flex; gap: .75rem; align-items: center; padding: .85rem .15rem; color: var(--sonara-text); font-weight: 600; }
+  .screen-card figcaption span { color: var(--sonara-accent); font-size: .78rem; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 46rem) {
+    .screen-gallery-heading { align-items: start; flex-direction: column; gap: .5rem; }
+    .screen-gallery-controls { align-self: stretch; justify-content: space-between; }
+    .screen-card { flex-basis: min(72vw, 20rem); }
+  }
+}

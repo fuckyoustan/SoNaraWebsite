@@ -1,15 +1,7 @@
 ---
-import { siteData, validateSiteData, selectHeroScreenshots } from '../data/site';
+import { siteData, validateSiteData } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/site/Header.astro';
-import Footer from '../components/site/Footer.astro';
-import Hero from '../components/site/Hero.astro';
-import WhatIs from '../components/site/WhatIs.astro';
-import FeatureShowcase from '../components/site/FeatureShowcase.astro';
-import PrivacySection from '../components/site/PrivacySection.astro';
-import ScreenshotGallery from '../components/site/ScreenshotGallery.astro';
-import DownloadPanel from '../components/site/DownloadPanel.astro';
-import ChangelogPreview from '../components/site/ChangelogPreview.astro';
+import ImportedSections from '../components/site/ImportedSections.astro';
 import { getLatestRelease } from '../lib/github';
 
 const release = await getLatestRelease();
@@ -28,15 +20,12 @@ if (validationErrors.length > 0) {
   description={siteData.config.description || ''}
   config={config}
 >
-  <Header config={config} />
-  <main id="main-content">
-    <Hero config={config} screenshots={selectHeroScreenshots(siteData.screenshots)} />
-    <WhatIs />
-    <FeatureShowcase features={siteData.features} />
-    <ScreenshotGallery screenshots={siteData.screenshots} />
-    <PrivacySection config={config} />
-    <DownloadPanel config={config} options={siteData.downloadOptions} release={release} />
-    <ChangelogPreview config={config} entries={changelog} />
-  </main>
-  <Footer config={siteData.config} />
+  <ImportedSections
+    config={config}
+    features={siteData.features}
+    screenshots={siteData.screenshots}
+    downloadOptions={siteData.downloadOptions}
+    release={release}
+    changelog={changelog}
+  />
 </BaseLayout>

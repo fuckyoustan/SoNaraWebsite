@@ -1,0 +1,17 @@
+@scope (.section-08-root) {
+  :scope { display: block; color: var(--sonara-text); background: var(--sonara-ink-1); font-family: var(--font-sans); }
+  .media-story { width: min(calc(100% - 3rem), var(--content-width)); margin-inline: auto; padding-block: clamp(5rem, 10vw, 9rem); }
+  .media-story-heading { max-width: 55rem; }
+  .eyebrow { margin: 0 0 var(--space-4); color: var(--sonara-accent); font: var(--md-sys-typescale-label-large); letter-spacing: .08em; text-transform: uppercase; }
+  h2 { max-width: 16ch; margin: 0; font: 700 clamp(2.2rem, 4.5vw, 4rem)/1.05 var(--font-display); letter-spacing: -.045em; }
+  .media-story-heading > p:last-child { max-width: 39rem; margin: var(--space-5) 0 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); }
+  .media-story-list { margin-top: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--sonara-line); }
+  .media-story-item { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-6); padding-block: var(--space-8); border-bottom: 1px solid var(--sonara-line); }
+  .story-number { padding-top: .3rem; color: var(--sonara-accent); font: var(--md-sys-typescale-label-large); letter-spacing: .1em; }
+  .story-copy { max-width: 54rem; }
+  .story-eyebrow { margin: 0 0 var(--space-3); color: var(--sonara-text-muted); font: var(--md-sys-typescale-label-medium); text-transform: uppercase; letter-spacing: .06em; }
+  h3 { margin: 0; font: 650 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--font-display); }
+  .story-copy > p:last-child { max-width: 42rem; margin: var(--space-3) 0 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); }
+  .story-download { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 3rem; margin-top: var(--space-6); color: var(--sonara-accent); font: var(--md-sys-typescale-label-large); text-decoration: none; }
+  @media (max-width: 42rem) { .media-story { width: calc(100% - 2rem); padding-block: var(--space-16); } .media-story-item { grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-6); } }
+}

@@ -1,0 +1,38 @@
+@scope (.section-11-root) {
+  .download-invitation {
+    position: relative;
+    display: grid;
+    min-height: 30rem;
+    place-items: center;
+    padding: clamp(4rem, 10vw, 8rem) 1.25rem;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 100%, var(--sonara-accent-wash), transparent 62%), var(--sonara-ink-1);
+    color: var(--sonara-text);
+    text-align: center;
+  }
+
+  .download-invitation-content { width: min(100%, 51rem); }
+  .download-invitation h2 {
+    margin: .8rem 0 1.2rem;
+    font-size: clamp(2.5rem, 7vw, 5.4rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+  }
+  .download-invitation h2 em { color: var(--sonara-accent); font-style: normal; }
+  .download-invitation-content > p:not(.eyebrow) { max-width: 37rem; margin: 0 auto; color: var(--sonara-text-muted); font-size: clamp(1rem, 1.8vw, 1.2rem); }
+  .download-invitation-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+  .download-primary {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: .8rem 1.35rem;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--sonara-accent);
+    color: var(--sonara-accent-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .download-source { min-height: 3rem; display: inline-flex; align-items: center; color: var(--sonara-text); text-underline-offset: .25em; }
+  .download-primary:focus-visible, .download-source:focus-visible { outline: 3px solid var(--sonara-accent); outline-offset: 4px; }
+}

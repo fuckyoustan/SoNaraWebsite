@@ -1,0 +1,65 @@
+---
+import type { ChangelogEntry, DownloadOption, Feature, Screenshot, SiteConfig } from '../../data/site';
+import { withBase } from '../../lib/paths';
+import '../../sections/section-01/style.css';
+import '../../sections/section-02/style.css';
+import '../../sections/section-03/style.css';
+import '../../sections/section-04/style.css';
+import '../../sections/section-05/style.css';
+import '../../sections/section-06/style.css';
+import '../../sections/section-07/style.css';
+import '../../sections/section-08/style.css';
+import '../../sections/section-09/style.css';
+import '../../sections/section-10/style.css';
+import '../../sections/section-11/style.css';
+import '../../sections/section-12/style.css';
+import Section01 from '../../sections/section-01/App.jsx';
+import Section02 from '../../sections/section-02/App.jsx';
+import Section03 from '../../sections/section-03/App.jsx';
+import Section04 from '../../sections/section-04/App.jsx';
+import Section05 from '../../sections/section-05/App.jsx';
+import Section06 from '../../sections/section-06/App.jsx';
+import Section07 from '../../sections/section-07/App.jsx';
+import Section08 from '../../sections/section-08/App.jsx';
+import Section09 from '../../sections/section-09/App.jsx';
+import Section10 from '../../sections/section-10/App.jsx';
+import Section11 from '../../sections/section-11/App.jsx';
+import Section12 from '../../sections/section-12/App.jsx';
+
+interface Props {
+  config: SiteConfig;
+  features: Feature[];
+  screenshots: Screenshot[];
+  downloadOptions: DownloadOption[];
+  release: ChangelogEntry | null;
+  changelog: ChangelogEntry[];
+}
+
+const { config, features, screenshots, downloadOptions, release, changelog } = Astro.props;
+const sectionScreenshots = screenshots.map((screenshot) => ({ ...screenshot, src: withBase(screenshot.src) }));
+const sectionFeatures = features.map((feature) => ({ ...feature, screenshot: withBase(feature.screenshot) }));
+const sectionProps = {
+  config,
+  features: sectionFeatures,
+  screenshots: sectionScreenshots,
+  downloadOptions,
+  release,
+  changelog,
+  logoSrc: withBase('/logo.png'),
+};
+---
+
+<main id="main-content" class="imported-page">
+  <div class="section-01-root" data-motion-reveal><Section01 {...sectionProps} client:load /></div>
+  <div class="section-02-root" data-motion-reveal><Section02 {...sectionProps} client:load /></div>
+  <div class="section-03-root" data-motion-reveal><Section03 {...sectionProps} client:visible /></div>
+  <div class="section-04-root" data-motion-reveal><Section04 {...sectionProps} client:visible /></div>
+  <div class="section-05-root" data-motion-reveal><Section05 {...sectionProps} client:visible /></div>
+  <div class="section-06-root" data-motion-reveal><Section06 {...sectionProps} client:visible /></div>
+  <div class="section-07-root" data-motion-reveal><Section07 {...sectionProps} client:visible /></div>
+  <div class="section-08-root" data-motion-reveal><Section08 {...sectionProps} client:visible /></div>
+  <div class="section-09-root" data-motion-reveal><Section09 {...sectionProps} client:visible /></div>
+  <div class="section-10-root" data-motion-reveal><Section10 {...sectionProps} client:visible /></div>
+  <div class="section-11-root" data-motion-reveal><Section11 {...sectionProps} client:visible /></div>
+  <div class="section-12-root" data-motion-reveal><Section12 {...sectionProps} client:visible /></div>
+</main>

@@ -38,7 +38,11 @@ export function initializeCarousel({ track, items, previous = null, next = null,
     tween = null;
   };
   const settleTween = (left: number) => {
-    const settle = animate(track, { scrollLeft: [track.scrollLeft, left] }, { duration: 0 });
+    stopTween();
+    const settle = animate(track.scrollLeft, left, {
+      duration: 0,
+      onUpdate: (value) => { track.scrollLeft = value; },
+    });
     tween = settle;
     void settle.then(() => { if (tween === settle) tween = null; });
   };
@@ -48,7 +52,11 @@ export function initializeCarousel({ track, items, previous = null, next = null,
     const left = clamp(Math.round(offset), 0, maxScroll());
     stopTween();
     if (motion.matches) { track.scrollLeft = left; return; }
-    const glide = animate(track, { scrollLeft: [track.scrollLeft, left] }, { duration: 0.3, ease: [0.2, 0, 0, 1] });
+    const glide = animate(track.scrollLeft, left, {
+      duration: 0.3,
+      ease: [0.2, 0, 0, 1],
+      onUpdate: (value) => { track.scrollLeft = value; },
+    });
     tween = glide;
     void glide.then(() => { if (tween === glide) tween = null; });
   };

@@ -10,7 +10,6 @@ a[href], button, summary, select { -webkit-tap-highlight-color: transparent; }
 a[href] { min-height: 3rem; }
 button, select { color: inherit; font: inherit; }
 button:disabled, select:disabled { cursor: not-allowed; opacity: .45; }
-button:active:not(:disabled), .button:active { transform: scale(.97); }
 a:hover { text-decoration-thickness: 2px; }
 a:active, summary:active { opacity: .75; }
 select:hover { border-color: var(--color-primary); }

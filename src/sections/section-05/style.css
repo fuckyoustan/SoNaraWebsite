@@ -1,0 +1,18 @@
+@scope (.section-05-root) {
+  :scope { display: block; color: var(--sonara-text); background: var(--sonara-ink-0); font-family: var(--font-sans); }
+  .release-paths { display: grid; grid-template-columns: minmax(0, .9fr) minmax(20rem, 1.1fr); align-items: center; gap: clamp(2rem, 8vw, 8rem); width: min(calc(100% - 3rem), var(--content-width)); margin-inline: auto; padding-block: clamp(5rem, 10vw, 9rem); }
+  .eyebrow { margin: 0 0 var(--space-4); color: var(--sonara-accent); font: var(--md-sys-typescale-label-large); letter-spacing: .08em; text-transform: uppercase; }
+  h2 { max-width: 12ch; margin: 0; font: 700 clamp(2.2rem, 4.5vw, 4rem)/1.05 var(--font-display); letter-spacing: -.045em; }
+  .release-intro > p:last-child { max-width: 32rem; margin: var(--space-5) 0 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); }
+  .release-card { overflow: hidden; border: 1px solid var(--sonara-line); border-radius: var(--md-sys-shape-corner-extra-large); background: var(--sonara-ink-1); }
+  :scope .release-tabs.js-only { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--space-2); padding: var(--space-3); border-bottom: 1px solid var(--sonara-line); }
+  .release-tabs button { min-height: 3rem; padding: var(--space-3); border: 0; border-radius: var(--md-sys-shape-corner-small); color: var(--sonara-text-muted); background: transparent; font: var(--md-sys-typescale-label-large); }
+  .release-tabs button[aria-selected="true"] { color: var(--sonara-accent-ink); background: var(--sonara-accent); }
+  .release-panel { min-height: 18rem; padding: clamp(1.5rem, 4vw, 3rem); }
+  .release-meta { margin: 0 0 var(--space-5); color: var(--sonara-accent); font: var(--md-sys-typescale-label-medium); letter-spacing: .06em; text-transform: uppercase; }
+  h3 { margin: 0; font: 650 clamp(1.5rem, 2.7vw, 2.25rem)/1.15 var(--font-display); }
+  .release-panel > p:not(.release-meta) { max-width: 34rem; margin: var(--space-4) 0 0; color: var(--sonara-text-muted); font: var(--md-sys-typescale-body-large); }
+  .release-action { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 3rem; margin-top: var(--space-6); color: var(--sonara-accent); font: var(--md-sys-typescale-label-large); text-decoration: none; }
+  .release-action span { font-size: 1.2em; }
+  @media (max-width: 52rem) { .release-paths { grid-template-columns: 1fr; gap: var(--space-8); width: calc(100% - 2rem); padding-block: var(--space-16); } .release-panel { min-height: 16rem; } }
+}
