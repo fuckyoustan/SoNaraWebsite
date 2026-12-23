@@ -2,8 +2,8 @@
   .sonara-footer { padding: 3rem max(1rem, calc((100vw - 76rem) / 2)) 1.5rem; background: var(--sonara-ink-0); color: var(--sonara-text); }
   .sonara-footer-main { display: grid; grid-template-columns: minmax(10rem, 1fr) 1fr 1.2fr; gap: 2.5rem; max-width: 76rem; margin: 0 auto; padding-bottom: 2.5rem; }
   .footer-brand { display: inline-flex; width: fit-content; height: fit-content; align-items: center; gap: .1rem; color: var(--sonara-text); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
-  .footer-brand .footer-brand__mark { width: 2.75rem; height: 2.75rem; object-fit: contain; margin-right: .18rem; }
-  .footer-brand .footer-brand__word { letter-spacing: -.02em; }
+  .footer-brand .footer-brand__mark { width: 2.75rem; height: 2.75rem; object-fit: contain; margin-right: -.45rem; flex-shrink: 0; }
+  .footer-brand .footer-brand__word { letter-spacing: -.02em; margin-left: .1rem; }
   .footer-nav, .footer-project-links { display: grid; align-content: start; justify-items: start; gap: .65rem; }
   .footer-nav a, .footer-project-links a { min-height: 2.75rem; display: inline-flex; align-items: center; color: var(--sonara-text-muted); text-underline-offset: .22em; }
   .footer-nav a:hover, .footer-project-links a:hover { color: var(--sonara-accent); }
