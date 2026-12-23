@@ -10,9 +10,10 @@
   .sonara-header {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-6);
+    gap: var(--space-3) var(--space-6);
     width: min(calc(100% - 3rem), var(--content-width));
     min-height: 5.25rem;
     margin-inline: auto;
@@ -33,11 +34,13 @@
     width: 2.2rem;
     height: 2.2rem;
     object-fit: contain;
-    margin-right: .18rem;
+    margin-right: -.45rem;
+    flex-shrink: 0;
   }
 
   .brand .brand__word {
     letter-spacing: -.02em;
+    margin-left: .1rem;
   }
 
   .brand .brand__full-name {

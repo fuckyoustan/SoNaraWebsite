@@ -1,156 +1,84 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-
-test('obsolete screenshot events cannot change the selected image state', async ({ page }) => {
-  let releaseImage!: () => void;
-  const pendingImage = new Promise<void>((resolve) => { releaseImage = resolve; });
-  await page.route('**/video-player.webp?viewer-loading', async (route) => {
-    await pendingImage;
-    await route.continue();
-  });
-  await page.goto('./');
-  await page.getByRole('link', { name: 'Enlarge Home feed' }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.locator('img')).toBeVisible();
-  await page.evaluate(() => {
-    const oldImage = document.querySelector('[data-viewer-image]')!;
-    (window as Window & { dispatchOldScreenshotEvent?: (type: string) => void }).dispatchOldScreenshotEvent = (type) => oldImage.dispatchEvent(new Event(type));
-    const nextLink = document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]')[1];
-    nextLink.href += '?viewer-loading';
-  });
-  try {
-    const requested = page.waitForRequest('**/video-player.webp?viewer-loading');
-    await dialog.getByRole('button', { name: 'Next screenshot', exact: true }).click();
-    await requested;
-    for (const event of ['load', 'error']) {
-      await page.evaluate((type) => (window as Window & { dispatchOldScreenshotEvent?: (type: string) => void }).dispatchOldScreenshotEvent?.(type), event);
-      await expect(dialog.locator('img')).toHaveAttribute('src', /video-player.webp\?viewer-loading$/);
-      await expect(dialog.locator('img')).not.toHaveAttribute('hidden');
-      await expect(dialog.getByRole('status')).toHaveText('Loading screenshot...');
-      await expect(dialog.getByRole('status')).toBeVisible();
-    }
-  } finally { releaseImage(); }
-  await expect.poll(() => dialog.locator('img').evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(dialog.getByRole('status')).toBeHidden();
-});
+import { trackHydration, waitForIsland } from './helpers';
 
 test('mobile menu accessible name starts with its visible label', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  const menu = page.locator('[data-mobile-menu-open]');
-  await expect(menu).toHaveAccessibleName(/^Menu\b.*open/i);
+  const menu = page.locator('.menu-trigger');
+  await expect(menu).toHaveAccessibleName(/^Open navigation/);
   await menu.click();
-  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
+  await expect(page.locator('#sonara-navigation-links')).toBeVisible();
+  await expect(menu).toHaveAccessibleName(/^Close navigation/);
 });
 
-test('screenshot dialog opens, changes images with arrow keys, and restores focus', async ({ page }) => {
+test('feature carousel supports arrow keys, Home and End', async ({ page }) => {
+  await trackHydration(page);
   await page.goto('./');
-  const shot = page.getByRole('link', { name: 'Enlarge Home feed' });
-  await shot.click();
-  const dialog = page.getByRole('dialog', { name: 'App screenshots' });
-  await expect(dialog).toBeVisible();
-  const first = await dialog.locator('img').getAttribute('src');
+  await page.locator('#features').scrollIntoViewIfNeeded();
+  await waitForIsland(page, '.carousel-frame');
+  const frame = page.locator('.carousel-frame');
+  await frame.focus();
+  await page.keyboard.press('End');
+  await expect(page.locator('.feature-slide[aria-hidden="false"]')).toContainText('Set the mood. Make it yours.');
+  await page.keyboard.press('Home');
+  await expect(page.locator('.feature-slide[aria-hidden="false"]')).toContainText('A calmer way to watch.');
   await page.keyboard.press('ArrowRight');
-  await expect(dialog.locator('img')).not.toHaveAttribute('src', first!);
-  await expect(dialog.locator('[data-viewer-count]')).toHaveText('2 / 6');
-  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-  expect(result.violations).toEqual([]);
-  await page.keyboard.press('Escape');
-  await expect(dialog).not.toBeVisible();
-  await expect(shot).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.feature-slide[aria-hidden="false"]')).toContainText('Recommendations that stay local.');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.feature-slide[aria-hidden="false"]')).toContainText('Your music, in motion.');
+  await expect(page.locator('.carousel-pagination button[aria-current="true"]')).toHaveCount(1);
 });
 
-test('gallery next and previous controls move the screenshot strip', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('detail tabs show the matching panel and support keyboard selection', async ({ page }) => {
+  await trackHydration(page);
   await page.goto('./');
-  const gallery = page.locator('[data-gallery-track]');
-  await page.getByRole('button', { name: 'Next screenshots', exact: true }).click();
-  await expect.poll(() => gallery.evaluate((node) => node.scrollLeft)).toBeGreaterThan(10);
-  await page.getByRole('button', { name: 'Previous screenshots', exact: true }).click();
-  await expect.poll(() => gallery.evaluate((node) => node.scrollLeft)).toBeLessThan(2);
-});
-
-test('all feature choices show the matching panel and support Home and End', async ({ page }) => {
-  await page.goto('./');
-  const tabs = page.getByRole('tab');
+  await page.locator('.feature-tabs').scrollIntoViewIfNeeded();
+  await waitForIsland(page, '.feature-tabs');
+  const tabs = page.locator('.feature-tabs [role="tab"]');
+  await expect(tabs).toHaveCount(3);
   for (const tab of await tabs.all()) {
     await tab.click();
-    const panel = page.locator(`#${await tab.getAttribute('aria-controls')}`);
-    await expect(panel).toBeVisible();
+    const label = await tab.innerText();
+    await expect(page.locator('#feature-detail-panel')).toContainText(label.split('\n').pop()!.trim());
     await expect(tab).toHaveAttribute('aria-selected', 'true');
   }
-  await page.keyboard.press('Home');
-  await expect(tabs.first()).toBeFocused();
+  await tabs.first().click();
+  await page.keyboard.press('ArrowDown');
+  await expect(tabs.nth(1)).toBeFocused();
   await page.keyboard.press('End');
   await expect(tabs.last()).toBeFocused();
 });
 
-test('reduced motion changes real panels immediately without pointer effects', async ({ page }) => {
+test('release paths tabs switch between app and source options', async ({ page }) => {
+  await trackHydration(page);
   await page.goto('./');
-  const stage = page.locator('[data-product-stage]');
-  await stage.scrollIntoViewIfNeeded();
-  const bounds = await stage.boundingBox();
+  await page.locator('#release-paths').scrollIntoViewIfNeeded();
+  await waitForIsland(page, '.release-tabs');
+  const tabs = page.locator('#release-paths [role="tab"]');
+  await expect(tabs).toHaveCount(2);
+  await expect(page.locator('#release-panel')).toContainText('Browse Android releases');
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#release-panel')).toContainText('Read the source');
+  await expect(page.locator('#release-panel .release-action')).toHaveAttribute('href', 'https://github.com/fuckyoustan/SoNara');
+});
+
+test('reduced motion changes real panels immediately without pointer effects', async ({ page }) => {
+  await trackHydration(page);
+  await page.goto('./');
+  const section = page.locator('#release-paths');
+  await section.scrollIntoViewIfNeeded();
+  await waitForIsland(page, '.release-tabs');
+  const bounds = await section.boundingBox();
   await page.mouse.move(bounds!.x + bounds!.width * .8, bounds!.y + 10);
   await expect(page.locator('[data-tilt]')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.locator('[data-feature-tab="video"]').click();
-  await expect(page.locator('[data-feature-panel="video"]')).toBeVisible();
-  await expect(page.getByRole('tabpanel')).toHaveCount(1);
-  expect(await page.locator('#features').evaluate(node => node.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
-  expect(await stage.evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
-});
-
-test('dialog buttons navigate in both directions and show a recoverable image error', async ({ page }) => {
-  await page.route('**/screenshots/home.webp', (route) => route.abort());
-  await page.goto('./');
-  await page.getByRole('link', { name: 'Enlarge Home feed' }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.getByRole('status')).toContainText('could not load');
-  await dialog.getByRole('button', { name: 'Next screenshot', exact: true }).click();
-  await expect(dialog.locator('img')).toBeVisible();
-  await expect(dialog.locator('[data-viewer-count]')).toHaveText('2 / 6');
-  await dialog.getByRole('button', { name: 'Previous screenshot', exact: true }).click();
-  await expect(dialog.locator('[data-viewer-count]')).toHaveText('1 / 6');
-  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
-  await expect(dialog).not.toBeVisible();
-});
-
-test('mobile menu supports Escape and every visible control has a touch target', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 844 });
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Menu: open navigation' }).click();
-  await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Menu: open navigation' })).toBeFocused();
-  const tooSmall = await page.locator('a[href], button, select, summary').evaluateAll((nodes) => nodes.filter((node) => {
-    const bounds = node.getBoundingClientRect();
-    return node.checkVisibility({ visibilityProperty: true }) && bounds.width > 0 && bounds.height > 0 && (bounds.height < 43.5 || bounds.width < 43.5);
-  }).map((node) => ({ text: node.textContent, height: node.getBoundingClientRect().height, width: node.getBoundingClientRect().width })));
-  expect(tooSmall).toEqual([]);
-});
-
-test('every gallery image opens its corresponding full view', async ({ page }) => {
-  await page.goto('./');
-  const shots = page.locator('[data-gallery-item]');
-  for (const shot of await shots.all()) {
-    const source = await shot.getAttribute('href');
-    await shot.click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog.locator('img')).toHaveAttribute('src', new URL(source!, page.url()).href);
-    await expect(dialog.locator('img')).toBeVisible();
-    await dialog.getByRole('button', { name: 'Close', exact: true }).click();
-  }
-});
-
-test('gallery controls indicate when there are no more screenshots in a direction', async ({ page }) => {
-  await page.goto('./');
-  const previous = page.getByRole('button', { name: 'Previous screenshots', exact: true });
-  const next = page.getByRole('button', { name: 'Next screenshots', exact: true });
-  await expect(previous).toBeDisabled();
-  await expect(next).toBeEnabled();
-  await page.locator('[data-gallery-track]').evaluate((node) => { node.scrollLeft = node.scrollWidth; });
-  await expect(next).toBeDisabled();
-  await expect(previous).toBeEnabled();
+  await page.locator('#release-paths [role="tab"]').nth(1).click();
+  await expect(page.locator('#release-panel')).toContainText('Read the source');
+  await expect(page.locator('#release-paths [role="tabpanel"]')).toHaveCount(1);
+  expect(await page.locator('#release-paths').evaluate(node => node.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
 });
 
 test('navigation and download links activate their declared destinations', async ({ page }) => {
@@ -158,26 +86,25 @@ test('navigation and download links activate their declared destinations', async
   await page.evaluate(() => {
     document.addEventListener('click', (event) => {
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
-      if (!link || link.hasAttribute('data-gallery-item')) return;
+      if (!link) return;
       event.preventDefault();
       document.documentElement.dataset.activatedHref = link.href;
     });
   });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    const links = await page.locator('a[href]:visible:not(dialog a):not([data-gallery-item]):not(.skip-link)').elementHandles();
-    for (const link of links) {
+    const links = page.locator('a[href]:not(.skip-link)');
+    const count = await links.count();
+    for (let i = 0; i < count; i++) {
+      const link = links.nth(i);
+      if (!(await link.isVisible())) {
+        await page.locator('.menu-trigger').click();
+        await expect(page.locator('#sonara-navigation-links')).toBeVisible();
+      }
+      await link.scrollIntoViewIfNeeded();
       const href = await link.evaluate((node) => (node as HTMLAnchorElement).href);
       await link.click();
       await expect(page.locator('html')).toHaveAttribute('data-activated-href', href);
-    }
-    if (width === 390) {
-      for (const link of await page.locator('[data-navigation-dialog] a').all()) {
-        await page.locator('[data-mobile-menu-open]').click();
-        const href = await link.evaluate(node => (node as HTMLAnchorElement).href);
-        await link.click();
-        await expect(page.locator('html')).toHaveAttribute('data-activated-href', href);
-      }
     }
   }
 });
@@ -188,21 +115,31 @@ test('text remains usable when enlarged to 200 percent', async ({ page }) => {
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.getByRole('link', { name: 'Enlarge Home feed' }).click();
-  const dialog = page.getByRole('dialog');
-  expect(await dialog.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
-  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
 });
 
 test('touch users can change feature panels and open screenshots without pointer effects', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await trackHydration(context);
   const page = await context.newPage();
   await page.goto(baseURL!);
-  await page.locator('[data-feature-tab="library"]').tap();
-  await expect(page.locator('[data-feature-panel="library"]')).toBeVisible();
+  await page.locator('#release-paths').scrollIntoViewIfNeeded();
+  await waitForIsland(page, '.release-tabs');
+  await page.locator('#release-paths [role="tab"]').nth(1).tap();
+  await expect(page.locator('#release-panel')).toContainText('Read the source');
+  await expect(page.locator('#release-paths [role="tabpanel"]')).toHaveCount(1);
   await expect(page.locator('[data-tilt]')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Enlarge Home feed' }).tap();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: 'Close', exact: true }).tap();
+  await page.locator('.screen-card-image').first().tap();
+  await expect(page.locator('.screen-card-image').first()).toHaveAttribute('href', /screenshots\/home\.webp$/);
   await context.close();
+});
+
+test('accessible page after interaction', async ({ page }) => {
+  await trackHydration(page);
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.locator('#features').scrollIntoViewIfNeeded();
+  await waitForIsland(page, '.carousel-frame');
+  await page.locator('#features .carousel-controls button').nth(2).click();
+  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
 });

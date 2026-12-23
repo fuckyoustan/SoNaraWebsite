@@ -1,6 +1,7 @@
 @scope (.section-02-root) {
   :scope {
     display: block;
+    overflow-x: clip;
     color: var(--sonara-text);
     background:
       radial-gradient(ellipse at 72% 48%, var(--sonara-accent-wash), transparent 38%),
