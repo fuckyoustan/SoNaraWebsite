@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import menus from './menus.json';
 
-export default function App({ config, logoSrc }) {
+export default function App({ config, wordmarkMarkSrc }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [enhanced, setEnhanced] = useState(false);
   const trigger = useRef(null);
@@ -25,8 +25,9 @@ export default function App({ config, logoSrc }) {
   return (
     <header className="sonara-header" id="site-navigation">
       <a className="brand" href="#overview" aria-label={`${config.name} overview`}>
-        <img src={logoSrc} alt="" width="370" height="512" />
-        <span>{config.name}</span>
+        <img src={wordmarkMarkSrc} alt="" width="1024" height="1024" className="brand__mark" />
+        <span className="brand__word" aria-hidden="true">oNara</span>
+        <span className="brand__full-name">{config.name}</span>
       </a>
       <button
         ref={trigger}

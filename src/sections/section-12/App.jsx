@@ -6,7 +6,7 @@ const primaryLinks = [
   ['Download', '#download'],
 ];
 
-export default function App({ config, logoSrc }) {
+export default function App({ config, wordmarkMarkSrc }) {
   const externalLinks = [
     ['GitHub', config.repositoryUrl],
     ['Releases', config.releasesUrl],
@@ -18,8 +18,8 @@ export default function App({ config, logoSrc }) {
     <footer className="sonara-footer" aria-label="SoNara site footer">
       <div className="sonara-footer-main">
         <a className="footer-brand" href="#overview" aria-label="SoNara, back to overview">
-          <img src={logoSrc} alt="" width="37" height="51" />
-          <span>{config.name}</span>
+          <img src={wordmarkMarkSrc} alt="" width="1024" height="1024" className="footer-brand__mark" />
+          <span className="footer-brand__word" aria-hidden="true">oNara</span>
         </a>
         <nav className="footer-nav" aria-label="Page sections">
           {primaryLinks.map(([label, href]) => <a key={href} href={href} data-motion-hover="control">{label}</a>)}

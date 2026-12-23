@@ -20,7 +20,7 @@ export default function App({ features, config, logoSrc }) {
           </article>
         ))}
         <div className="map-core" data-motion-item>
-          <img src={logoSrc} alt="" width="370" height="512" />
+          <img src={logoSrc} alt="" width="1024" height="1024" />
           <strong>{config.name}</strong>
           <span>A private Android client</span>
         </div>

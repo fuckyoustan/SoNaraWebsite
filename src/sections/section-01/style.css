@@ -22,17 +22,34 @@
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: .1rem;
     color: var(--sonara-text);
     font: 700 1.2rem/1.2 var(--font-display);
     text-decoration: none;
     white-space: nowrap;
   }
 
-  .brand img {
-    width: auto;
+  .brand .brand__mark {
+    width: 2.2rem;
     height: 2.2rem;
     object-fit: contain;
+    margin-right: .18rem;
+  }
+
+  .brand .brand__word {
+    letter-spacing: -.02em;
+  }
+
+  .brand .brand__full-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
   }
 
   .nav-links {
@@ -100,7 +117,7 @@
       min-height: 4.5rem;
     }
 
-    .brand img { height: 1.9rem; }
+    .brand .brand__mark { width: 1.9rem; height: 1.9rem; }
     .menu-trigger { display: inline-flex; }
 
     .nav-links {
