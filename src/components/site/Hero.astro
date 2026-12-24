@@ -15,7 +15,7 @@ const { config, screenshots: [music, home, video] } = Astro.props;
           <h1 id="hero-title" class="hero__logotype">SoNara</h1>
           <p class="hero__tagline">Stay for the music. <span>Watch what you love.</span></p>
           <p class="hero__description">{config.description}</p>
-           <div class="hero__actions"><a class="button button--primary" data-motion-hover="control" href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--secondary" data-motion-hover="control" href={config.repositoryUrl}>View source</a></div>
+           <div class="hero__actions"><a class="button button--primary" data-motion-hover="control" data-download-url={config.primaryDownloadUrl} href={config.primaryDownloadUrl}><MaterialIcon name="download" />Download SoNara</a><a class="button button--secondary" data-motion-hover="control" href={config.repositoryUrl}>View source</a></div>
         </div>
          <div class="hero__stage" data-product-stage data-motion-stagger>
            <div class="hero-screen hero-screen--music"><div class="hero-screen__art" data-motion-item><AppScreenshot src={music.src} alt={music.alt} /></div></div>

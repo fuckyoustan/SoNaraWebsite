@@ -22,7 +22,7 @@ export default function App({ features, config }) {
           </article>
         ))}
       </div>
-      <a className="story-download" href={config.primaryDownloadUrl} data-motion-hover="control">Explore SoNara <span aria-hidden="true">↗</span></a>
+      <a className="story-download" data-download-url={config.primaryDownloadUrl} href={config.primaryDownloadUrl} data-motion-hover="control">Explore SoNara <span aria-hidden="true">↗</span></a>
     </section>
   );
 }

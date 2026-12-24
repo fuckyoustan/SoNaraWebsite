@@ -12,7 +12,7 @@ export default function App({ config, screenshots }) {
           <h1 id="sonara-hero-title">Stay for the music.<br /><span>Watch what you love.</span></h1>
           <p className="description">{config.description}</p>
           <div className="hero-actions">
-            <a className="primary-link" href={config.primaryDownloadUrl} data-motion-hover="control">Download SoNara</a>
+            <a className="primary-link" data-download-url={config.primaryDownloadUrl} href={config.primaryDownloadUrl} data-motion-hover="control">Download SoNara</a>
             <a className="source-link" href={config.repositoryUrl} data-motion-hover="control">View the source</a>
           </div>
           <p className="hero-note">Free and open source · {config.androidRequirement}</p>

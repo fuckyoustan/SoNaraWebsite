@@ -47,8 +47,10 @@ const applicationSchema = buildSoftwareApplicationSchema(config);
       import { initMotion } from '../lib/motion';
       import { initScrollProgress } from '../lib/scroll-progress';
       import { initAnchorMotion } from '../lib/scroll-motion';
+      import { initDownloadLinks } from '../lib/download-link';
       initMotion(document);
       initAnchorMotion(document);
+      initDownloadLinks(document);
       const fill = document.querySelector<HTMLElement>('[data-page-progress]');
       if (fill) initScrollProgress(fill);
     </script>

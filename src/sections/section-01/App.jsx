@@ -53,7 +53,7 @@ export default function App({ config, wordmarkMarkSrc }) {
             {item.label}
           </a>
         ))}
-        <a className="nav-download" href={config.primaryDownloadUrl} onClick={closeMenu} data-motion-hover="control">
+        <a className="nav-download" data-download-url={config.primaryDownloadUrl} href={config.primaryDownloadUrl} onClick={closeMenu} data-motion-hover="control">
           Get SoNara
         </a>
       </nav>
