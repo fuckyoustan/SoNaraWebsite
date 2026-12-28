@@ -1,7 +1,7 @@
 @scope (.send-receive-and-swap-root) {
   :scope { isolation: isolate; }
-  section { padding: 100px 0 96px; border-top: 1px solid var(--sonara-line); }
-  h2 { max-width: 12em; }
+  section { padding: 144px 0 96px; border-top: 1px solid var(--sonara-line); }
+  h2 { max-width: 9em; }
   .columns figure:nth-child(2) img { margin-top: -54%; }
   @media (max-width: 768px) { section { padding-block: 48px; } }
 }

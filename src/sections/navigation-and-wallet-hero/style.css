@@ -32,7 +32,7 @@
   h1 span { display: block; color: var(--sonara-accent); }
   p { margin: 22px auto; max-width: 29rem; }
   .hero-actions { justify-content: center; }
-  .hero-screen { width: min(88%, 218px); justify-self: center; transform: rotate(-7deg); }
+  .hero-screen { width: min(79%, 218px); justify-self: center; transform: rotate(-7deg); }
   .hero-screen:last-child { transform: rotate(7deg); }
   .hero-screen img { height: auto; border-radius: 10% / 5%; border: 3px solid var(--sonara-line); }
   @media (max-width: 800px) {
@@ -43,7 +43,7 @@
     .hero-stage { grid-template-columns: 1fr 1fr; gap: 36px 16px; max-width: 560px; }
     .hero-copy { grid-column: 1 / -1; grid-row: 1; }
     h1 { font-size: clamp(1.875rem, 8vw, 3rem); }
-    .hero-screen { justify-self: end; transform: rotate(-4deg); }
+    .hero-screen { width: min(88%, 218px); justify-self: end; transform: rotate(-4deg); }
     .hero-screen:last-child { justify-self: start; transform: rotate(4deg); }
   }
 }

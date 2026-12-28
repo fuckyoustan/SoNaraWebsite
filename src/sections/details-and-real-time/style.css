@@ -1,5 +1,5 @@
 @scope (.details-and-real-time-root) {
   :scope { isolation: isolate; }
-  .details { border-top: 1px solid var(--sonara-line); padding: 120px 0 32px; }
+  .details { border-top: 1px solid var(--sonara-line); padding: 168px 0 32px; }
   @media (max-width: 768px) { .details { padding-top: 64px; } }
 }
