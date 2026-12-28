@@ -40,6 +40,39 @@ test('mobile navigation closes after selection', async ({ page }) => {
   await expect(page.locator('#sonara-navigation-links')).toBeHidden();
 });
 
+for (const width of [320, 1280]) {
+  test(`section links navigate with motion at ${width}px`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('./');
+    for (const [container, id] of [['header', 'features'], ['.faq', 'download'], ['footer nav', 'overview'], ['header', 'download']]) {
+      if (container === 'header' && width === 320) await page.getByRole('button', { name: 'Menu' }).click();
+      await page.locator(`${container} a[href="#${id}"]`).click();
+      expect(errors).toEqual([]);
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      await expect(page.locator(`#${id}`)).toBeInViewport();
+      await expect(page.locator(`#${id}`)).toBeFocused();
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test('keyboard navigation continues in the selected section with reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.getByRole('button', { name: 'Menu' }).press('Enter');
+  await page.locator('header a[href="#screenshots"]').press('Enter');
+  await expect(page).toHaveURL(/#screenshots$/);
+  await expect(page.locator('#screenshots')).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Previous screenshots' })).toBeDisabled();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Next screenshots' })).toBeFocused();
+});
+
 test('content and download remain visible without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

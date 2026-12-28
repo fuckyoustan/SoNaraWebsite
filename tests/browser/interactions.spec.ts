@@ -60,6 +60,22 @@ test('gallery keyboard controls reach both ends', async ({ page }) => {
   }
 });
 
+test('gallery selection opens the visible screenshot with Enter', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const gallery = page.locator('#screenshots');
+  await gallery.scrollIntoViewIfNeeded();
+  await expect(gallery.getByRole('button', { name: 'Previous screenshots' })).toBeDisabled();
+  await gallery.getByRole('link', { name: 'Open Home feed screenshot' }).press('ArrowRight');
+  await expect(gallery.locator('[aria-live]')).toHaveText('2 / 6');
+  const popup = page.waitForEvent('popup');
+  await page.keyboard.press('Enter');
+  await expect(await popup).toHaveURL(/screenshots\/video-player\.webp$/);
+  await expect(gallery.getByRole('link', { name: 'Open Video player screenshot' })).toBeFocused();
+});
+
 for (const width of [320, 960, 1280]) {
   test(`controls fit at ${width}px with 200% text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
