@@ -10,7 +10,7 @@ The owner chose to adapt the Family captures to SoNara. This keeps their layout,
 
 ## Page sequence
 
-Use the exact folder and wrapper names in the supplied import list. This is the proposed content mapping, in capture order:
+Each folder below maps to `src/sections/<folder>/App.jsx` and `style.css`. Wrap each component in a div whose class is the folder name plus `-root`, from `.navigation-and-wallet-hero-root` through `.footer-root`. This is the proposed content mapping, in capture order:
 
 | # | Folder | SoNara content and behavior |
 |---|---|---|
