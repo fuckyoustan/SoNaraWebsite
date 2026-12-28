@@ -34,6 +34,7 @@ test('mobile menu control is keyboard reachable at 200% zoom', async ({ page }) 
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   const trigger = page.locator('.menu-trigger');
+  await expect(trigger).toBeVisible();
   await trigger.focus();
   await expect(trigger).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Enter');

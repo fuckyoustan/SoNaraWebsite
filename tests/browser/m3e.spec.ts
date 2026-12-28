@@ -4,28 +4,24 @@ import { test, expect } from '@playwright/test';
 // reveals, scroll progress) that still honour reduced motion and keep the
 // hero screens readable at narrow widths.
 
-test('hero screens render all three stages with eager main screen', async ({ page }) => {
+test('hero screens render music and video previews eagerly', async ({ page }) => {
   await page.goto('./');
   const screens = page.locator('.hero-stage .hero-screen');
-  await expect(screens).toHaveCount(3);
+  await expect(screens).toHaveCount(2);
   const alts = await screens.locator('img').evaluateAll((images) =>
     images.map((image) => (image as HTMLImageElement).alt));
   expect(alts).toEqual([
     'The music player with album artwork and playback controls',
-    'SoNara home feed showing video recommendations',
     'SoNara video player with playback controls',
   ]);
   await expect(screens.nth(1).locator('img')).toHaveAttribute('loading', 'eager');
-  await expect(page.locator('.stage-rule')).toContainText('Video');
-  await expect(page.locator('.stage-rule')).toContainText('Music');
-  await expect(page.locator('.stage-rule')).toContainText('On-device recommendations');
 });
 
 test('motion reveal wrappers are readable before scrolling and settle visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
   const reveals = page.locator('[data-motion-reveal]');
-  expect(await reveals.count()).toBeGreaterThanOrEqual(12);
+  expect(await reveals.count()).toBe(18);
   await expect.poll(async () =>
     parseFloat(await reveals.first().evaluate((node) => getComputedStyle(node).opacity))).toBeGreaterThan(0);
   await page.locator('#download').scrollIntoViewIfNeeded();
@@ -37,7 +33,7 @@ test('hero screens stay legible at a narrow width', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
   await page.goto('./');
   const screens = page.locator('.hero-stage .hero-screen');
-  await expect(screens).toHaveCount(3);
+  await expect(screens).toHaveCount(2);
   for (const screen of await screens.all()) {
     const box = await screen.boundingBox();
     expect(box, 'screen must have layout').not.toBeNull();

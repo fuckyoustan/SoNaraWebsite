@@ -12,11 +12,12 @@ for (const width of [320, 390, 600, 840, 1200, 1600]) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('.hero-stage .hero-screen')).toHaveCount(3);
+    await expect(page.locator('.hero-stage .hero-screen')).toHaveCount(2);
     await expect(page.getByRole('link', { name: 'Download SoNara' }).last()).toBeVisible();
     await page.locator('#screenshots').scrollIntoViewIfNeeded();
     const imageSources = await page.locator('img').evaluateAll((images) => [...new Set(images.map((image) => image.getAttribute('src')!))]);
     for (const src of imageSources) {
+      expect(src.startsWith(siteBase)).toBe(true);
       const response = await page.request.get(src);
       expect(response.ok(), `Image must load: ${src}`).toBe(true);
       expect(response.headers()['content-type']).toContain('image/');
@@ -29,18 +30,12 @@ for (const width of [320, 390, 600, 840, 1200, 1600]) {
   });
 }
 
-test('feature carousel responds to arrow keys and mobile navigation closes after selection', async ({ page }) => {
+test('mobile navigation closes after selection', async ({ page }) => {
   await trackHydration(page);
   await page.goto('./');
-  await page.locator('#features').scrollIntoViewIfNeeded();
-  await waitForIsland(page, '.carousel-frame');
-  const frame = page.locator('.carousel-frame');
-  await frame.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.carousel-live')).toHaveText('Your music, in motion.');
-  await expect(page.locator('#features').getByRole('button', { name: 'Show Your music, in motion.' })).toHaveAttribute('aria-current', 'true');
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await waitForIsland(page, '.menu-trigger');
+  await page.getByRole('button', { name: 'Menu' }).click();
   await page.locator('#sonara-navigation-links').getByRole('link', { name: 'Features' }).click();
   await expect(page.locator('#sonara-navigation-links')).toBeHidden();
 });
@@ -51,15 +46,18 @@ test('content and download remain visible without JavaScript', async ({ browser,
   await page.goto(baseURL!);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Stay for the music.');
   await expect(page.getByRole('link', { name: 'Download SoNara' }).last()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Your habits belong to you.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Find your way to SoNara/ })).toBeVisible();
-  await expect(page.locator('.carousel-controls')).toBeHidden();
+  await expect(page.locator('.screen-gallery-controls')).toBeHidden();
+  await expect(page.locator('#screenshots a[href$=".webp"]')).toHaveCount(6);
+  await expect(page.locator('#privacy')).toContainText('Google account');
+  await page.locator('summary').first().click();
+  await expect(page.locator('details[open] p')).toContainText('Android 8.0');
   await context.close();
 });
 
 test('reduced motion leaves reveals readable and removes animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
+  expect(await page.locator('main > [data-motion-reveal]').count()).toBe(18);
   expect(await page.locator('[data-motion-reveal]').evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).opacity === '1'))).toBe(true);
   await expect(page.locator('#screenshots')).toBeVisible();
 });

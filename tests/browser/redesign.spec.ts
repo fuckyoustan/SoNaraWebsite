@@ -66,7 +66,7 @@ test('header shows the SoNara brand, real destinations and no appearance toggle'
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
   const brand = page.locator('.sonara-header .brand');
-  await expect(brand).toHaveAccessibleName('SoNara overview');
+  await expect(brand).toHaveAccessibleName('SoNara');
   await expect(brand.locator('.brand__mark')).toHaveAttribute('src', /sonara-s-mark\.png$/);
   await expect(brand.locator('.brand__word')).toHaveText('oNara');
   await expect(brand.locator('.brand__full-name')).toHaveText('SoNara');
@@ -91,7 +91,7 @@ test('hero names SoNara, keeps the fixed tagline once and uses the resolved down
   expect(text.split(tagline).length - 1).toBe(1);
 
   const screens = page.locator('.hero-stage .hero-screen');
-  await expect(screens).toHaveCount(3);
+  await expect(screens).toHaveCount(2);
   await expect(screens.nth(1).locator('img')).toHaveAttribute('loading', 'eager');
 
   const downloadUrl = await page.evaluate(() => {
@@ -102,7 +102,7 @@ test('hero names SoNara, keeps the fixed tagline once and uses the resolved down
   const primaryHref = await page.locator('.hero-actions a').first().getAttribute('href');
   expect(primaryHref).toBe(downloadUrl);
   const actions = (await page.locator('.hero-actions a').allInnerTexts()).map(label => label.trim());
-  expect(actions).toEqual(['Download SoNara', 'View the source']);
+  expect(actions).toEqual(['Download SoNara', 'Browse releases']);
 
   await expect(page.locator('video, audio')).toHaveCount(0);
 });
@@ -115,33 +115,6 @@ test('hero keeps the document inside a 320px viewport at 200% text', async ({ pa
 
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   expect(await overflow()).toBeLessThanOrEqual(1);
-});
-
-test('feature carousel explains SoNara with real feature slides', async ({ page }) => {
-  await trackHydration(page);
-  await page.goto('./');
-  await page.locator('#features').scrollIntoViewIfNeeded();
-  await waitForIsland(page, '.carousel-frame');
-  const features = page.locator('#features');
-  await expect(features).toHaveCount(1);
-  await expect(features.locator('#feature-carousel-title')).toContainText('Made for the way you watch and listen.');
-
-  const slides = features.locator('.feature-slide');
-  await expect(slides).toHaveCount(6);
-  await expect(slides.nth(0)).toContainText('01');
-  await expect(slides.nth(5)).toContainText('06');
-
-  const visibleSlide = features.locator('.feature-slide[aria-hidden="false"]');
-  await expect(visibleSlide).toHaveCount(1);
-
-  await features.getByRole('button', { name: 'Show Recommendations that stay local.' }).click();
-  await expect(features.getByRole('button', { name: 'Show Recommendations that stay local.' })).toHaveAttribute('aria-current', 'true');
-  await expect(features.locator('.feature-slide[aria-hidden="false"]')).toContainText('Recommendations that stay local.');
-
-  await features.getByRole('button', { name: 'Show Your music, in motion.' }).click();
-  await expect(features.locator('.feature-slide[aria-hidden="false"]')).toContainText('Your music, in motion.');
-
-  await expect(page.locator('[data-theme-select], [data-appearance-open]')).toHaveCount(0);
 });
 
 test('screen gallery keeps genuine screenshots with dark chrome', async ({ page }) => {
@@ -181,15 +154,14 @@ test('privacy and download sections stay honest and resolved', async ({ page }) 
   const primary = page.locator('#download .download-primary');
   await expect(primary).toHaveCount(1);
   await expect(primary).toHaveAttribute('href', downloadUrl);
-  await expect(primary).toContainText('Browse releases');
-  const source = page.locator('#download .download-source');
+  await expect(primary).toContainText('Download SoNara');
+  const source = page.locator('#project .download-source');
   await expect(source).toHaveCount(1);
   await expect(source).toHaveAttribute('href', 'https://github.com/fuckyoustan/SoNara');
   await expect(source).toContainText('Read the source');
 
   const bodyText = await page.locator('body').innerText();
   expect(bodyText).not.toMatch(/\.apk\b/i);
-  expect(bodyText).not.toMatch(/\bv\d+\.\d+/i);
 
   const privacy = await page.locator('#privacy').innerText();
   expect(privacy.length).toBeGreaterThan(80);
@@ -202,7 +174,7 @@ test('copy stays concrete and free of hype or leftover appearance wording', asyn
   for (const phrase of ['seamless', 'revolutionary', 'AI-powered', 'next-generation']) {
     expect(bodyText.toLowerCase()).not.toContain(phrase.toLowerCase());
   }
-  await expect(page.locator('#features .feature-slide')).toHaveCount(6);
+  await expect(page.locator('#features article')).toHaveCount(6);
   expect(bodyText).not.toMatch(/appearance/i);
   const alts = await page.locator('img').evaluateAll((images) => images.map((image) => (image as HTMLImageElement).alt));
   for (const alt of alts) expect(alt).not.toMatch(/appearance/i);

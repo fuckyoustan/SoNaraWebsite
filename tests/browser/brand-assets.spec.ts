@@ -34,7 +34,7 @@ test('standalone logo and favicon use the owner-supplied artwork', async ({ page
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', `${siteBase}sonara-logo.png`);
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('type', 'image/png');
 
-  const featureMark = page.locator('.map-core img');
+  const featureMark = page.locator('#privacy img');
   await expect(featureMark).toHaveAttribute('src', `${siteBase}sonara-logo.png`);
 
   for (const asset of ['sonara-logo.png', 'sonara-s-mark.png']) {
