@@ -20,7 +20,7 @@ export default function App({ screenshots }) {
   }, []);
 
   return (
-    <section className="screen-gallery" id="screenshots" aria-labelledby="screen-gallery-title">
+    <section className="screen-gallery" id="screenshots" tabIndex={-1} aria-labelledby="screen-gallery-title">
       <div className="screen-gallery-heading">
         <div>
           <p className="eyebrow">Inside SoNara</p>

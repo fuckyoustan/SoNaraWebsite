@@ -74,11 +74,20 @@ export function initializeCarousel({ track, items, previous = null, next = null,
   const onScroll = () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; update(); }); };
   const onResize = () => update();
   const onKeydown = (event: KeyboardEvent) => {
-    const key = event.key;
-    if (key === 'ArrowRight') { event.preventDefault(); scrollTo(centerIndex() + 1); }
-    else if (key === 'ArrowLeft') { event.preventDefault(); scrollTo(centerIndex() - 1); }
-    else if (key === 'Home') { event.preventDefault(); scrollTo(0); }
-    else if (key === 'End') { event.preventDefault(); scrollTo(items.length - 1); }
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const focused = items.findIndex(item => item.contains(document.activeElement));
+    const current = () => focused === -1 ? centerIndex() : focused;
+    let index: number;
+    switch (event.key) {
+      case 'ArrowRight': index = Math.min(current() + 1, items.length - 1); break;
+      case 'ArrowLeft': index = Math.max(current() - 1, 0); break;
+      case 'Home': index = 0; break;
+      case 'End': index = items.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    items[index].querySelector<HTMLElement>('a[href], button')?.focus({ preventScroll: true });
+    scrollTo(index);
   };
   let dragging = false;
   let moved = false;

@@ -21,8 +21,15 @@ No application video or simulated playback is included. The previews use intenti
 | --- | --- | --- |
 | `npm test` | 14 baseline tests passed. The new isolation test found 0 of 18 folders. | 15 passed, including wrapper scopes and keyframe prefixes. |
 | `npm run test:browser` | 21 of 44 passed against the former homepage. | 44 passed after adaptation. The added width check reproduced overflow at 960 and 1280px. All three focused sizes then passed. |
-| `npm run build` followed by `npm run test:browser` | Set `PUBLIC_SITE_URL=https://fuckyoustan.github.io/SoNaraWebsite/`, then repeat with the variable unset. | One page and 45/45 Chromium checks passed for each build. The final local build uses `/`. |
+| `npm run build` followed by `npm run test:browser` | Set `PUBLIC_SITE_URL=https://fuckyoustan.github.io/SoNaraWebsite/`, then repeat with the variable unset. | One page and 49/49 Chromium checks passed for each build after review. The final local build uses `/`. |
+| Review regressions in `site.spec.ts` and `interactions.spec.ts` | Four failures: the Framer Motion call threw at 320px and 1280px, Tab returned to the hero after a menu selection, and Enter opened `home.webp` after ArrowRight. | Four passed with a numeric scroll tween, focusable section targets and keyboard focus following the selected screenshot. The tests verify the URL, destination, focus and original file. |
 
 Tests cover accessible names, keyboard navigation, focus, axe, no JavaScript, reduced motion, image requests, metadata and FAQ expansion. Intercepted GitHub responses cover universal, ARM64 and missing stable APK assets, including unchanged Browse releases links. No APK was installed. No live deployment or physical device was tested.
 
+The older gallery keyboard test waits for Astro hydration, which may finish before the React effect registers its listeners. The new tests wait until Previous is disabled. The earlier test can still send a key too early.
+
+`npm run check` reported no errors, warnings or hints across 111 files. On Windows with Node 24.11.1, one root build printed `Complete!` and exited with a libuv `UV_HANDLE_CLOSING` assertion. A separate root build exited successfully and all 49 tests ran against that output. The cause of the intermittent process exit is unconfirmed.
+
 Node's experimental coverage on the unit suite reported 55.71% lines across the modules it loaded, including the legacy particle helper. A separate temporary React server-render check exercised all 18 compositions, including missing release metadata, with 96.72% line coverage across the loaded JSX (`node --import tsx --experimental-test-coverage --test-coverage-include='src/**/*.jsx' --test` with the temporary fixture). Neither figure includes Playwright interaction coverage. The project has no combined coverage or separate lint script.
+
+Running the unit tests and server-render fixture together measured 64.94% of loaded source lines. A separate temporary Chromium fixture ran the two changed navigation helpers on the built page with the original scripts blocked. V8 ranges covered the first non-space character on 55/55 generated lines of `scroll-motion` and 160/178 of `carousel` during anchor, motion preference, resize, keyboard, button and drag checks. These estimates apply to those helpers only. Whole-project coverage of 80% remains unverified.

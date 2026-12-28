@@ -59,7 +59,7 @@ export default function App({ config, wordmarkMarkSrc, screenshots }) {
           </a>
         </nav>
       </header>
-      <section className="hero-stage" id="overview">
+      <section className="hero-stage" id="overview" tabIndex={-1}>
         <div className="hero-screen"><Preview screen={screenshots[2]} eager /></div>
         <div className="hero-copy">
           <h1>Stay for the music. <span>Watch what you love.</span></h1>

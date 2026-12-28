@@ -34,7 +34,7 @@ export function ScreenColumns({ title, screens }) {
 
 export function Spotlight({ feature, screen, logoSrc, children }) {
   return (
-    <section className="inner spotlight" id={feature.id}>
+    <section className="inner spotlight" id={feature.id} tabIndex={-1}>
       <div className="panel">
         {screen ? <Preview screen={screen} /> : <img src={logoSrc} alt="SoNara" loading="lazy" width="1024" height="1024" />}
       </div>

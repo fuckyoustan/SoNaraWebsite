@@ -2,7 +2,6 @@ import { animate } from 'framer-motion/dom';
 
 const standardEase = [0.2, 0, 0, 1] as const;
 
-/** Same-page anchor scrolling owned by Framer Motion; native scroll keeps focus and hash semantics. */
 export function initAnchorMotion(root: ParentNode = document): () => void {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let tween: ReturnType<typeof animate> | null = null;
@@ -17,10 +16,10 @@ export function initAnchorMotion(root: ParentNode = document): () => void {
     const scrollTo = (value: number) => { window.scrollTo({ top: value, behavior: 'auto' }); };
     stopTween();
     if (motion.matches) { scrollTo(top); return; }
-    const glide = animate({ scrollY: [window.scrollY, top] }, {
+    const glide = animate(window.scrollY, top, {
       duration: 0.3,
       ease: standardEase,
-      onUpdate: (latest: { scrollY: number }) => scrollTo(latest.scrollY),
+      onUpdate: scrollTo,
     });
     tween = glide;
     void glide.then(() => { if (tween === glide) tween = null; });
@@ -30,10 +29,12 @@ export function initAnchorMotion(root: ParentNode = document): () => void {
     const event = raw as MouseEvent;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
-    if (!link || !link.hash || link.origin !== window.location.origin) return;
+    if (!link || !link.hash || link.matches('.skip-link') || link.origin !== location.origin ||
+      link.pathname !== location.pathname || link.search !== location.search) return;
     const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
     if (!target) return;
     event.preventDefault();
+    target.focus({ preventScroll: true });
     scroll(target);
     if (window.location.hash !== link.hash) window.history.pushState(null, '', link.hash);
   };

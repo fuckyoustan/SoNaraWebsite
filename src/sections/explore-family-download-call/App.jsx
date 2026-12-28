@@ -2,7 +2,7 @@ import { DownloadActions, Preview } from '../../components/site/SectionParts.jsx
 
 export default function App({ config, screenshots }) {
   return (
-    <section className="inner" id="download">
+    <section className="inner" id="download" tabIndex={-1}>
       <div>
         <h2>SoNara for Android</h2>
         <p>{config.androidRequirement}</p>
