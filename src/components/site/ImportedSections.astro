@@ -1,30 +1,43 @@
 ---
 import type { ChangelogEntry, DownloadOption, Feature, Screenshot, SiteConfig } from '../../data/site';
 import { withBase } from '../../lib/paths';
-import '../../sections/section-01/style.css';
-import '../../sections/section-02/style.css';
-import '../../sections/section-03/style.css';
-import '../../sections/section-04/style.css';
-import '../../sections/section-05/style.css';
-import '../../sections/section-06/style.css';
-import '../../sections/section-07/style.css';
-import '../../sections/section-08/style.css';
-import '../../sections/section-09/style.css';
-import '../../sections/section-10/style.css';
-import '../../sections/section-11/style.css';
-import '../../sections/section-12/style.css';
-import Section01 from '../../sections/section-01/App.jsx';
-import Section02 from '../../sections/section-02/App.jsx';
-import Section03 from '../../sections/section-03/App.jsx';
-import Section04 from '../../sections/section-04/App.jsx';
-import Section05 from '../../sections/section-05/App.jsx';
-import Section06 from '../../sections/section-06/App.jsx';
-import Section07 from '../../sections/section-07/App.jsx';
-import Section08 from '../../sections/section-08/App.jsx';
-import Section09 from '../../sections/section-09/App.jsx';
-import Section10 from '../../sections/section-10/App.jsx';
-import Section11 from '../../sections/section-11/App.jsx';
-import Section12 from '../../sections/section-12/App.jsx';
+import './section-parts.css';
+import NavigationAndWalletHero from '../../sections/navigation-and-wallet-hero/App.jsx';
+import '../../sections/navigation-and-wallet-hero/style.css';
+import ExploreEthereum from '../../sections/explore-ethereum/App.jsx';
+import '../../sections/explore-ethereum/style.css';
+import SendReceiveAndSwap from '../../sections/send-receive-and-swap/App.jsx';
+import '../../sections/send-receive-and-swap/style.css';
+import WalletCapabilities from '../../sections/wallet-capabilities/App.jsx';
+import '../../sections/wallet-capabilities/style.css';
+import NftExperience from '../../sections/nft-experience/App.jsx';
+import '../../sections/nft-experience/style.css';
+import WatchWallets from '../../sections/watch-wallets/App.jsx';
+import '../../sections/watch-wallets/style.css';
+import UnderstandWalletActivity from '../../sections/understand-wallet-activity/App.jsx';
+import '../../sections/understand-wallet-activity/style.css';
+import WalletSecurity from '../../sections/wallet-security/App.jsx';
+import '../../sections/wallet-security/style.css';
+import OnboardingAndWallet from '../../sections/onboarding-and-wallet/App.jsx';
+import '../../sections/onboarding-and-wallet/style.css';
+import LatestFromFamily from '../../sections/latest-from-family/App.jsx';
+import '../../sections/latest-from-family/style.css';
+import DetailsAndRealTime from '../../sections/details-and-real-time/App.jsx';
+import '../../sections/details-and-real-time/style.css';
+import ProtectYourAssets from '../../sections/protect-your-assets/App.jsx';
+import '../../sections/protect-your-assets/style.css';
+import OrganiseYourWallet from '../../sections/organise-your-wallet/App.jsx';
+import '../../sections/organise-your-wallet/style.css';
+import SeeEverythingClearly from '../../sections/see-everything-clearly/App.jsx';
+import '../../sections/see-everything-clearly/style.css';
+import FriendsOfFamily from '../../sections/friends-of-family/App.jsx';
+import '../../sections/friends-of-family/style.css';
+import FrequentlyAskedQuestions from '../../sections/frequently-asked-questions/App.jsx';
+import '../../sections/frequently-asked-questions/style.css';
+import ExploreFamilyDownloadCall from '../../sections/explore-family-download-call/App.jsx';
+import '../../sections/explore-family-download-call/style.css';
+import Footer from '../../sections/footer/App.jsx';
+import '../../sections/footer/style.css';
 
 interface Props {
   config: SiteConfig;
@@ -51,16 +64,58 @@ const sectionProps = {
 ---
 
 <main id="main-content" class="imported-page">
-  <div class="section-01-root" data-motion-reveal><Section01 {...sectionProps} client:load /></div>
-  <div class="section-02-root" data-motion-reveal><Section02 {...sectionProps} client:load /></div>
-  <div class="section-03-root" data-motion-reveal><Section03 {...sectionProps} client:visible /></div>
-  <div class="section-04-root" data-motion-reveal><Section04 {...sectionProps} client:visible /></div>
-  <div class="section-05-root" data-motion-reveal><Section05 {...sectionProps} client:visible /></div>
-  <div class="section-06-root" data-motion-reveal><Section06 {...sectionProps} client:visible /></div>
-  <div class="section-07-root" data-motion-reveal><Section07 {...sectionProps} client:visible /></div>
-  <div class="section-08-root" data-motion-reveal><Section08 {...sectionProps} client:visible /></div>
-  <div class="section-09-root" data-motion-reveal><Section09 {...sectionProps} client:visible /></div>
-  <div class="section-10-root" data-motion-reveal><Section10 {...sectionProps} client:visible /></div>
-  <div class="section-11-root" data-motion-reveal><Section11 {...sectionProps} client:visible /></div>
-  <div class="section-12-root" data-motion-reveal><Section12 {...sectionProps} client:visible /></div>
+  <div class="navigation-and-wallet-hero-root" data-motion-reveal>
+    <NavigationAndWalletHero config={config} screenshots={sectionScreenshots} wordmarkMarkSrc={sectionProps.wordmarkMarkSrc} client:load />
+  </div>
+  <div class="explore-ethereum-root" data-motion-reveal>
+    <ExploreEthereum {...sectionProps} />
+  </div>
+  <div class="send-receive-and-swap-root" data-motion-reveal>
+    <SendReceiveAndSwap {...sectionProps} />
+  </div>
+  <div class="wallet-capabilities-root" data-motion-reveal>
+    <WalletCapabilities {...sectionProps} />
+  </div>
+  <div class="nft-experience-root" data-motion-reveal>
+    <NftExperience {...sectionProps} />
+  </div>
+  <div class="watch-wallets-root" data-motion-reveal>
+    <WatchWallets {...sectionProps} />
+  </div>
+  <div class="understand-wallet-activity-root" data-motion-reveal>
+    <UnderstandWalletActivity {...sectionProps} />
+  </div>
+  <div class="wallet-security-root" data-motion-reveal>
+    <WalletSecurity {...sectionProps} />
+  </div>
+  <div class="onboarding-and-wallet-root" data-motion-reveal>
+    <OnboardingAndWallet {...sectionProps} />
+  </div>
+  <div class="latest-from-family-root" data-motion-reveal>
+    <LatestFromFamily {...sectionProps} />
+  </div>
+  <div class="details-and-real-time-root" data-motion-reveal>
+    <DetailsAndRealTime {...sectionProps} />
+  </div>
+  <div class="protect-your-assets-root" data-motion-reveal>
+    <ProtectYourAssets {...sectionProps} />
+  </div>
+  <div class="organise-your-wallet-root" data-motion-reveal>
+    <OrganiseYourWallet {...sectionProps} />
+  </div>
+  <div class="see-everything-clearly-root" data-motion-reveal>
+    <SeeEverythingClearly {...sectionProps} />
+  </div>
+  <div class="friends-of-family-root" data-motion-reveal>
+    <FriendsOfFamily screenshots={sectionScreenshots} client:visible />
+  </div>
+  <div class="frequently-asked-questions-root" data-motion-reveal>
+    <FrequentlyAskedQuestions {...sectionProps} />
+  </div>
+  <div class="explore-family-download-call-root" data-motion-reveal>
+    <ExploreFamilyDownloadCall {...sectionProps} />
+  </div>
+  <div class="footer-root" data-motion-reveal>
+    <Footer {...sectionProps} />
+  </div>
 </main>

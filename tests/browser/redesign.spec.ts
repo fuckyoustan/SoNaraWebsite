@@ -101,7 +101,7 @@ test('hero names SoNara, keeps the fixed tagline once and uses the resolved down
   expect(downloadUrl).not.toBe('');
   const primaryHref = await page.locator('.hero-actions a').first().getAttribute('href');
   expect(primaryHref).toBe(downloadUrl);
-  const actions = (await page.locator('.hero-actions a').allInnerTexts()).map(label => label.trim());
+  const actions = (await page.locator('#overview .hero-actions a').allInnerTexts()).map(label => label.trim());
   expect(actions).toEqual(['Download SoNara', 'Browse releases']);
 
   await expect(page.locator('video, audio')).toHaveCount(0);

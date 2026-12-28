@@ -34,7 +34,7 @@ for (const build of ['universal', 'arm64', 'none']) {
     const links = page.locator('[data-download-url]');
     await expect(links).toHaveCount(3);
     const requested = page.waitForRequest(req => req.url().startsWith(releases));
-    await page.locator('.hero-actions').getByText('Download SoNara').click();
+    await page.locator('#overview').getByRole('link', { name: 'Download SoNara' }).click();
     const expected = build === 'none' ? releases : asset(`${build}.apk`).browser_download_url;
     expect((await requested).url()).toBe(expected);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', expected);

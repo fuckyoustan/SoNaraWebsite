@@ -1,6 +1,48 @@
-import rows from './testimonials.json';
-const xPath='M10.4898 7.62738L17.0515 0H15.4966L9.79908 6.62275L5.24853 0H0L6.88133 10.0148L0 18.0132H1.55499L7.57167 11.0194L12.3774 18.0132H17.6259L10.4894 7.62738H10.4898ZM8.36005 10.103L7.66282 9.10575L2.11527 1.17057H4.50364L8.98058 7.57452L9.6778 8.57176L15.4973 16.8959H13.1089L8.36005 10.1034V10.103Z';
-function XIcon(){return <svg width="18" height="19" viewBox="0 0 18 19" aria-hidden="true"><path d={xPath} fill="currentColor"/></svg>}
-function PostLink({card,children,className}){return <a className={className} href={card.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>{children}</a>}
-function Card({card}){return <article className="card" style={{width:card.width,minWidth:card.width}}><div className="card-content"><header className="card-header"><div className="identity"><PostLink card={card}><img src={card.image} width="40" height="40" alt=""/></PostLink><div><PostLink card={card} className="name">{card.name}</PostLink><div className="handle">{card.handle}</div></div></div><PostLink card={card} className="social"><XIcon/></PostLink></header><p className="quote">{card.text}</p></div></article>}
-export default function App(){return <main><section className="friends" aria-labelledby="friends-title"><div className="inner"><header className="section-header"><div className="intro"><h1 id="friends-title">Friends of Family</h1><p>See what people are saying.</p></div><div className="follow-wrap"><a className="follow-link" href="https://twitter.com/family" target="_blank" rel="noopener noreferrer"><span className="follow"><XIcon/>Follow Family<svg className="arrow" width="18" height="15" viewBox="0 0 18 15" aria-hidden="true"><path d="M9.94417 0.373474L17.2534 7.49997L9.94417 14.6265L8.7225 13.3735L13.8492 8.37497H0L0 6.62497L13.8492 6.62497L8.7225 1.62647L9.94417 0.373474Z" fill="currentColor"/></svg></span></a></div></header></div><div className="testimonials">{rows.map((cards,i)=><div className={`row row-${i}`} key={i}>{[...cards,...cards].map((card,j)=><Card key={j} card={card}/>)}</div>)}</div></section></main>}
+import { useEffect, useRef } from 'react';
+import { initializeCarousel } from '../../lib/carousel';
+
+export default function App({ screenshots }) {
+  const track = useRef(null);
+  const previous = useRef(null);
+  const next = useRef(null);
+  const indicator = useRef(null);
+
+  useEffect(() => {
+    if (!track.current) return undefined;
+    const items = [...track.current.querySelectorAll('[data-screen-card]')];
+    return initializeCarousel({
+      track: track.current,
+      items,
+      previous: previous.current,
+      next: next.current,
+      indicator: indicator.current,
+    });
+  }, []);
+
+  return (
+    <section className="screen-gallery" id="screenshots" aria-labelledby="screen-gallery-title">
+      <div className="screen-gallery-heading">
+        <div>
+          <p className="eyebrow">Inside SoNara</p>
+          <h2 id="screen-gallery-title">Your screen. Your pace.</h2>
+          <p>Real screens from the Android app, from video to your music library.</p>
+        </div>
+        <div className="screen-gallery-controls js-only">
+          <button ref={previous} type="button" aria-label="Previous screenshots" data-motion-hover="control">Previous</button>
+          <span ref={indicator} aria-live="polite">1 / {screenshots.length}</span>
+          <button ref={next} type="button" aria-label="Next screenshots" data-motion-hover="control">Next</button>
+        </div>
+      </div>
+      <div className="screen-gallery-track" ref={track} tabIndex="0" aria-label="SoNara app screenshots" role="group" aria-roledescription="carousel" data-motion-stagger>
+        {screenshots.map((screenshot, index) => (
+          <figure className="screen-card" data-screen-card data-motion-item key={screenshot.src}>
+            <a className="screen-card-image" href={screenshot.src} draggable="false" target="_blank" rel="noreferrer" aria-label={`Open ${screenshot.label} screenshot`} data-motion-hover="image">
+              <img src={screenshot.src} alt={screenshot.alt} loading="lazy" draggable="false" />
+            </a>
+            <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{screenshot.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
