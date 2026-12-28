@@ -60,7 +60,7 @@ test('gallery keyboard controls reach both ends', async ({ page }) => {
   }
 });
 
-for (const width of [320, 1280]) {
+for (const width of [320, 960, 1280]) {
   test(`controls fit at ${width}px with 200% text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -72,6 +72,10 @@ for (const width of [320, 1280]) {
       .filter(node => node.getBoundingClientRect().left < 0 || node.getBoundingClientRect().right > innerWidth)
       .map(node => node.textContent));
     expect(overflow).toEqual([]);
+    const oversized = await page.locator('.wordmark, .hero-stage').evaluateAll(nodes => nodes
+      .filter(node => node.scrollWidth > node.clientWidth + 1)
+      .map(node => node.className));
+    expect(oversized).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 }
