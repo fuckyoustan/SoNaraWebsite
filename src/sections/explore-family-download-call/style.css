@@ -4,14 +4,12 @@
   section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding-top: 56px; }
   section > div:first-child { padding-bottom: 56px; }
   p { margin-block: 20px; }
-  .screens { display: flex; align-self: end; justify-content: center; overflow: hidden; padding-top: 24px; }
-  :is(img, video) { width: 32%; height: auto; margin-bottom: -14%; border-radius: 10% / 5%; }
-  :is(img, video):first-child { transform: rotate(-9deg) translateY(16%); }
-  :is(img, video):last-child { transform: rotate(9deg) translateY(16%); }
-  :is(img, video):nth-child(2) { z-index: 1; }
+  .android-version { margin-block: -8px 20px; font-weight: 600; color: var(--sonara-accent); }
+  .screens { display: flex; align-self: end; align-items: flex-start; justify-content: center; gap: 16px; overflow: visible; padding: 24px 0 40px; }
+  :is(img, video) { flex: 1 1 0; min-width: 0; width: auto; height: auto; border-radius: 10% / 5%; }
   @media (max-width: 768px) {
     section { grid-template-columns: 1fr; }
     section > div:first-child { padding-bottom: 0; }
-    .screens { width: min(100%, 460px); margin-inline: auto; }
+    .screens { width: min(100%, 460px); margin-inline: auto; gap: 12px; }
   }
 }

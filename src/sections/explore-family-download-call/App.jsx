@@ -5,7 +5,8 @@ export default function App({ config, screenshots }) {
     <section className="inner" id="download" tabIndex={-1}>
       <div>
         <h2>SoNara for Android</h2>
-        <p>{config.androidRequirement}</p>
+        <p>{config.description}</p>
+        <p className="android-version">{config.androidRequirement}</p>
         <DownloadActions config={config} closing />
       </div>
       <div className="screens" aria-hidden="true">

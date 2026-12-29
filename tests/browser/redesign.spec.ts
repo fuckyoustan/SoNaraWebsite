@@ -152,6 +152,9 @@ test('privacy and download sections stay honest and resolved', async ({ page }) 
     const script = document.querySelector('script[type="application/ld+json"]');
     return JSON.parse(script?.textContent || '{}').downloadUrl as string;
   });
+  const downloadSection = page.locator('#download');
+  await expect(downloadSection).toContainText('privacy-respecting');
+  await expect(downloadSection).toContainText('Android 8.0+');
   const primary = page.locator('#download .download-primary');
   await expect(primary).toHaveCount(1);
   await expect(primary).toHaveAttribute('href', downloadUrl);
