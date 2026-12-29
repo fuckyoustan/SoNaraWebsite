@@ -1,5 +1,4 @@
 @scope (.organise-your-wallet-root) {
   :scope { isolation: isolate; }
-  .details { padding-block: 36px; }
-  .details img { margin-top: -34%; }
+  :scope img { margin-top: -34%; }
 }

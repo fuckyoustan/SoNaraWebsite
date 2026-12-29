@@ -2,13 +2,13 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { trackHydration, waitForIsland } from './helpers';
 
-test('all eighteen compositions appear in capture order with real previews', async ({ page }) => {
+test('homepage sections appear in order with real previews', async ({ page }) => {
   await page.goto('./');
-  const sections = page.locator('main > [data-motion-reveal]');
+  const sections = page.locator('main [data-motion-reveal]');
   expect(await sections.evaluateAll(nodes => nodes.map(node => node.className))).toEqual([
     'navigation-and-wallet-hero', 'explore-ethereum', 'send-receive-and-swap', 'wallet-capabilities',
     'nft-experience', 'watch-wallets', 'understand-wallet-activity', 'wallet-security',
-    'onboarding-and-wallet', 'latest-from-family', 'details-and-real-time', 'protect-your-assets',
+    'onboarding-and-wallet', 'details-and-real-time', 'protect-your-assets',
     'organise-your-wallet', 'see-everything-clearly', 'friends-of-family', 'frequently-asked-questions',
     'explore-family-download-call', 'footer',
   ].map(folder => `${folder}-root`));
@@ -17,6 +17,28 @@ test('all eighteen compositions appear in capture order with real previews', asy
   await expect(sections.nth(8).locator('figcaption')).toHaveText(['Home feed', 'Your library', 'Your taste']);
   await expect(page.locator('main')).not.toContainText(/wallet|Ethereum|NFT|Family/i);
 });
+
+for (const [width, height] of [[390, 844], [408, 632], [1200, 844]]) {
+  test(`playback heading follows the four features and stops before the gallery at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const title = page.getByRole('heading', { name: 'Playback and personalization' });
+    const features = page.locator('.details article');
+    await expect(features).toHaveCount(4);
+    for (const feature of await features.all()) {
+      await feature.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      const heading = (await title.boundingBox())!;
+      expect(heading.y).toBeGreaterThanOrEqual(-1);
+      expect(heading.y + heading.height).toBeLessThanOrEqual(height + 1);
+      const item = (await feature.boundingBox())!;
+      expect(heading.x + heading.width <= item.x + 1 || heading.y + heading.height <= item.y + 1).toBe(true);
+    }
+    await page.locator('#screenshots').evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top));
+    await expect(title).not.toBeInViewport();
+  });
+}
 
 const releases = 'https://github.com/fuckyoustan/SoNara/releases';
 for (const build of ['universal', 'arm64', 'none']) {
@@ -39,7 +61,7 @@ for (const build of ['universal', 'arm64', 'none']) {
     expect((await requested).url()).toBe(expected);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', expected);
     const browse = page.getByRole('link', { name: /Browse releases/ });
-    await expect(browse).toHaveCount(3);
+    await expect(browse).toHaveCount(2);
     for (const link of await browse.all()) {
       await expect(link).toHaveAttribute('href', releases);
       expect(await link.getAttribute('download')).toBeNull();

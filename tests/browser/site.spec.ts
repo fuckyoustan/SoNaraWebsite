@@ -90,7 +90,7 @@ test('content and download remain visible without JavaScript', async ({ browser,
 test('reduced motion leaves reveals readable and removes animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
-  expect(await page.locator('main > [data-motion-reveal]').count()).toBe(18);
+  expect(await page.locator('main [data-motion-reveal]').count()).toBe(17);
   expect(await page.locator('[data-motion-reveal]').evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).opacity === '1'))).toBe(true);
   await expect(page.locator('#screenshots')).toBeVisible();
 });

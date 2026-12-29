@@ -1,5 +1,4 @@
 @scope (.see-everything-clearly-root) {
   :scope { isolation: isolate; }
-  .details { padding-block: 36px; }
-  .details img { margin-top: -82%; }
+  :scope img { margin-top: -82%; }
 }

@@ -159,10 +159,10 @@ test('privacy and download sections stay honest and resolved', async ({ page }) 
   await expect(primary).toHaveCount(1);
   await expect(primary).toHaveAttribute('href', downloadUrl);
   await expect(primary).toContainText('Download SoNara');
-  const source = page.locator('#project .download-source');
-  await expect(source).toHaveCount(1);
+  await expect(page.locator('#project')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'SoNara on GitHub' })).toHaveCount(0);
+  const source = page.locator('footer').getByRole('link', { name: 'GitHub', exact: true });
   await expect(source).toHaveAttribute('href', 'https://github.com/fuckyoustan/SoNara');
-  await expect(source).toContainText('Read the source');
 
   const bodyText = await page.locator('body').innerText();
   expect(bodyText).not.toMatch(/\.apk\b/i);

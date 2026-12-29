@@ -1,5 +1,5 @@
 ---
-import type { ChangelogEntry, DownloadOption, Feature, Screenshot, SiteConfig } from '../../data/site';
+import type { Feature, Screenshot, SiteConfig } from '../../data/site';
 import { withBase } from '../../lib/paths';
 import './section-parts.css';
 import NavigationAndWalletHero from '../../sections/navigation-and-wallet-hero/App.jsx';
@@ -20,8 +20,6 @@ import WalletSecurity from '../../sections/wallet-security/App.jsx';
 import '../../sections/wallet-security/style.css';
 import OnboardingAndWallet from '../../sections/onboarding-and-wallet/App.jsx';
 import '../../sections/onboarding-and-wallet/style.css';
-import LatestFromFamily from '../../sections/latest-from-family/App.jsx';
-import '../../sections/latest-from-family/style.css';
 import DetailsAndRealTime from '../../sections/details-and-real-time/App.jsx';
 import '../../sections/details-and-real-time/style.css';
 import ProtectYourAssets from '../../sections/protect-your-assets/App.jsx';
@@ -43,12 +41,9 @@ interface Props {
   config: SiteConfig;
   features: Feature[];
   screenshots: Screenshot[];
-  downloadOptions: DownloadOption[];
-  release: ChangelogEntry | null;
-  changelog: ChangelogEntry[];
 }
 
-const { config, features, screenshots, downloadOptions, release, changelog } = Astro.props;
+const { config, features, screenshots } = Astro.props;
 const sectionScreenshots = screenshots.map((screenshot) => ({
   ...screenshot,
   src: withBase(screenshot.src),
@@ -60,9 +55,6 @@ const sectionProps = {
   config,
   features: sectionFeatures,
   screenshots: sectionScreenshots,
-  downloadOptions,
-  release,
-  changelog,
   logoSrc: withBase('/sonara-logo.png'),
   wordmarkMarkSrc: withBase('/sonara-s-mark.png'),
 };
@@ -96,21 +88,23 @@ const sectionProps = {
   <div class="onboarding-and-wallet-root" data-motion-reveal>
     <OnboardingAndWallet {...sectionProps} />
   </div>
-  <div class="latest-from-family-root" data-motion-reveal>
-    <LatestFromFamily {...sectionProps} />
-  </div>
-  <div class="details-and-real-time-root" data-motion-reveal>
-    <DetailsAndRealTime {...sectionProps} />
-  </div>
-  <div class="protect-your-assets-root" data-motion-reveal>
-    <ProtectYourAssets {...sectionProps} />
-  </div>
-  <div class="organise-your-wallet-root" data-motion-reveal>
-    <OrganiseYourWallet {...sectionProps} />
-  </div>
-  <div class="see-everything-clearly-root" data-motion-reveal>
-    <SeeEverythingClearly {...sectionProps} />
-  </div>
+  <section class="inner details" aria-labelledby="playback">
+    <h2 id="playback">Playback and personalization</h2>
+    <div class="detail-list">
+      <div class="details-and-real-time-root" data-motion-reveal>
+        <DetailsAndRealTime {...sectionProps} />
+      </div>
+      <div class="protect-your-assets-root" data-motion-reveal>
+        <ProtectYourAssets {...sectionProps} />
+      </div>
+      <div class="organise-your-wallet-root" data-motion-reveal>
+        <OrganiseYourWallet {...sectionProps} />
+      </div>
+      <div class="see-everything-clearly-root" data-motion-reveal>
+        <SeeEverythingClearly {...sectionProps} />
+      </div>
+    </div>
+  </section>
   <div class="friends-of-family-root" data-motion-reveal>
     <FriendsOfFamily screenshots={sectionScreenshots} client:visible />
   </div>

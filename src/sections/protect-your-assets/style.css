@@ -1,5 +1,4 @@
 @scope (.protect-your-assets-root) {
   :scope { isolation: isolate; }
-  .details { padding-block: 36px; }
-  .details img { margin-top: -10%; }
+  :scope img { margin-top: -10%; }
 }

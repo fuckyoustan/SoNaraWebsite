@@ -6,7 +6,6 @@ import { getLatestRelease } from '../lib/github';
 
 const release = await getLatestRelease();
 const config = { ...siteData.config, primaryDownloadUrl: release?.href ?? siteData.config.primaryDownloadUrl };
-const changelog = release ? [release] : siteData.changelog;
 
 const validationErrors = validateSiteData(siteData);
 
@@ -24,8 +23,5 @@ if (validationErrors.length > 0) {
     config={config}
     features={siteData.features}
     screenshots={siteData.screenshots}
-    downloadOptions={siteData.downloadOptions}
-    release={release}
-    changelog={changelog}
   />
 </BaseLayout>

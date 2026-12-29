@@ -22,7 +22,7 @@ test('motion reveal wrappers are readable before scrolling and settle visible', 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
   const reveals = page.locator('[data-motion-reveal]');
-  expect(await reveals.count()).toBe(18);
+  expect(await reveals.count()).toBe(17);
   await expect.poll(async () =>
     parseFloat(await reveals.first().evaluate((node) => getComputedStyle(node).opacity))).toBeGreaterThan(0);
   await page.locator('#download').scrollIntoViewIfNeeded();
