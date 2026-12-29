@@ -1,9 +1,6 @@
 @scope (.nft-experience-root) {
   :scope { isolation: isolate; }
   .spotlight { border-top: 0; padding-block: 90px 46px; }
-  #music { scroll-margin-top: -6rem; }
-  .spotlight .panel { aspect-ratio: auto; padding-block: 6%; }
-  .panel video { width: min(84%, clamp(240px, 42svh, 312px)); margin: 0 auto; }
   h2 { max-width: 9em; }
   @media (max-width: 900px) { .spotlight { padding-top: 48px; } }
   .spotlight ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 12px 24px; }

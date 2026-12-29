@@ -3,27 +3,24 @@ import { test, expect } from '@playwright/test';
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://appsonara.vercel.app/';
 const siteBase = new URL(siteUrl).pathname;
 
-test('music spotlight keeps the animated lyrics and progress bar in view', async ({ page }) => {
+test('music spotlight restores the original panel and plays the replacement clip', async ({ page }) => {
   await page.goto('./');
   const clip = page.locator('#music video');
   await expect(clip).toHaveAttribute('src', /\/videos\/music-player\.mp4$/);
-  for (const width of [320, 390, 1200]) {
-    await page.setViewportSize({ width, height: 900 });
-    await clip.scrollIntoViewIfNeeded();
-    await expect(clip).toBeInViewport({ ratio: 0.99 });
-  }
+  const panelStyle = await page.locator('#music .panel').evaluate(el => getComputedStyle(el).aspectRatio);
+  expect(panelStyle.replace(/\s+/g, ' ')).toContain('466 / 530');
+  await clip.scrollIntoViewIfNeeded();
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeGreaterThan(8);
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeLessThan(11);
   await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
 });
 
-test('the music link lands with the lyric line visible on short screens', async ({ page }) => {
+test('music clip stays paused with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [width, height] of [[390, 632], [1200, 800]]) {
-    await page.setViewportSize({ width, height });
-    await page.goto('./#music');
-    const clip = page.locator('#music video');
-    await expect(clip).toBeInViewport({ ratio: 0.85 });
-    await expect(clip).toHaveJSProperty('paused', true);
-  }
+  await page.goto('./#music');
+  const clip = page.locator('#music video');
+  await expect(clip).toBeVisible();
+  await expect(clip).toHaveJSProperty('paused', true);
 });
 
 test('three framed phones overlap within the Android download section', async ({ page }) => {
