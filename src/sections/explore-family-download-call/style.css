@@ -5,11 +5,14 @@
   section > div:first-child { padding-bottom: 56px; }
   p { margin-block: 20px; }
   .android-version { margin-block: -8px 20px; font-weight: 600; color: var(--sonara-accent); }
-  .screens { display: flex; align-self: end; align-items: flex-start; justify-content: center; gap: 16px; overflow: visible; padding: 24px 0 40px; }
-  :is(img, video) { flex: 1 1 0; min-width: 0; width: auto; height: auto; border-radius: 10% / 5%; }
+  .screens { display: flex; align-self: end; align-items: flex-start; justify-content: center; overflow: visible; padding: 40px 16px 52px; }
+  :is(img, video) { flex: 0 0 37%; min-width: 0; width: auto; height: auto; border-radius: 10% / 5%; }
+  :is(img, video):first-child { transform: rotate(-7deg) translateY(7%); margin-right: -22px; }
+  :is(img, video):last-child { transform: rotate(7deg) translateY(7%); margin-left: -22px; }
+  :is(img, video):nth-child(2) { z-index: 1; }
   @media (max-width: 768px) {
     section { grid-template-columns: 1fr; }
     section > div:first-child { padding-bottom: 0; }
-    .screens { width: min(100%, 460px); margin-inline: auto; gap: 12px; }
+    .screens { width: min(100%, 460px); margin-inline: auto; }
   }
 }
