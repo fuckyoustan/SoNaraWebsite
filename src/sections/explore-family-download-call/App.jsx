@@ -10,9 +10,11 @@ export default function App({ config, screenshots }) {
         <DownloadActions config={config} closing />
       </div>
       <div className="screens" aria-hidden="true">
-        <Preview screen={screenshots[2]} />
-        <Preview screen={screenshots[0]} />
-        <Preview screen={screenshots[1]} />
+        {[screenshots[2], screenshots[0], screenshots[1]].map(screen => (
+          <div className="phone" key={screen.src}>
+            <Preview screen={screen} />
+          </div>
+        ))}
       </div>
     </section>
   );
