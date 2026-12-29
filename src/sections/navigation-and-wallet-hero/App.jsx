@@ -60,13 +60,13 @@ export default function App({ config, wordmarkMarkSrc, screenshots }) {
         </nav>
       </header>
       <section className="hero-stage" id="overview" tabIndex={-1}>
-        <div className="hero-screen"><Preview screen={screenshots[2]} eager /></div>
+        <div className="hero-screen"><Preview screen={screenshots[2]} eager video /></div>
         <div className="hero-copy">
           <h1>Stay for the music. <span>Watch what you love.</span></h1>
           <p>SoNara brings YouTube and YouTube Music to Android with recommendations that stay on your phone.</p>
           <DownloadActions config={config} />
         </div>
-        <div className="hero-screen"><Preview screen={screenshots[1]} eager /></div>
+        <div className="hero-screen"><Preview screen={screenshots[1]} eager video /></div>
       </section>
     </>
   );

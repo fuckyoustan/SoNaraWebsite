@@ -3,31 +3,30 @@ import { test, expect } from '@playwright/test';
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://appsonara.vercel.app/';
 const siteBase = new URL(siteUrl).pathname;
 
-test('music spotlight restores the original panel and plays the replacement clip', async ({ page }) => {
+test('music spotlight uses the static screenshot in the original panel', async ({ page }) => {
   await page.goto('./');
-  const clip = page.locator('#music video');
-  await expect(clip).toHaveAttribute('src', /\/videos\/music-player\.mp4$/);
+  const still = page.locator('#music img');
+  await expect(still).toHaveAttribute('src', /\/screenshots\/music-player\.webp$/);
+  await expect(page.locator('#music video')).toHaveCount(0);
   const panelStyle = await page.locator('#music .panel').evaluate(el => getComputedStyle(el).aspectRatio);
   expect(panelStyle.replace(/\s+/g, ' ')).toContain('466 / 530');
-  await clip.scrollIntoViewIfNeeded();
-  const widthRatio = await clip.evaluate((v: HTMLVideoElement) => {
+  await still.scrollIntoViewIfNeeded();
+  const widthRatio = await still.evaluate((v: HTMLImageElement) => {
     const panel = v.closest('.panel')!.getBoundingClientRect();
     return v.getBoundingClientRect().width / panel.width;
   });
-  expect(widthRatio, 'music spotlight keeps the original 70% video framing').toBeLessThan(0.8);
-  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeGreaterThan(8);
-  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeLessThan(11);
-  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
+  expect(widthRatio, 'music spotlight keeps the original 70% framing').toBeLessThan(0.8);
 });
 
-test('Inside SoNara Music panel focuses the video on the lyrics', async ({ page }) => {
+test('Inside SoNara Music panel shows the static screenshot', async ({ page }) => {
   await page.goto('./');
   const card = page.locator('.explore figure').filter({ hasText: 'Follow the lyrics as the track plays.' });
   await expect(card).toHaveCount(1);
-  const clip = card.locator('video');
-  await expect(clip).toHaveAttribute('src', /\/videos\/music-player\.mp4$/);
+  const still = card.locator('img');
+  await expect(still).toHaveAttribute('src', /\/screenshots\/music-player\.webp$/);
+  await expect(card.locator('video')).toHaveCount(0);
   await card.scrollIntoViewIfNeeded();
-  const framing = await clip.evaluate((v: HTMLVideoElement) => {
+  const framing = await still.evaluate((v: HTMLImageElement) => {
     const style = getComputedStyle(v);
     return { objectFit: style.objectFit, objectPosition: style.objectPosition };
   });
@@ -35,12 +34,18 @@ test('Inside SoNara Music panel focuses the video on the lyrics', async ({ page 
   expect(Number(framing.objectPosition.split(' ')[1]?.replace('%', '')), 'lyric focus position').toBeLessThanOrEqual(45);
 });
 
-test('music clip stays paused with reduced motion', async ({ page }) => {
+test('preview videos appear only in the hero and the Android download section', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.hero-stage video')).toHaveCount(2);
+  await expect(page.locator('#download video')).toHaveCount(2);
+  await expect(page.locator('video[data-preview-video]')).toHaveCount(4);
+});
+
+test('music spotlight stays a static screenshot with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./#music');
-  const clip = page.locator('#music video');
-  await expect(clip).toBeVisible();
-  await expect(clip).toHaveJSProperty('paused', true);
+  await page.goto('./');
+  await expect(page.locator('#music img')).toBeVisible();
+  await expect(page.locator('#music video')).toHaveCount(0);
 });
 
 test('three framed phones overlap within the Android download section', async ({ page }) => {

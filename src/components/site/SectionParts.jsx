@@ -12,8 +12,8 @@ export function DownloadActions({ config, closing = false }) {
   );
 }
 
-export function Preview({ screen, eager = false }) {
-  if (screen.video) {
+export function Preview({ screen, eager = false, video = false }) {
+  if (video && screen.video) {
     return (
       <video
         src={screen.video}

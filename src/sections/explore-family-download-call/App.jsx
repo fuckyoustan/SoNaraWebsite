@@ -12,7 +12,7 @@ export default function App({ config, screenshots }) {
       <div className="screens" aria-hidden="true">
         {[screenshots[2], screenshots[0], screenshots[1]].map(screen => (
           <div className="phone" key={screen.src}>
-            <Preview screen={screen} />
+            <Preview screen={screen} video />
           </div>
         ))}
       </div>
