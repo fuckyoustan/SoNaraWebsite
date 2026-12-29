@@ -9,6 +9,22 @@ test('music spotlight restores the original panel and plays the replacement clip
   await expect(clip).toHaveAttribute('src', /\/videos\/music-player\.mp4$/);
   const panelStyle = await page.locator('#music .panel').evaluate(el => getComputedStyle(el).aspectRatio);
   expect(panelStyle.replace(/\s+/g, ' ')).toContain('466 / 530');
+  await page.locator('#music').scrollIntoViewIfNeeded();
+  const focus = await clip.evaluate((v: HTMLVideoElement) => {
+    const panel = v.closest('.panel')!.getBoundingClientRect();
+    const rect = v.getBoundingClientRect();
+    const style = getComputedStyle(v);
+    return {
+      widthRatio: rect.width / panel.width,
+      heightRatio: rect.height / panel.height,
+      objectFit: style.objectFit,
+      objectPosition: style.objectPosition,
+    };
+  });
+  expect(focus.widthRatio, 'video should fill the panel width').toBeGreaterThanOrEqual(0.95);
+  expect(focus.heightRatio, 'video should fill the panel height').toBeGreaterThanOrEqual(0.95);
+  expect(focus.objectFit).toBe('cover');
+  expect(Number(focus.objectPosition.split(' ')[1]?.replace('%', ''))).toBeLessThanOrEqual(45);
   await clip.scrollIntoViewIfNeeded();
   await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeGreaterThan(8);
   await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.duration)).toBeLessThan(11);
