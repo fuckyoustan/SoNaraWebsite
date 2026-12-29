@@ -8,13 +8,14 @@ test('hero screens render music and video previews eagerly', async ({ page }) =>
   await page.goto('./');
   const screens = page.locator('.hero-stage .hero-screen');
   await expect(screens).toHaveCount(2);
-  const alts = await screens.locator('img').evaluateAll((images) =>
-    images.map((image) => (image as HTMLImageElement).alt));
-  expect(alts).toEqual([
+  const labels = await screens.locator('video').evaluateAll((videos) =>
+    videos.map((video) => video.getAttribute('aria-label')));
+  expect(labels).toEqual([
     'The music player with album artwork and playback controls',
     'SoNara video player with playback controls',
   ]);
-  await expect(screens.nth(1).locator('img')).toHaveAttribute('loading', 'eager');
+  await expect(screens.nth(1).locator('video')).toHaveAttribute('preload', 'auto');
+  await expect.poll(() => screens.first().locator('video').evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
 });
 
 test('motion reveal wrappers are readable before scrolling and settle visible', async ({ page }) => {

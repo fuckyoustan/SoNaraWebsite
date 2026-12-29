@@ -92,7 +92,7 @@ test('hero names SoNara, keeps the fixed tagline once and uses the resolved down
 
   const screens = page.locator('.hero-stage .hero-screen');
   await expect(screens).toHaveCount(2);
-  await expect(screens.nth(1).locator('img')).toHaveAttribute('loading', 'eager');
+  await expect(screens.nth(1).locator('video')).toHaveAttribute('preload', 'auto');
 
   const downloadUrl = await page.evaluate(() => {
     const script = document.querySelector('script[type="application/ld+json"]');
@@ -104,7 +104,8 @@ test('hero names SoNara, keeps the fixed tagline once and uses the resolved down
   const actions = (await page.locator('#overview .hero-actions a').allInnerTexts()).map(label => label.trim());
   expect(actions).toEqual(['Download SoNara', 'Browse releases']);
 
-  await expect(page.locator('video, audio')).toHaveCount(0);
+  await expect(page.locator('audio')).toHaveCount(0);
+  await expect(page.locator('.hero-stage video')).toHaveCount(2);
 });
 
 test('hero keeps the document inside a 320px viewport at 200% text', async ({ page }) => {

@@ -106,6 +106,31 @@ test('touch opens the original screenshot', async ({ browser, baseURL }) => {
   await context.close();
 });
 
+test('preview videos play in view, pause offscreen and stay still with reduced motion', async ({ browser, baseURL }) => {
+  const playing = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await playing.newPage();
+  await page.goto(baseURL!);
+  const heroVideo = page.locator('.hero-stage video').first();
+  await expect.poll(() => heroVideo.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+  const heroSrc = await heroVideo.getAttribute('src');
+  const media = await page.request.get(heroSrc!);
+  expect(media.ok()).toBe(true);
+  expect(media.headers()['content-type']).toContain('video/mp4');
+  await page.locator('#download').scrollIntoViewIfNeeded();
+  await expect.poll(() => heroVideo.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await playing.close();
+
+  const reduced = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const reducedPage = await reduced.newPage();
+  await reducedPage.goto(baseURL!);
+  await reducedPage.waitForTimeout(800);
+  await expect.poll(() => reducedPage.locator('.hero-stage video').first()
+    .evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await expect(reducedPage.locator('#screenshots video')).toHaveCount(0);
+  await expect(reducedPage.locator('#screenshots a[href$=".webp"]')).toHaveCount(6);
+  await reduced.close();
+});
+
 test('FAQ answers expand by keyboard and pass accessibility checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
