@@ -37,8 +37,21 @@ test('Inside SoNara Music panel shows the static screenshot', async ({ page }) =
 test('preview videos appear only in the hero and the Android download section', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('.hero-stage video')).toHaveCount(2);
-  await expect(page.locator('#download video')).toHaveCount(2);
-  await expect(page.locator('video[data-preview-video]')).toHaveCount(4);
+  await expect(page.locator('#download video')).toHaveCount(3);
+  await expect(page.locator('video[data-preview-video]')).toHaveCount(5);
+});
+
+test('Home plays in the center Android phone and stays a screenshot in the gallery', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('#screenshots img').first()).toHaveAttribute('src', `${siteBase}screenshots/home.webp`);
+  const home = page.locator('#download .phone').nth(1).locator('video');
+  await expect(home).toHaveAttribute('src', `${siteBase}videos/home.mp4`);
+  await expect(home).toHaveAttribute('poster', `${siteBase}videos/home-poster.webp`);
+  await home.scrollIntoViewIfNeeded();
+  await expect.poll(() => home.evaluate((v: HTMLVideoElement) =>
+    v.muted && v.loop && !v.paused && v.currentTime > 0)).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(home).toHaveJSProperty('paused', true);
 });
 
 test('music spotlight stays a static screenshot with reduced motion', async ({ page }) => {

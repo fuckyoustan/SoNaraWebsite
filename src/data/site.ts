@@ -21,6 +21,7 @@ export interface Screenshot {
   alt: string;
   label: string;
   video?: string;
+  videoHeight?: number;
   poster?: string;
 }
 
@@ -115,6 +116,9 @@ export const siteData: SiteContent = {
       src: '/screenshots/home.webp',
       alt: 'SoNara home feed showing video recommendations',
       label: 'Home feed',
+      video: '/videos/home.mp4',
+      videoHeight: 1044,
+      poster: '/videos/home-poster.webp',
     },
     {
       src: '/screenshots/video-player.webp',

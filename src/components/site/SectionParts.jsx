@@ -19,7 +19,7 @@ export function Preview({ screen, eager = false, video = false }) {
         src={screen.video}
         poster={screen.poster ?? screen.src}
         width="476"
-        height="1000"
+        height={screen.videoHeight ?? 1000}
         muted
         loop
         playsInline
