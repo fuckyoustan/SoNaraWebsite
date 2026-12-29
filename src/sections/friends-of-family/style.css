@@ -28,7 +28,7 @@
   .screen-gallery-track::after { content: ''; flex: 0 0 calc(100% - var(--card) - 24px); }
   .screen-card { flex: 0 0 var(--card); min-width: 0; }
   .screen-card-image { display: block; border: 1px solid var(--sonara-line); border-radius: 24px; overflow: hidden; }
-  img { width: 100%; aspect-ratio: 540 / 1154; object-fit: contain; }
+  img { width: 100%; height: auto; }
   figcaption { display: flex; gap: 12px; align-items: center; padding-top: 14px; font-weight: 500; }
   figcaption span { color: var(--sonara-accent); font-size: .875rem; }
   @media (max-width: 768px) {

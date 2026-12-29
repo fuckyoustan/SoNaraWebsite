@@ -37,7 +37,7 @@ export default function App({ screenshots }) {
         {screenshots.map((screenshot, index) => (
           <figure className="screen-card" data-screen-card data-motion-item key={screenshot.src}>
             <a className="screen-card-image" href={screenshot.src} draggable="false" target="_blank" rel="noreferrer" aria-label={`Open ${screenshot.label} screenshot`} data-motion-hover="image">
-              <img src={screenshot.src} alt={screenshot.alt} loading="lazy" draggable="false" />
+              <img src={screenshot.src} alt={screenshot.alt} width="1080" height="2384" loading="lazy" draggable="false" />
             </a>
             <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{screenshot.label}</figcaption>
           </figure>

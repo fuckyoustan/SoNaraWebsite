@@ -31,7 +31,7 @@ export function Preview({ screen, eager = false }) {
       />
     );
   }
-  return <img src={screen.src} alt={screen.alt} loading={eager ? 'eager' : 'lazy'} width="540" height="1154" />;
+  return <img src={screen.src} alt={screen.alt} loading={eager ? 'eager' : 'lazy'} width="1080" height="2384" />;
 }
 
 export function ScreenColumns({ title, screens }) {

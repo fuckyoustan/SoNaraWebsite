@@ -34,7 +34,7 @@ Node 24.11.1 on this Windows workspace showed a libuv assertion on process shutd
 - `src/lib/github.ts`: fetches the latest stable **SoNara** release at build time, with a five-second timeout. API failure, rate limits, or no stable release retain the configured links and static development message. No API calls or telemetry run in visitors' browsers.
 - `src/styles/tokens.css`: static dark-only stage tokens, Sora typography, shape, spacing, state and motion values. No color-generation library is imported, and there is no theme persistence layer.
 - `src/data/navigation.ts`: shared Overview, Features, Screenshots and Download destinations for the top navigation bar and the compact mobile navigation sheet.
-- `public/screenshots/`: optimized WebP images from the app repository. Preserve alt text and bytes when adding images.
+- `public/screenshots/`: original SoNara screenshots. Preserve their alt text and file contents.
 - `public/logo.png`, `public/favicon-128.png` and `public/favicon.svg`: the owner-supplied S mark used in the header, footer and browser icon, plus `public/og-image.png` for sharing cards.
 
 The app repository had **no published releases** when this website was prepared. The site intentionally links to its releases index and source rather than inventing a working APK or nightly URL. Publishing an app release and rebuilding the website updates the primary links and changelog. To add a nightly download, first verify a published nightly release exists, then add its URL to `downloadOptions`.
@@ -49,9 +49,9 @@ Canonical metadata, Open Graph URLs, sitemap, robots output, and local asset URL
 
 ## Asset provenance
 
-Screenshots come from `fuckyoustan/SoNara/Assets` at source commit `fb820d2c978846ac0575085dd91c142282672f6f`: `Home.jpeg`, `VideoPlayer.jpeg`, `MusicPlayer.jpeg`, `YourTaste.jpeg`, `Library.jpeg`, and `Shorts.jpeg`. They are resized to 540px wide and converted to WebP. The sharing card includes the same home screenshot. No assets were copied from the design reference websites, and the files under `public/screenshots/` are byte-identical to the pre-redesign site. The S mark in `public/logo.png` and its favicon derivatives come from an image supplied by the site owner on 2026-12-21.
+The six screenshots come from [SoNaraWebsite at `51e4e5f`](https://github.com/fuckyoustan/SoNaraWebsite/tree/51e4e5f44aa9e977534b11c12e2aca9031b566e3/public/screenshots). The uploads contain 1080 × 2384 PNG images with `.webp` filenames. The gallery links to the unchanged uploads. The sharing card uses a resized copy of the Home screen.
 
-SoNara's source repository currently contains upstream **Flow** branding in its README and screenshots. These genuine screenshots are retained rather than relabeled or edited to imply a newer SoNara interface. Flow and its contributors are credited in the [app repository](https://github.com/fuckyoustan/SoNara), whose [GPL-3.0 license](https://github.com/fuckyoustan/SoNara/blob/main/License) governs those assets. The website pairs the owner-supplied S mark with the SoNara text wordmark in the header and footer.
+Flow and its contributors are credited in the [app repository](https://github.com/fuckyoustan/SoNara). The website pairs the owner-supplied S mark with the SoNara text wordmark in the header and footer.
 
 Sora is self-hosted via Fontsource under the SIL Open Font License. Official Material Symbols SVGs are local, base-aware assets under Apache 2.0; see [`public/icons/README.md`](public/icons/README.md) and its license. The `css-what` dependency override retains its patched 8.1 release without downgrading Astro.
 
@@ -63,7 +63,6 @@ Sora is self-hosted via Fontsource under the SIL Open Font License. Official Mat
 - The layout rhythm adapts the BitChord landing page: centered 1200px column, transparent top header, rounded hero panel, centered section headings, full-bleed screenshot shelf and closing CTA panel. The particle wordmark takes its scatter-on-approach idea from Leonida.now. Only the ideas were adapted; no code, assets, data or copy from either reference were copied, and neither adds a dependency.
 - The particle canvas is a small native script in `src/lib/hero-particles.ts`. It draws in 2D with the loaded Sora font, caps particle count between 700 and 3600 and device pixel ratio at 2, pauses when the hero is offscreen or the tab is hidden, and renders a single still frame under reduced motion. A `Pause motion` button below the panel stops and resumes the ambient drift; it stays hidden without JavaScript and when reduced motion is requested. The canvas blocks no pointer or touch input.
 - With no published APK and issues disabled, the site links to the releases index, source and commit history. A direct download requires an app release.
-- Upstream Flow branding remains in the genuine screenshots. The owner supplied an S mark on 2026-12-21; it now appears in the header, footer and favicons.
 - GitHub Pages path assumptions were replaced with the owner's Vercel production URL after deployment exposed broken asset paths. Other hosts need `PUBLIC_SITE_URL` and a rebuild.
 - Node 22.24.0 avoids the observed Windows shutdown crash. The patched `css-what` override needs maintenance until the dependency chain updates.
 
