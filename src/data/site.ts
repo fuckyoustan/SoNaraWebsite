@@ -20,6 +20,8 @@ export interface Screenshot {
   src: string;
   alt: string;
   label: string;
+  video?: string;
+  poster?: string;
 }
 
 interface DownloadOptionDetails {
@@ -118,11 +120,15 @@ export const siteData: SiteContent = {
       src: '/screenshots/video-player.webp',
       alt: 'SoNara video player with playback controls',
       label: 'Video player',
+      video: '/videos/video-player.mp4',
+      poster: '/videos/video-player-poster.webp',
     },
     {
       src: '/screenshots/music-player.webp',
       alt: 'The music player with album artwork and playback controls',
       label: 'Music player',
+      video: '/videos/music-player.mp4',
+      poster: '/videos/music-player-poster.webp',
     },
     {
       src: '/screenshots/your-taste.webp',

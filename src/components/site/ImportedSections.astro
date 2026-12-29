@@ -49,7 +49,12 @@ interface Props {
 }
 
 const { config, features, screenshots, downloadOptions, release, changelog } = Astro.props;
-const sectionScreenshots = screenshots.map((screenshot) => ({ ...screenshot, src: withBase(screenshot.src) }));
+const sectionScreenshots = screenshots.map((screenshot) => ({
+  ...screenshot,
+  src: withBase(screenshot.src),
+  ...(screenshot.video ? { video: withBase(screenshot.video) } : {}),
+  ...(screenshot.poster ? { poster: withBase(screenshot.poster) } : {}),
+}));
 const sectionFeatures = features.map((feature) => ({ ...feature, screenshot: withBase(feature.screenshot) }));
 const sectionProps = {
   config,

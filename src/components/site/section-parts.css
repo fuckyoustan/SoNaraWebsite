@@ -16,7 +16,8 @@
   p { font-size: 1.0625rem; line-height: 1.55; color: var(--sonara-text-muted); }
   :focus-visible { outline-color: var(--sonara-accent); }
   .panel { overflow: hidden; background: var(--sonara-ink-1); border-radius: 12px; }
-  .panel img { width: 70%; height: auto; margin: 7% auto 0; border-radius: 8% / 4%; }
+  video { display: block; max-width: 100%; }
+  .panel img, .panel video { width: 70%; height: auto; margin: 7% auto 0; border-radius: 8% / 4%; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
   .hero-actions a { border-radius: 2rem; padding: .875rem 1.375rem; font-size: 1rem; max-width: 100%; }
   .wordmark {
@@ -50,7 +51,7 @@
   .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .details article { grid-column: 2; }
   .details .panel { aspect-ratio: 498 / 224; }
-  .details img { width: 76%; margin-top: 0; border-radius: 0; }
+  .details img, .details video { width: 76%; margin-top: 0; border-radius: 0; }
   .details h3 { margin-block: 24px 6px; }
 
   @media (max-width: 900px) {

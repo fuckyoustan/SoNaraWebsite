@@ -13,6 +13,24 @@ export function DownloadActions({ config, closing = false }) {
 }
 
 export function Preview({ screen, eager = false }) {
+  if (screen.video) {
+    return (
+      <video
+        src={screen.video}
+        poster={screen.poster ?? screen.src}
+        width="476"
+        height="1000"
+        muted
+        loop
+        playsInline
+        preload={eager ? 'auto' : 'metadata'}
+        role="img"
+        aria-label={screen.alt}
+        data-preview-video
+        ref={(el) => { if (el) el.muted = true; }}
+      />
+    );
+  }
   return <img src={screen.src} alt={screen.alt} loading={eager ? 'eager' : 'lazy'} width="540" height="1154" />;
 }
 

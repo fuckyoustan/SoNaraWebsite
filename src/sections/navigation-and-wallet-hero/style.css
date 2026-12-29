@@ -34,7 +34,7 @@
   .hero-actions { justify-content: center; }
   .hero-screen { width: min(79%, 218px); justify-self: center; transform: rotate(-7deg); }
   .hero-screen:last-child { transform: rotate(7deg); }
-  .hero-screen img { height: auto; border-radius: 10% / 5%; border: 3px solid var(--sonara-line); }
+  .hero-screen img, .hero-screen video { height: auto; border-radius: 10% / 5%; border: 3px solid var(--sonara-line); }
   @media (max-width: 800px) {
     .menu-trigger { display: block; }
     nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; }
